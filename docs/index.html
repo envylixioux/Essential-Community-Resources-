@@ -136,7 +136,7 @@ p { margin: 0; }
 .logo-lg { width: 72px; height: 72px; font-size: 36px; }
 .logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
 /* full lockup (phone + ConnectLA wordmark + roots) */
-.logo-lock { width: min(215px, 62%); height: auto; display: block; }
+.logo-lock { width: min(140px, 50%); height: auto; display: block; }
 :root[data-theme="dark"] .logo-lock { background: #fdfaf4; border-radius: 18px; padding: 10px 12px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-lock { background: #fdfaf4; border-radius: 18px; padding: 10px 12px; } }
 .top-actions { display: flex; gap: 8px; }
@@ -486,6 +486,21 @@ a.chip { text-decoration: none; display: inline-flex; align-items: center; }
 /* one column of breathing room at the foot of a page so the button never
    covers the last line of content */
 main { padding-bottom: 86px; }
+/* Keep a focused field or button clear of the sticky hotline strip and tabs. */
+html { scroll-padding-bottom: calc(var(--dock-h, 122px) + 12px); }
+/* Help Me Now: the one orange call-to-action on the home screen. */
+.helpnow { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 16px; border-radius: var(--r);
+  background: var(--cta-1); color: #ffffff; text-decoration: none; box-shadow: 0 2px 8px rgba(47, 52, 55, .18); }
+.helpnow b { display: block; font-size: 1.2rem; }
+.helpnow-sub { display: block; font-size: .95rem; line-height: 1.3; }
+.helpnow-ico { display: inline-flex; flex: 0 0 auto; }
+.helpnow-ico .ico-svg { width: 28px; height: 28px; }
+.big-call { min-height: 56px; font-size: 1.2rem; justify-content: center; }
+.fbq { gap: 10px; }
+.fbq-h { font-size: 1.1rem; }
+.fbq-emo { font-size: 1.4rem; }
+.fbq-reasons { display: flex; flex-direction: column; gap: 8px; }
+.fbq-reasons .btn { justify-content: flex-start; text-align: left; }
 
 /* ---- printable QR poster ---- */
 .poster { background: var(--page); border: 1px solid var(--line); border-radius: var(--r); padding: 28px 20px; }
@@ -579,7 +594,26 @@ window.CLA_CONFIG = {
      base. If that function is not deployed or not configured, the post fails
      quietly and the record stays on the phone, marked "not sent yet" under
      Admin Tools. Setup: guides/feedback-setup.md. */
-  reportEndpoint: "/.netlify/functions/report"
+  reportEndpoint: "/.netlify/functions/report",
+
+  /* pilot: true shows the Community Pilot banner instead of the development
+     banner. Homeboy Industries approved the pilot (founder, 2026-12-02). */
+  pilot: true,
+
+  /* analytics: privacy-first counts sent straight to PostHog's capture API
+     (no PostHog script, no cookies, no browser storage beyond a per-tab id that
+     ends when the tab closes). Paste a PostHog project token (starts phc_) into
+     production / development to turn it on; leave "" and nothing is sent.
+     The production token is used only on productionHost, so test traffic never
+     lands in production reports. Turned off for anyone whose browser sends
+     Global Privacy Control or Do Not Track. Allowed events and properties are
+     listed in AN_ALLOW in the app script; anything else is dropped. */
+  analytics: {
+    production: "",
+    development: "",
+    host: "https://us.i.posthog.com",
+    productionHost: "connectlaapp.netlify.app"
+  }
 };
 
 </script>
@@ -2881,6 +2915,51 @@ window.CLA_I18N = {
     orArea: "or neighborhood",
     pickArea: "Choose a neighborhood",
     find: "Find",
+    pilotBanner: "Community Pilot Program \u2014 Please call providers to confirm availability before visiting.",
+    helpNow: "Help Me Now",
+    helpNowSub: "Emergency, crisis, shelter tonight, food today",
+    helpIntro: "If you or someone else is in danger right now, call 911.",
+    helpEmergency: "Emergencies",
+    help911: "Call 911",
+    help988: "988 Suicide & Crisis Lifeline",
+    help988Body: "24/7 \u00b7 call or text \u00b7 free and confidential",
+    helpDV: "Domestic violence",
+    helpSafetyMore: "More safety help and local hotlines",
+    helpToday: "Help today",
+    helpTodayNote: "These are community services, not emergency services. Hours and space change \u2014 call first.",
+    helpShelter: "A place to sleep tonight",
+    helpShelterBody: "Call 211 and ask for a shelter bed tonight. 211 answers 24/7 in many languages.",
+    helpFood: "Food today",
+    helpFoodBody: "Call 211 for the nearest open food pantry or free meal, or see our food list.",
+    helpSeeList: "See the list",
+    helpMH: "Mental health support",
+    helpMHBody: "LA County ACCESS Line \u00b7 24/7 \u00b7 free \u00b7 can send a crisis team",
+    fbqQ: "Was Connect LA easy to use?",
+    fbqYes: "Yes", fbqNo: "No",
+    fbqNotNow: "Not now",
+    fbqWhy: "What went wrong? (optional)",
+    fbqSkip: "Skip",
+    fbqThanks: "Thank you for your feedback.",
+    rs_notfound: "I couldn't find what I needed.",
+    rs_incorrect: "The information was incorrect.",
+    rs_hard: "The website was difficult to use.",
+    rs_contact: "I couldn't contact the organization.",
+    rs_other: "Other.",
+    fbLink: "Feedback",
+    fbPageTitle: "Feedback",
+    fbPageIntro: "One tap. No name or contact information needed.",
+    fbPageMore: "Want to write more? Leave a note on the About page",
+    share: "Share",
+    shareFoot: "Found on Connect LA \u2014 call first to confirm.",
+    copied: "Copied \u2713",
+    clearSaved: "Clear all saved",
+    clearSavedConfirm: "Tap again to clear all saved items",
+    privTitle: "Your privacy",
+    privNoAccount: "No account, no sign-in. Saved items and your ZIP code stay on this phone.",
+    privAnalyticsOn: "To improve Connect LA and report to partners, we count anonymous visits and taps, such as which categories are used and how often Call is tapped. No cookies are used for this, and it is off if your browser sends Do Not Track or Global Privacy Control.",
+    privAnalyticsOff: "Connect LA does not count visits or taps right now.",
+    privNever: "We never collect your name, phone number, email, exact location, ZIP code, what you type, or AI assistant conversations.",
+    quickExitNote: "Quick Exit leaves this site fast, but it cannot erase your browser history. For more privacy, use a private window or clear your history.",
     jobsTitle: "Jobs & Training",
     jobsSub: "Free job centers, certificates that get you hired, training, and second-chance help",
     jobsIntro: "Public job centers are free. Training schools marked \u201cpaid\u201d charge fees \u2014 ask the full price before you sign up.",
@@ -3231,6 +3310,51 @@ window.CLA_I18N = {
     orArea: "o vecindario",
     pickArea: "Elija un vecindario",
     find: "Buscar",
+    pilotBanner: "Programa Piloto Comunitario \u2014 Llame a los proveedores para confirmar disponibilidad antes de ir.",
+    helpNow: "Ayuda Ahora",
+    helpNowSub: "Emergencias, crisis, refugio esta noche, comida hoy",
+    helpIntro: "Si usted u otra persona est\u00e1 en peligro ahora mismo, llame al 911.",
+    helpEmergency: "Emergencias",
+    help911: "Llamar al 911",
+    help988: "988 L\u00ednea de Prevenci\u00f3n del Suicidio y Crisis",
+    help988Body: "24/7 \u00b7 llame o env\u00ede texto \u00b7 gratis y confidencial",
+    helpDV: "Violencia dom\u00e9stica",
+    helpSafetyMore: "M\u00e1s ayuda de seguridad y l\u00edneas locales",
+    helpToday: "Ayuda hoy",
+    helpTodayNote: "Estos son servicios comunitarios, no servicios de emergencia. Los horarios y cupos cambian \u2014 llame primero.",
+    helpShelter: "Un lugar para dormir esta noche",
+    helpShelterBody: "Llame al 211 y pida una cama en un refugio para esta noche. El 211 contesta 24/7 en muchos idiomas.",
+    helpFood: "Comida hoy",
+    helpFoodBody: "Llame al 211 para la despensa o comida gratis abierta m\u00e1s cercana, o vea nuestra lista de comida.",
+    helpSeeList: "Ver la lista",
+    helpMH: "Apoyo de salud mental",
+    helpMHBody: "L\u00ednea ACCESS del Condado de LA \u00b7 24/7 \u00b7 gratis \u00b7 puede enviar un equipo de crisis",
+    fbqQ: "\u00bfFue f\u00e1cil usar Connect LA?",
+    fbqYes: "S\u00ed", fbqNo: "No",
+    fbqNotNow: "Ahora no",
+    fbqWhy: "\u00bfQu\u00e9 sali\u00f3 mal? (opcional)",
+    fbqSkip: "Omitir",
+    fbqThanks: "Gracias por sus comentarios.",
+    rs_notfound: "No encontr\u00e9 lo que necesitaba.",
+    rs_incorrect: "La informaci\u00f3n era incorrecta.",
+    rs_hard: "El sitio web fue dif\u00edcil de usar.",
+    rs_contact: "No pude comunicarme con la organizaci\u00f3n.",
+    rs_other: "Otro.",
+    fbLink: "Comentarios",
+    fbPageTitle: "Comentarios",
+    fbPageIntro: "Un toque. No necesita dar su nombre ni contacto.",
+    fbPageMore: "\u00bfQuiere escribir m\u00e1s? Deje una nota en la p\u00e1gina Acerca de",
+    share: "Compartir",
+    shareFoot: "Encontrado en Connect LA \u2014 llame primero para confirmar.",
+    copied: "Copiado \u2713",
+    clearSaved: "Borrar todo lo guardado",
+    clearSavedConfirm: "Toque otra vez para borrar todo lo guardado",
+    privTitle: "Su privacidad",
+    privNoAccount: "Sin cuenta ni inicio de sesi\u00f3n. Lo que guarda y su c\u00f3digo postal se quedan en este tel\u00e9fono.",
+    privAnalyticsOn: "Para mejorar Connect LA e informar a nuestros socios, contamos visitas y toques an\u00f3nimos, como qu\u00e9 categor\u00edas se usan y cu\u00e1ntas veces se toca Llamar. No usamos cookies para esto, y se apaga si su navegador env\u00eda No Rastrear o Control Global de Privacidad.",
+    privAnalyticsOff: "Connect LA no cuenta visitas ni toques en este momento.",
+    privNever: "Nunca recopilamos su nombre, tel\u00e9fono, correo, ubicaci\u00f3n exacta, c\u00f3digo postal, lo que escribe ni sus conversaciones con el asistente de IA.",
+    quickExitNote: "Salida R\u00e1pida sale de este sitio de inmediato, pero no puede borrar su historial. Para m\u00e1s privacidad, use una ventana privada o borre su historial.",
     jobsTitle: "Empleo y Capacitación",
     jobsSub: "Centros de empleo gratuitos, certificados para conseguir trabajo, capacitación y ayuda de segunda oportunidad",
     jobsIntro: "Los centros de empleo públicos son gratuitos. Las escuelas marcadas como \u201cpagadas\u201d cobran \u2014 pregunte el precio total antes de inscribirse.",
@@ -3440,6 +3564,76 @@ window.CLA_I18N = {
   function L(o) { return o ? (o[S.lang] || o.en || "") : ""; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function telHref(p) { return "tel:" + String(p).replace(/[^\d+]/g, ""); }
+
+  /* ---------- privacy-first analytics ----------
+     Only the events and properties in AN_ALLOW leave the phone, and only as
+     short lowercase codes (never free text, ZIP codes, search words or AI
+     chats). Anonymous: $process_person_profile false, GeoIP off. */
+  var AN_ALLOW = {
+    page_view: ["path"],
+    session_started: ["utm_source", "utm_medium", "utm_campaign", "referrer_domain"],
+    category_selected: ["category", "where"],
+    zip_search_completed: ["area", "county", "where"],
+    resource_call_clicked: ["resource", "category"],
+    external_link_clicked: ["resource", "category", "link_type"],
+    resource_saved: ["resource", "category"],
+    resource_shared: ["resource", "category"],
+    directions_clicked: ["resource", "category"],
+    language_changed: ["language"],
+    search_no_results: ["where", "category"],
+    feedback_submitted: ["rating", "where"],
+    feedback_reason_selected: ["reason"],
+    ai_assistant_opened: ["where"]
+  };
+  var AN = (function () {
+    var cfg = (window.CLA_CONFIG && window.CLA_CONFIG.analytics) || {};
+    var prod = location.hostname === (cfg.productionHost || "connectlaapp.netlify.app");
+    var key = String((prod ? cfg.production : cfg.development) || "");
+    var optOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1";
+    var on = /^phc_[A-Za-z0-9]+$/.test(key) && !optOut && typeof fetch === "function" && /^https:\/\/[a-z0-9.-]+\/?$/.test(cfg.host || "");
+    var SAFE = /^[a-z0-9][a-z0-9_./-]{0,59}$/;
+    function rid() {
+      var a = new Uint8Array(12), i;
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+      return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    }
+    var sid = "", fresh = false;
+    try { sid = sessionStorage.getItem("cla_sid") || ""; } catch (e) {}
+    if (!sid) { fresh = true; sid = rid(); try { sessionStorage.setItem("cla_sid", sid); } catch (e) {} }
+    function send(ev, props) {
+      if (!on || !AN_ALLOW[ev]) return;
+      var p = { "$process_person_profile": false, "$geoip_disable": true, env: prod ? "production" : "development", lang: S.lang };
+      AN_ALLOW[ev].forEach(function (k) {
+        var v = props ? props[k] : null;
+        if (v == null || v === "") return;
+        v = String(v).toLowerCase();
+        if (SAFE.test(v)) p[k] = v;
+      });
+      try {
+        fetch(cfg.host.replace(/\/$/, "") + "/i/v0/e/", {
+          method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+          credentials: "omit", referrerPolicy: "no-referrer",
+          body: JSON.stringify({ api_key: key, event: ev, distinct_id: sid, properties: p, timestamp: new Date().toISOString() })
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    return { on: function () { return on; }, fresh: fresh, send: send };
+  })();
+  /* Safety and confidential-location listings report only their category,
+     never which organization someone looked at. */
+  function anRes(o) {
+    if (!o || o.addressMode === "private" || o.tag === "safety" || (o.homeCats || []).indexOf("safety") > -1) return { category: "safety" };
+    return { resource: o.id, category: o.tag };
+  }
+  var COUNTY_OF = { oc_north: "orange", oc_central: "orange", oc_south: "orange", riverside: "riverside", riverside_sw: "riverside", coachella: "riverside",
+    sb_valley: "san_bernardino", sb_desert: "san_bernardino", morongo: "san_bernardino", imperial: "imperial", sd_north: "san_diego", sd_metro: "san_diego",
+    ventura: "ventura", ventura_east: "ventura", santabarbara: "santa_barbara", santamaria: "santa_barbara", slo: "san_luis_obispo", bakersfield: "kern", eastkern: "kern" };
+  function zipDone(area, where) {
+    engaged();
+    AN.send("zip_search_completed", { area: area, county: COUNTY_OF[area] || "los_angeles", where: where });
+  }
+  /* "Meaningful interaction" for the once-per-session feedback prompt. */
+  function engaged() { S.engage = (S.engage || 0) + 1; }
   function fmtDate(iso) {
     if (!iso) return "";
     var d = new Date(iso + "T12:00:00");
@@ -3755,7 +3949,8 @@ window.CLA_I18N = {
   var SOCIAL_LABEL = { instagram: "Instagram", facebook: "Facebook", youtube: "YouTube", tiktok: "TikTok", linkedin: "LinkedIn", x: "X" };
   function orgCard(o, extraLine) {
     var key = "org:" + o.id, h = [];
-    h.push('<article class="card c-' + esc(o.tag) + '">');
+    var ar = anRes(o);
+    h.push('<article class="card c-' + esc(o.tag) + '" data-rid="' + esc(ar.resource || "") + '" data-rcat="' + esc(ar.category || "") + '">');
     h.push('<div class="tags"><span class="tag">' + esc(tagLabel(o.tag)) + "</span>" + (o.lgbtq && o.tag !== "lgbtq" ? '<span class="tag lg">' + esc(t("tag_lgbtq")) + "</span>" : "") + "</div>");
     h.push("<h3>" + esc(o.name) + "</h3>");
     if (o.official) h.push('<p class="verif">' + esc(t("officialListing")) + (o.sourceUpdated ? " · " + esc(tf("offUpdated", fmtDate(o.sourceUpdated))) : "") + "</p>");
@@ -3772,14 +3967,15 @@ window.CLA_I18N = {
     if (o.desc) h.push('<p class="small">' + esc(L(o.desc)) + "</p>");
     h.push('<div class="actions">');
     if (o.phone) h.push('<a class="btn call" href="' + telHref(o.phone) + '">' + ico("phone") + " " + esc(t("call")) + ' <span class="sr">' + esc(o.name) + " " + esc(o.phone) + "</span></a>");
-    if (o.website) h.push('<a class="btn" href="' + esc(o.website) + '" target="_blank" rel="noopener">' + ico("globe") + " " + esc(t("website")) + "</a>");
-    if (o.cprLink && /^https:\/\//.test(o.cprLink)) h.push('<a class="btn" href="' + esc(o.cprLink) + '" target="_blank" rel="noopener">' + esc(t("cprSignup")) + ' <span class="sr">' + esc(o.name) + "</span></a>");
+    if (o.website) h.push('<a class="btn" data-lt="website" href="' + esc(o.website) + '" target="_blank" rel="noopener">' + ico("globe") + " " + esc(t("website")) + "</a>");
+    if (o.cprLink && /^https:\/\//.test(o.cprLink)) h.push('<a class="btn" data-lt="cpr" href="' + esc(o.cprLink) + '" target="_blank" rel="noopener">' + esc(t("cprSignup")) + ' <span class="sr">' + esc(o.name) + "</span></a>");
     (o.social || []).slice(0, 3).forEach(function (x) {
       if (!x || !SOCIAL_LABEL[x.kind] || !/^https:\/\//.test(x.url || "")) return;
-      h.push('<a class="btn" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(SOCIAL_LABEL[x.kind]) + ' <span class="sr">' + esc(o.name) + "</span></a>");
+      h.push('<a class="btn" data-lt="' + esc(x.kind) + '" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(SOCIAL_LABEL[x.kind]) + ' <span class="sr">' + esc(o.name) + "</span></a>");
     });
-    if (o.address && (o.addressMode === "shown" || o.addressMode === "unconfirmed")) h.push('<a class="btn" href="' + esc(mapsSearch(o.address)) + '" target="_blank" rel="noopener">' + ico("pin") + " " + esc(t("map")) + "</a>");
+    if (o.address && (o.addressMode === "shown" || o.addressMode === "unconfirmed")) h.push('<a class="btn" data-lt="directions" href="' + esc(mapsSearch(o.address)) + '" target="_blank" rel="noopener">' + ico("pin") + " " + esc(t("map")) + "</a>");
     h.push('<button class="btn" data-act="save" data-key="' + key + '" aria-pressed="' + isSaved(key) + '">' + (isSaved(key) ? esc(t("savedBtn")) : ico("star") + " " + esc(t("save"))) + "</button>");
+    h.push('<button class="btn" data-act="share" data-key="' + key + '">' + esc(t("share")) + ' <span class="sr">' + esc(o.name) + "</span></button>");
     h.push("</div>");
     var mine = myRating(o.id);
     if (mine) {
@@ -3932,6 +4128,7 @@ window.CLA_I18N = {
     el.hidden = false;
     var total = out.res.length + out.emp.length, h = [];
     if (!total) {
+      if (S.rsNoneSent !== S.rsQ) { S.rsNoneSent = S.rsQ; AN.send("search_no_results", { where: "reentry" }); }
       h.push('<div class="card"><h3>' + esc(t("rsNoneTitle")) + '</h3><p class="small">' + esc(t("rsNoneBody")) + '</p>' +
         '<button class="btn primary" data-act="reportMissing">' + esc(t("rsSuggest")) + "</button></div>");
       el.innerHTML = h.join(""); return;
@@ -3979,6 +4176,7 @@ window.CLA_I18N = {
     h.push('<p class="privacy-note small">' + ico("lock") + " " + esc(t("zipPrivate")) + "</p>");
     h.push('<div class="res-head"><h2>' + esc(label.join(" · ")) + '</h2><button class="linkbtn" data-act="homeclear">' + esc(t("clearBtn")) + "</button></div>");
     h.push('<p class="small muted" aria-live="polite">' + esc(tf("results", list.length)) + (S.homeArea ? " · " + esc(t("approx")) : "") + "</p>");
+    if (!cards.length) AN.send("search_no_results", { where: "home", category: S.homeCat });
     h.push(cards.length ? cards.slice(0, limit).join("") : '<p class="muted">' + esc(t("noResults")) + "</p>");
     if (cards.length > limit) h.push('<button class="btn" data-act="homemore">' + esc(tf("moreOrgs", cards.length - limit)) + "</button>");
     el.hidden = false; el.innerHTML = h.join("");
@@ -4023,21 +4221,98 @@ window.CLA_I18N = {
       '<div class="zipbar-row"><input id="homezip" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]*" placeholder="' + esc(t("zipEnter")) + '" value="' + esc(S.homeZip || "") + '" autocomplete="off" aria-describedby="homezip-err">' +
       '<button class="zipbar-go" type="submit">' + esc(t("find")) + "</button></div>" +
       '<p id="homezip-err" class="small zip-err" role="alert">' + esc(S.homeZipErr || "") + "</p></form>");
-    h.push('<section class="stack ask-home" aria-labelledby="ask-home-h">' +
-      '<h2 id="ask-home-h" class="ask-home-h">' + ico("ask", "h-ico") + " " + esc(t("askTitle")) + "</h2>" +
-      '<p class="ask-disclosure">' + ico("info") + " " + esc(t("askDisclosure")) + "</p>" +
-      askFormHTML() + "</section>");
+    h.push('<a class="helpnow" href="#/help"><span class="helpnow-ico" aria-hidden="true">' + ico("phone") + "</span><span><b>" + esc(t("helpNow")) + '</b><span class="helpnow-sub">' + esc(t("helpNowSub")) + "</span></span></a>");
     h.push('<section class="stack"><h2>' + esc(t("whatNeed")) + "</h2>" +
       (showComing() ? '<a class="coming c-reentry" href="#/reentry"><h2><span class="tile-ico">' + ico("door") + "</span> " + esc(t("comingHome")) + "</h2><p>" + esc(t("comingHomeBody")) + "</p></a>" : "") +
       '<div class="more"><button class="more-btn" data-act="moretoggle" aria-expanded="' + (!!S.moreOpen) + '" aria-controls="more-panel"><span>' + esc(t("additional")) + '</span><span class="chev" aria-hidden="true">' + (S.moreOpen ? "▲" : "▼") + "</span></button>" +
       '<div id="more-panel" class="tiles more-panel"' + (S.moreOpen ? "" : " hidden") + ">" + alphaBy(EXTRA_CATS, catLabel).map(tileHTML).join("") + "</div></div>" +
       '<div class="tiles">' + alphaBy(HOME_CATS, catLabel).map(tileHTML).join("") + "</div></section>");
     h.push('<section id="results" class="stack" hidden></section>');
+    h.push('<section class="stack ask-home" aria-labelledby="ask-home-h">' +
+      '<h2 id="ask-home-h" class="ask-home-h">' + ico("ask", "h-ico") + " " + esc(t("askTitle")) + "</h2>" +
+      '<p class="ask-disclosure">' + ico("info") + " " + esc(t("askDisclosure")) + "</p>" +
+      askFormHTML() + "</section>");
     var nSaved = savedList().length;
     h.push('<a class="savedbar" href="#/saved"><span class="tile-ico">' + ico("star") + "</span>" +
       '<span class="savedbar-txt"><b>' + esc(t("savedHome")) + '</b><span class="small muted">' +
       esc(nSaved ? tf("savedCount", nSaved) : t("savedHint")) + "</span></span>" +
       '<span class="chev" aria-hidden="true">›</span></a>');
+    return h.join("");
+  }
+
+  /* ---------- Help Me Now ----------
+     Emergency services first, then same-day community help, clearly separated.
+     No AI step, no ZIP needed, no floating Ask button on this page. */
+  function pageHelp() {
+    var dv = ((D.safety && D.safety.hotlines) || []).filter(function (x) { return x.id === "ndvh"; })[0];
+    var h = [back("#/")];
+    h.push('<header class="stack"><h1>' + esc(t("helpNow")) + "</h1><p>" + esc(t("helpIntro")) + "</p></header>");
+    h.push('<section class="stack" aria-labelledby="hn-em"><h2 id="hn-em">' + esc(t("helpEmergency")) + "</h2>");
+    h.push('<a class="btn call big-call" href="tel:911">' + ico("phone") + " " + esc(t("help911")) + "</a>");
+    h.push('<article class="card hot"><h3>' + esc(t("help988")) + '</h3><p class="small">' + esc(t("help988Body")) + '</p><div class="actions">' +
+      '<a class="btn call" href="tel:988">' + ico("phone") + " " + esc(t("call")) + " 988</a>" +
+      '<a class="btn" href="sms:988">' + esc(t("textBtn")) + " 988</a></div></article>");
+    if (dv) h.push('<article class="card hot"><h3>' + esc(t("helpDV")) + '</h3><p class="small">' + esc(L(dv.when)) + '</p><div class="actions">' +
+      '<a class="btn call" href="' + telHref(dv.phone) + '">' + ico("phone") + " " + esc(dv.phone) + "</a>" +
+      (dv.sms ? '<a class="btn" href="sms:' + esc(dv.sms.number) + "?&body=" + encodeURIComponent(dv.sms.body) + '">' + esc(tf("textStart", dv.sms.number, dv.sms.body)) + "</a>" : "") +
+      '</div><a class="small" href="#/safety">' + esc(t("helpSafetyMore")) + " →</a></article>");
+    h.push("</section>");
+    h.push('<section class="stack" aria-labelledby="hn-today"><h2 id="hn-today">' + esc(t("helpToday")) + '</h2><p class="callout small">' + esc(t("helpTodayNote")) + "</p>");
+    [["helpShelter", "helpShelterBody", "housing"], ["helpFood", "helpFoodBody", "food"]].forEach(function (x) {
+      h.push('<article class="card"><h3>' + esc(t(x[0])) + '</h3><p class="small">' + esc(t(x[1])) + '</p><div class="actions">' +
+        '<a class="btn call" href="tel:211">' + ico("phone") + " " + esc(t("call")) + " 211</a>" +
+        '<a class="btn" href="#/?cat=' + x[2] + '">' + esc(t("helpSeeList")) + " →</a></div></article>");
+    });
+    h.push('<article class="card"><h3>' + esc(t("helpMH")) + '</h3><p class="small">' + esc(t("helpMHBody")) + '</p><div class="actions">' +
+      '<a class="btn call" href="tel:18008547771">' + ico("phone") + " 800-854-7771</a></div></article>");
+    h.push("</section>");
+    return h.join("");
+  }
+
+  /* ---------- quick feedback ("Was Connect LA easy to use?") ----------
+     Shown at most once per browsing session, inline at the foot of a page
+     (never a pop-up), only after two meaningful actions, and never on Safety,
+     Help Me Now or the Ask page. Always available from the footer link. */
+  var FB_REASONS = ["rs_notfound", "rs_incorrect", "rs_hard", "rs_contact", "rs_other"];
+  function fbSessionDone() { try { return sessionStorage.getItem("cla_fbq") === "1"; } catch (e) { return !!S.fbqDone; } }
+  function fbSessionMark() { S.fbqDone = true; try { sessionStorage.setItem("cla_fbq", "1"); } catch (e) {} }
+  function fbQuickHTML(always) {
+    var st = S.fbqStep || "";
+    if (!always && !st && fbSessionDone()) return "";
+    var h = ['<section class="card fbq" aria-labelledby="fbq-h" aria-live="polite">'];
+    if (st === "done") {
+      h.push('<h2 id="fbq-h" class="fbq-h">' + esc(t("fbqThanks")) + "</h2>");
+    } else if (st === "reasons") {
+      h.push('<h2 id="fbq-h" class="fbq-h">' + esc(t("fbqWhy")) + '</h2><div class="fbq-reasons">');
+      FB_REASONS.forEach(function (r) { h.push('<button class="btn" data-act="fbqreason" data-r="' + r + '">' + esc(t(r)) + "</button>"); });
+      h.push('</div><button class="linkbtn" data-act="fbqreason" data-r="">' + esc(t("fbqSkip")) + "</button>");
+    } else {
+      h.push('<h2 id="fbq-h" class="fbq-h">' + esc(t("fbqQ")) + '</h2><div class="thumbs">' +
+        '<button class="thumb" data-act="fbqrate" data-v="up"><span class="fbq-emo" aria-hidden="true">👍</span><span>' + esc(t("fbqYes")) + "</span></button>" +
+        '<button class="thumb" data-act="fbqrate" data-v="down"><span class="fbq-emo" aria-hidden="true">👎</span><span>' + esc(t("fbqNo")) + "</span></button></div>" +
+        (always ? "" : '<button class="linkbtn" data-act="fbqclose">' + esc(t("fbqNotNow")) + "</button>"));
+    }
+    h.push("</section>");
+    return h.join("");
+  }
+  var FB_NEVER = ["/safety", "/help", "/ask", "/admin", "/poster", "/about", "/feedback"];
+  function fbPromptHTML(p) {
+    if (S.fbqStep) return fbQuickHTML(false);
+    if (fbSessionDone() || (S.engage || 0) < 2 || FB_NEVER.indexOf(p) > -1) return "";
+    return fbQuickHTML(false);
+  }
+  function fbSend(rating, reason) {
+    var rec = { id: "f" + Date.now(), rating: rating, note: reason ? I.en[reason] : "", source: "quick", lang: S.lang, created_at: new Date().toISOString() };
+    var list = load("feedback", []); list.push(rec); store("feedback", list);
+    /* With analytics on, ratings are counted there; the Airtable relay is
+       kept for issue reports, which need a person to follow up. */
+    if (!AN.on()) sendRecord("feedback", rec);
+  }
+  function pageFeedback() {
+    var h = [back("#/")];
+    h.push('<header class="stack"><h1>' + esc(t("fbPageTitle")) + "</h1><p>" + esc(t("fbPageIntro")) + "</p></header>");
+    h.push(fbQuickHTML(true));
+    h.push('<a class="small" href="#/about">' + esc(t("fbPageMore")) + " →</a>");
     return h.join("");
   }
 
@@ -4322,7 +4597,7 @@ window.CLA_I18N = {
 
   function pageSafety() {
     var s = D.safety, h = [];
-    h.push('<header class="stack"><h1>' + esc(t("safetyTitle")) + "</h1><p>" + esc(t("safetyIntro")) + "</p></header>");
+    h.push('<header class="stack"><h1>' + esc(t("safetyTitle")) + "</h1><p>" + esc(t("safetyIntro")) + '</p><p class="small muted">' + esc(t("quickExitNote")) + "</p></header>");
     h.push('<section class="tips" aria-labelledby="tips-h"><h2 id="tips-h">' + ico("lock", "h-ico") + " " + esc(t("safetyTips")) + '</h2><ul class="plain"><li>' + esc(t("tip1")) + "</li><li>" + esc(t("tip2")) + "</li><li>" + esc(t("tip3")) + "</li><li>" + esc(t("quickExitTip")) + "</li></ul></section>");
     h.push('<a class="btn call" href="tel:911" style="border-color:var(--danger);color:var(--danger)">' + ico("phone") + " 911</a>");
     h.push('<section class="stack"><h2>' + esc(t("hotlines")) + "</h2>");
@@ -4490,6 +4765,8 @@ window.CLA_I18N = {
     h.push('<section class="hero">' + lockupHTML() + "</section>");
     h.push('<header class="stack"><h1>' + esc(t("aboutTitle")) + '</h1><p class="about-body">' + esc(t("aboutBody")) + "</p></header>");
     h.push('<section class="callout stack"><h2>' + esc(t("aboutVerify")) + '</h2><p class="small">' + esc(t("aboutVerifyBody")) + "</p></section>");
+    h.push('<section class="card stack" id="privacy"><h2>' + esc(t("privTitle")) + '</h2><p class="small">' + esc(t("privNoAccount")) + '</p><p class="small">' +
+      esc(t(AN.on() ? "privAnalyticsOn" : "privAnalyticsOff")) + '</p><p class="small">' + esc(t("privNever")) + '</p><p class="small">' + esc(t("quickExitNote")) + "</p></section>");
     h.push(feedbackHTML());
     return h.join("");
   }
@@ -4729,6 +5006,7 @@ window.CLA_I18N = {
     var os = orgs().concat(OFF.orgs).filter(function (o) { return s.indexOf("org:" + o.id) > -1; });
     var es = employers().filter(function (e) { return s.indexOf("emp:" + e.id) > -1; });
     if (!os.length && !es.length) h.push('<p class="muted">' + esc(t("savedEmpty")) + "</p>");
+    else h.push('<button class="btn" data-act="clearsaved">' + esc(t(S.confirmClearSaved ? "clearSavedConfirm" : "clearSaved")) + "</button>");
     os.forEach(function (o) { h.push(orgCard(o)); });
     es.forEach(function (e) { h.push(empCard(e)); });
     return h.join("");
@@ -4963,6 +5241,10 @@ window.CLA_I18N = {
     (parts[1] || "").split("&").forEach(function (kv) { if (!kv) return; var p = kv.split("="); params[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ""); });
     return { path: path, params: params };
   }
+  function isPilot() { return !!(window.CLA_CONFIG && window.CLA_CONFIG.pilot); }
+  /* A new key for the pilot banner, so people who dismissed the old
+     development notice still see the pilot notice once. */
+  function bannerKey() { return isPilot() ? "pilotBannerDismissed" : "bannerDismissed"; }
   function navFor(path) {
     if (path === "/map") return "map";
     if (path === "/safety") return "safety";
@@ -4979,6 +5261,8 @@ window.CLA_I18N = {
     else if (p === "/reentry") html = pageReentry();
     else if (p === "/support") html = pageSupport(r.params);
     else if (p === "/work") html = pageWork();
+    else if (p === "/help") html = pageHelp();
+    else if (p === "/feedback") html = pageFeedback();
     else if (p === "/centers") html = pageCenters(r.params);
     else if (p === "/employers") html = pageEmployers();
     else if (p === "/rights") html = pageRights();
@@ -5009,12 +5293,13 @@ window.CLA_I18N = {
         ? '<button class="exit-btn" data-act="exit" aria-label="' + esc(t("quickExit")) + ": " + esc(t("quickExitHint")) + '">✕ ' + esc(t("quickExitShort")) + "</button>"
         : '<a class="exit-btn home-btn" href="#/" aria-label="' + esc(t("backHome")) + '">✕ ' + esc(t("quickExitShort")) + "</a>") +
       "</div></header>");
-    if (!load("bannerDismissed", false)) shell.push('<div class="banner" role="note"><span class="banner-ico">' + ico("info") + "</span><span>" + esc(t("devBanner")) + '</span><button data-act="banner">' + esc(t("dismiss")) + "</button></div>");
-    shell.push('<main id="main" tabindex="-1"' + ((p === "/" || p === "") ? ' class="home-compact"' : "") + ">" + html + "</main>");
+    if (!load(bannerKey(), false)) shell.push('<div class="banner" role="note"><span class="banner-ico">' + ico("info") + "</span><span>" + esc(t(isPilot() ? "pilotBanner" : "devBanner")) + '</span><button data-act="banner">' + esc(t("dismiss")) + "</button></div>");
+    shell.push('<main id="main" tabindex="-1"' + ((p === "/" || p === "") ? ' class="home-compact"' : "") + ">" + html + fbPromptHTML(p === "" ? "/" : p) + "</main>");
     /* The admin link only shows once this device is signed in. The route still
        works by typing #/admin — this just keeps an "Admin Tools" link off every
        public page, where it is clutter for the people the app is actually for. */
     shell.push('<footer class="foot"><span>' + esc(tf("footerData", fmtDate(D.dataUpdated))) + "</span>" +
+      '<a href="#/feedback">' + esc(t("fbLink")) + "</a>" +
       (adminUnlocked() ? '<a href="#/admin">' + esc(t("team")) + "</a>" : "") + "</footer>");
     shell.push('<div class="dock"><div class="hotbar" role="group" aria-label="' + esc(t("getHelpNow")) + '">' +
       '<a href="tel:211"><b>211</b><span>' + esc(t("em_211")) + "</span></a>" +
@@ -5031,7 +5316,7 @@ window.CLA_I18N = {
     /* Floating Ask button. Not on the home screen (the Ask bar is already
        there), not on the Ask page itself, and not on Safety, where someone is
        in a hurry and the hotlines must stay unobstructed. */
-    if (["/", "", "/ask", "/safety", "/admin", "/poster"].indexOf(p) < 0) {
+    if (["/", "", "/ask", "/safety", "/help", "/admin", "/poster"].indexOf(p) < 0) {
       shell.push('<a class="ask-fab" href="#/ask" aria-label="' + esc(t("askTitle")) + '"><span class="ask-fab-ico">' + ico("ask") + "</span>" +
         '<span class="ask-fab-txt">' + esc(t("askFab")) + "</span></a>");
     }
@@ -5056,6 +5341,15 @@ window.CLA_I18N = {
         if (S.askRec) { try { S.askRec.stop(); } catch (e) {} S.askRec = null; }
         if (S.askSpeaking && window.speechSynthesis) { window.speechSynthesis.cancel(); }
         S.askSpeaking = false; S.askStatus = "";
+      }
+    }
+    if (p !== lastPath) {
+      S.fbqStep = (S.fbqStep === "done" || S.fbqStep === "reasons") ? "" : S.fbqStep;
+      S.confirmClearSaved = false;
+      AN.send("page_view", { path: (p || "/").replace(/^\//, "") || "home" });
+      if (/^\/(seniors|youth|lifeskills|lgbtq|library|jobs|transport|centers|help)$/.test(p)) {
+        engaged();
+        AN.send("category_selected", { category: p.slice(1), where: "tile" });
       }
     }
     render();
@@ -5089,7 +5383,35 @@ window.CLA_I18N = {
     if (el.tagName === "SELECT" || (el.tagName === "INPUT" && el.type !== "checkbox")) return;
     var queue = allOrgs().filter(function (o) { return !o.verified && !o.hidden; });
     switch (act) {
-      case "lang": S.lang = S.lang === "en" ? "es" : "en"; store("lang", S.lang); render(); break;
+      case "lang": S.lang = S.lang === "en" ? "es" : "en"; store("lang", S.lang); AN.send("language_changed", { language: S.lang }); render(); break;
+      case "fbqrate":
+        fbSessionMark();
+        AN.send("feedback_submitted", { rating: el.dataset.v === "up" ? "yes" : "no", where: (parse().path || "/").replace(/^\//, "") || "home" });
+        if (el.dataset.v === "up") { fbSend("up", ""); S.fbqStep = "done"; } else { S.fbqStep = "reasons"; }
+        render(); break;
+      case "fbqreason":
+        if (el.dataset.r) AN.send("feedback_reason_selected", { reason: el.dataset.r.replace(/^rs_/, "") });
+        fbSend("down", el.dataset.r || ""); S.fbqStep = "done"; render(); break;
+      case "fbqclose": fbSessionMark(); S.fbqStep = ""; render(); break;
+      case "share": {
+        var sk = el.dataset.key || "", so = orgs().concat(OFF.orgs).filter(function (o) { return "org:" + o.id === sk; })[0];
+        if (!so) break;
+        var lines = [so.name];
+        if (so.phone) lines.push(so.phone);
+        if (so.address && (so.addressMode === "shown" || so.addressMode === "unconfirmed")) lines.push(so.address);
+        if (so.website) lines.push(so.website);
+        lines.push(t("shareFoot"));
+        var stext = lines.join("\n"), surl = location.origin + "/";
+        AN.send("resource_shared", anRes(so));
+        if (navigator.share) { navigator.share({ title: so.name, text: stext, url: surl }).catch(function () {}); }
+        else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(stext + "\n" + surl).then(function () { el.textContent = t("copied"); }, function () {});
+        } else { location.href = "sms:?&body=" + encodeURIComponent(stext + "\n" + surl); }
+        break;
+      }
+      case "clearsaved":
+        if (!S.confirmClearSaved) { S.confirmClearSaved = true; render(); break; }
+        store("saved", []); S.confirmClearSaved = false; updateSavedCount(); render(); break;
       case "ctrmore": S.ctrShowAll = true; render(); break;
       case "adminSetPass": {
         var p1 = (document.getElementById("g_pass") || {}).value || "";
@@ -5111,9 +5433,10 @@ window.CLA_I18N = {
       }
       case "adminLock": setAdminUnlocked(false); render(); break;
       case "adminChangePass": store("adminPass", ""); setAdminUnlocked(false); render(); break;
-      case "banner": store("bannerDismissed", true); render(); break;
+      case "banner": store(bannerKey(), true); render(); break;
       case "homecat":
         S.homeCat = el.dataset.cat === S.homeCat ? "all" : el.dataset.cat; S.homeShowAll = false;
+        if (S.homeCat !== "all") { engaged(); AN.send("category_selected", { category: S.homeCat, where: "home" }); }
         if (location.hash.indexOf("cat=") > -1) { history.replaceState(null, "", "#/"); }
         render();
         var rs = document.getElementById("results"); if (rs && !rs.hidden) rs.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -5133,6 +5456,7 @@ window.CLA_I18N = {
       case "save":
         toggleSave(el.dataset.key);
         var sv = isSaved(el.dataset.key);
+        if (sv) { var sc = el.closest("article.card"); if (sc) AN.send("resource_saved", { resource: sc.dataset.rid, category: sc.dataset.rcat }); }
         el.setAttribute("aria-pressed", sv);
         el.innerHTML = sv ? esc(t("savedBtn")) : ico("star") + " " + esc(t("save"));
         updateSavedCount();
@@ -5220,6 +5544,7 @@ window.CLA_I18N = {
       S.rsZip = rz; S.rsShowAll = false;
       S.rsErr = (rz && !ra) ? t("zipBad") : "";
       S.rsArea = ra || "";
+      if (ra) zipDone(ra, "reentry"); else if (S.rsQ) engaged();
       render();
       var rr = document.getElementById("rs-results"); if (rr && !rr.hidden) rr.scrollIntoView({ block: "nearest" });
       return;
@@ -5231,7 +5556,7 @@ window.CLA_I18N = {
       S.ctrShowAll = false;
       if (!cz) { S.ctrZip = ""; S.ctrArea = ""; S.ctrErr = ""; }
       else if (!ca) { S.ctrErr = t("zipBad"); }
-      else { S.ctrZip = cz; S.ctrArea = ca; S.ctrErr = ""; }
+      else { S.ctrZip = cz; S.ctrArea = ca; S.ctrErr = ""; zipDone(ca, "centers"); }
       render();
       var cl = document.getElementById(S.ctrErr ? "ctrzip" : "ctr-list");
       if (cl) { if (S.ctrErr) cl.focus(); else cl.scrollIntoView({ block: "start", behavior: "smooth" }); }
@@ -5242,7 +5567,7 @@ window.CLA_I18N = {
       var hz = document.getElementById("homezip").value.replace(/\D/g, "");
       var ha = /^\d{5}$/.test(hz) ? zipArea(hz) : null;
       S.homeZip = hz; S.homeShowAll = false;
-      if (!ha) { S.homeZipErr = t("zipBad"); S.homeArea = ""; } else { S.homeZipErr = ""; S.homeArea = ha; }
+      if (!ha) { S.homeZipErr = t("zipBad"); S.homeArea = ""; } else { S.homeZipErr = ""; S.homeArea = ha; zipDone(ha, "home"); }
       render();
       if (ha) { var rz = document.getElementById("results"); if (rz) rz.scrollIntoView({ block: "start", behavior: "smooth" }); }
       else { var iz = document.getElementById("homezip"); if (iz) iz.focus(); }
@@ -5292,7 +5617,7 @@ window.CLA_I18N = {
       var tz = document.getElementById("trzip").value.replace(/\D/g, "");
       var ta = /^\d{5}$/.test(tz) ? zipArea(tz) : null;
       S.trZip = tz;
-      if (!ta) { S.trErr = t("zipBad"); } else { S.trErr = ""; S.trArea = ta; }
+      if (!ta) { S.trErr = t("zipBad"); } else { S.trErr = ""; S.trArea = ta; zipDone(ta, "transport"); }
       render();
       return;
     }
@@ -5302,7 +5627,7 @@ window.CLA_I18N = {
       var area = /^\d{5}$/.test(z) ? zipArea(z) : null;
       S.mapZip = z;
       if (!area) { S.mapErr = t("zipBad"); S.mapPoint = null; }
-      else { S.mapErr = ""; S.mapArea = ""; S.mapPoint = AREAS[area].p; S.mapLabel = z + " (" + AREAS[area][S.lang] + ")"; }
+      else { S.mapErr = ""; S.mapArea = ""; S.mapPoint = AREAS[area].p; S.mapLabel = z + " (" + AREAS[area][S.lang] + ")"; zipDone(area, "map"); }
       render();
       var ze = document.getElementById(S.mapErr ? "mapzip" : "main"); if (ze) ze.focus({ preventScroll: !S.mapErr });
     } else if (f.dataset.form === "report") {
@@ -5368,7 +5693,33 @@ window.CLA_I18N = {
 
 
   window.addEventListener("hashchange", onRoute);
+
+  /* Session start: read the campaign label from a QR link (utm_*), send it
+     once, then remove it from the address bar so it is not passed along when
+     someone shares or bookmarks the page. */
+  (function () {
+    var q = {};
+    try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
+    var ref = "";
+    try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh && rh !== location.hostname) ref = rh; } } catch (e) {}
+    if (AN.fresh) AN.send("session_started", { utm_source: q.utm_source, utm_medium: q.utm_medium, utm_campaign: q.utm_campaign, referrer_domain: ref });
+    if (location.search && history.replaceState) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} }
+  })();
   onRoute();
+
+  /* Taps on a resource card's Call / Website / Directions / social links. */
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("article.card[data-rcat] .actions a");
+    if (!a) return;
+    var card = a.closest("article.card"), r = { resource: card.dataset.rid, category: card.dataset.rcat };
+    var href = a.getAttribute("href") || "";
+    if (href.indexOf("tel:") === 0) AN.send("resource_call_clicked", r);
+    else if (a.dataset.lt === "directions") AN.send("directions_clicked", r);
+    else if (/^https?:/.test(href)) { r.link_type = a.dataset.lt || "website"; AN.send("external_link_clicked", r); }
+  }, true);
+  document.addEventListener("focusin", function (ev) {
+    if (ev.target && ev.target.id === "ask-q" && !S.askOpenedSent) { S.askOpenedSent = true; engaged(); AN.send("ai_assistant_opened", { where: (parse().path || "/").replace(/^\//, "") || "home" }); }
+  });
 
   /* Feedback sent with no signal (or before the relay was set up) is still on
      the phone. Try those again once, a few seconds after the page settles, so
