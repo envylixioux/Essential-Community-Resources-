@@ -1,6 +1,9 @@
 [build]
-  command = "npm run build"
-  publish = "dist"
+  # The live Connect LA app is the single-file build in docs/ (no build step).
+  # The React/Vite version at the repo root is not what users see; to deploy
+  # it instead, use: command = "npm run build", publish = "dist".
+  command = ""
+  publish = "docs"
 
 # Single page app: every path has to serve index.html or a refresh on
 # /map returns a 404.
