@@ -220,3 +220,6 @@ Branching: `main` = production (connectlaapp.netlify.app), `development` = testi
 - **Home order:** banner, logo (35% smaller), ZIP, Help Me Now, categories, AI assistant, saved. `#/help` = emergencies (911, 988, DV) then same-day community help; no Ask button there.
 - **Feedback:** "Was Connect LA easy to use?" appears inline once per session after two meaningful actions, never on Safety/Help/Ask/About; reasons after thumbs down; always available at `#/feedback` (footer link). Counted in analytics when on; otherwise sent through the Airtable relay.
 - Cards gained Share (native share, else copy) and Saved gained "Clear all saved" (two taps).
+- Home screen renders at full size (the old 80% zoom put text under 16px). Logo 112px.
+- The assistant is labelled "Connect LA Assistant — automated resource guide, not a live person" (EN/ES): it runs on-device rules over the directory and calls no AI model (`askEndpoint` is empty on production).
+- Employers: 116 "Community Reported" employers from a printed felon-friendly list (`cemp()`), shown after the 31 confirmed second-chance employers under "Also on community job lists (not confirmed)", with no check mark, their own note, and a web-search careers link instead of an unchecked URL. Closed companies, duplicates and chains with no SoCal presence were left out (see the comment above the list).

@@ -136,7 +136,7 @@ p { margin: 0; }
 .logo-lg { width: 72px; height: 72px; font-size: 36px; }
 .logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
 /* full lockup (phone + ConnectLA wordmark + roots) */
-.logo-lock { width: min(140px, 50%); height: auto; display: block; }
+.logo-lock { width: min(112px, 40%); height: auto; display: block; }
 :root[data-theme="dark"] .logo-lock { background: #fdfaf4; border-radius: 18px; padding: 10px 12px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-lock { background: #fdfaf4; border-radius: 18px; padding: 10px 12px; } }
 .top-actions { display: flex; gap: 8px; }
@@ -554,13 +554,9 @@ html { scroll-padding-bottom: calc(var(--dock-h, 122px) + 12px); }
 .rated .ico-svg { width: 17px; height: 17px; flex: 0 0 auto; }
 .rated .muted { font-weight: 400; }
 
-/* Home screen: text and display 20% smaller, with tap targets held at 44px */
-.home-compact { zoom: .8; }
-.home-compact .zipbar-row input, .home-compact .zipbar-go, .home-compact .tile,
-.home-compact .askbar, .home-compact .savedbar, .home-compact .more-btn, .home-compact .coming {
-  min-height: 55px;
-}
-.home-compact .tile { min-height: 105px; }
+/* Home screen renders at full size (2026-12-02): the old 80% zoom put body
+   text under the 16px accessibility floor. Space was recovered instead with
+   a smaller logo and the new section order. */
 
 /* The assistant, inline on the home screen */
 .ask-home { background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 14px; gap: 8px; }
@@ -2227,6 +2223,22 @@ window.CLA_DATA = {
     return e;
   }
 
+  /* Employers from community-shared lists: unconfirmed, no official source.
+     Careers button opens a web search for the company's own job site rather
+     than a link we have not checked. */
+  function cemp(id, name, industries) {
+    return emp(id, name, industries, "https://www.google.com/search?q=" + encodeURIComponent(name.split(" (")[0] + " careers jobs"), {
+      second_chance_status: "community",
+      verification_type: "Community Reported",
+      verification_source: "Printed employer list shared at a community program",
+      verification_url: "",
+      verification_date: "2026-12-02",
+      location_scope: "Check for locations near you",
+      los_angeles_available: false,
+      search_term: name.split(" (")[0]
+    });
+  }
+
   var employers = [
     emp("walmart", "Walmart", ["retail", "warehouse"], "https://careers.walmart.com", { entry_level: true }),
     emp("target", "Target", ["retail", "warehouse"], "https://corporate.target.com/careers", { entry_level: true }),
@@ -2279,7 +2291,134 @@ window.CLA_DATA = {
       entry_level: true, training_available: true, reentry_program_available: true, no_experience: true,
       search_term: "",
       desc: { en: "Nonprofit that offers job readiness classes and paid transitional jobs for people with barriers to work, including a record.", es: "Organización sin fines de lucro que ofrece clases de preparación laboral y empleos transitorios pagados para personas con barreras para trabajar, incluidos antecedentes." }
-    })
+    }),
+    /* ---- Community Reported (added 2026-12-02) ----
+       From a printed "Felon Friendly Employers" list shared at a community
+       program. NOT confirmed: being on that list does not mean a company has
+       a second-chance policy. Shown after the confirmed employers, with no
+       check mark and with their own note. Left out: duplicates of confirmed
+       employers above (AT&T, Home Depot, Lowe's, McDonald's, PepsiCo /
+       Frito-Lay, Walgreens, Kroger), companies that have closed (Bed Bath &
+       Beyond stores, Toys "R" Us, HH Gregg, Kelly-Moore Paints, Kmart and
+       Sears in CA), Community Education Centers (now GEO Group), and chains
+       with no Southern California presence (ShopRite, Braum's, Rumpke,
+       Deer Park water). */
+    cemp("c_aamco", "Aamco", ["transport"]),
+    cemp("c_acehardware", "Ace Hardware", ["retail"]),
+    cemp("c_alliedvanlines", "Allied Van Lines", ["transport"]),
+    cemp("c_americangreetings", "American Greetings", ["manufacturing"]),
+    cemp("c_andersenwindows", "Andersen Windows", ["manufacturing", "construction"]),
+    cemp("c_apple", "Apple", ["tech", "retail"]),
+    cemp("c_aramark", "Aramark", ["food", "hospitality"]),
+    cemp("c_avon", "Avon", ["retail"]),
+    cemp("c_baskinrobbins", "Baskin-Robbins", ["food"]),
+    cemp("c_stanleyblackdecker", "Stanley Black & Decker", ["manufacturing"]),
+    cemp("c_bluecrossblueshield", "Blue Cross Blue Shield (Anthem, Blue Shield of California)", ["office", "healthcare"]),
+    cemp("c_bridgestone", "Bridgestone (Firestone)", ["manufacturing", "transport"]),
+    cemp("c_buffalowildwings", "Buffalo Wild Wings", ["food"]),
+    cemp("c_campbells", "Campbell's", ["manufacturing"]),
+    cemp("c_canon", "Canon", ["tech", "office"]),
+    cemp("c_carlsjr", "Carl's Jr.", ["food"]),
+    cemp("c_caterpillar", "Caterpillar", ["manufacturing", "construction"]),
+    cemp("c_cdw", "CDW", ["tech"]),
+    cemp("c_chilis", "Chili's", ["food"]),
+    cemp("c_chipotle", "Chipotle", ["food"]),
+    cemp("c_cintas", "Cintas", ["warehouse", "transport"]),
+    cemp("c_conagrabrands", "Conagra Brands", ["manufacturing"]),
+    cemp("c_dairyqueen", "Dairy Queen", ["food"]),
+    cemp("c_deltafaucet", "Delta Faucet", ["manufacturing"]),
+    cemp("c_dennys", "Denny's", ["food"]),
+    cemp("c_dole", "Dole", ["food", "warehouse"]),
+    cemp("c_dollarrentacar", "Dollar Rent A Car", ["transport"]),
+    cemp("c_dollartree", "Dollar Tree", ["retail"]),
+    cemp("c_keurigdrpepper", "Keurig Dr Pepper", ["manufacturing", "warehouse"]),
+    cemp("c_dunloptires", "Dunlop Tires", ["manufacturing"]),
+    cemp("c_dunkin", "Dunkin'", ["food"]),
+    cemp("c_dupont", "DuPont", ["manufacturing"]),
+    cemp("c_duracell", "Duracell", ["manufacturing"]),
+    cemp("c_epson", "Epson", ["tech"]),
+    cemp("c_ermco", "ERMCO", ["manufacturing"]),
+    cemp("c_familydollar", "Family Dollar", ["retail"]),
+    cemp("c_firestonecompleteautocar", "Firestone Complete Auto Care", ["transport", "retail"]),
+    cemp("c_pilotflyingj", "Pilot Flying J", ["transport", "food"]),
+    cemp("c_fruitoftheloom", "Fruit of the Loom", ["manufacturing"]),
+    cemp("c_fujifilm", "Fujifilm", ["tech", "manufacturing"]),
+    cemp("c_ge", "GE (General Electric)", ["manufacturing"]),
+    cemp("c_generalmills", "General Mills", ["manufacturing"]),
+    cemp("c_georgiapacific", "Georgia-Pacific", ["manufacturing"]),
+    cemp("c_goodwill", "Goodwill", ["retail"]),
+    cemp("c_grainger", "Grainger", ["warehouse"]),
+    cemp("c_greyhound", "Greyhound", ["transport"]),
+    cemp("c_hanes", "Hanes", ["manufacturing", "retail"]),
+    cemp("c_hilton", "Hilton", ["hospitality"]),
+    cemp("c_ibm", "IBM", ["tech"]),
+    cemp("c_innoutburger", "In-N-Out Burger", ["food"]),
+    cemp("c_jackinthebox", "Jack in the Box", ["food"]),
+    cemp("c_kfc", "KFC", ["food"]),
+    cemp("c_kohls", "Kohl's", ["retail"]),
+    cemp("c_kraftheinz", "Kraft Heinz", ["manufacturing"]),
+    cemp("c_longhornsteakhouse", "LongHorn Steakhouse", ["food"]),
+    cemp("c_lsgskychefs", "LSG Sky Chefs", ["food"]),
+    cemp("c_menswearhouse", "Men's Wearhouse", ["retail"]),
+    cemp("c_metalsusa", "Metals USA", ["manufacturing"]),
+    cemp("c_molsoncoors", "Molson Coors (Miller)", ["manufacturing"]),
+    cemp("c_motorola", "Motorola", ["tech"]),
+    cemp("c_thenewyorktimes", "The New York Times", ["office"]),
+    cemp("c_olivegarden", "Olive Garden", ["food"]),
+    cemp("c_philipmorris", "Philip Morris", ["manufacturing", "office"]),
+    cemp("c_pilgrims", "Pilgrim's", ["manufacturing"]),
+    cemp("c_redlobster", "Red Lobster", ["food"]),
+    cemp("c_redrobin", "Red Robin", ["food"]),
+    cemp("c_traderjoes", "Trader Joe's", ["retail"]),
+    cemp("c_tysonfoods", "Tyson Foods", ["manufacturing"]),
+    cemp("c_uhaul", "U-Haul", ["transport", "retail"]),
+    cemp("c_ussteel", "U.S. Steel", ["manufacturing"]),
+    cemp("c_volunteersofamerica", "Volunteers of America", ["office"]),
+    cemp("c_wendys", "Wendy's", ["food"]),
+    cemp("c_wyndhamhotels", "Wyndham Hotels", ["hospitality"]),
+    cemp("c_thesalvationarmy", "The Salvation Army", ["retail", "warehouse"]),
+    cemp("c_saralee", "Sara Lee (Bimbo Bakeries)", ["manufacturing"]),
+    cemp("c_shell", "Shell", ["transport", "retail"]),
+    cemp("c_sony", "Sony", ["tech"]),
+    cemp("c_subway", "Subway", ["food"]),
+    cemp("c_xerox", "Xerox", ["tech", "office"]),
+    cemp("c_albertsonsvonspavilions", "Albertsons, Vons & Pavilions (Safeway)", ["retail"]),
+    cemp("c_applebees", "Applebee's", ["food"]),
+    cemp("c_bahamabreeze", "Bahama Breeze", ["food"]),
+    cemp("c_bestwestern", "Best Western", ["hospitality"]),
+    cemp("c_carrier", "Carrier", ["manufacturing", "construction"]),
+    cemp("c_chickfila", "Chick-fil-A", ["food"]),
+    cemp("c_stellantis", "Stellantis (Chrysler)", ["manufacturing"]),
+    cemp("c_dartcontainer", "Dart Container", ["manufacturing"]),
+    cemp("c_eddievs", "Eddie V's", ["food"]),
+    cemp("c_embassysuites", "Embassy Suites", ["hospitality"]),
+    cemp("c_genentech", "Genentech", ["healthcare", "tech"]),
+    cemp("c_goldencorral", "Golden Corral", ["food"]),
+    cemp("c_greatclips", "Great Clips", ["retail"]),
+    cemp("c_ihop", "IHOP", ["food"]),
+    cemp("c_ikea", "IKEA", ["retail", "warehouse"]),
+    cemp("c_jbhunttransport", "J.B. Hunt Transport", ["transport"]),
+    cemp("c_jiffylube", "Jiffy Lube", ["transport"]),
+    cemp("c_jimmyjohns", "Jimmy John's", ["food"]),
+    cemp("c_nordstrom", "Nordstrom", ["retail"]),
+    cemp("c_ocharleys", "O'Charley's", ["food"]),
+    cemp("c_pactivevergreen", "Pactiv Evergreen", ["manufacturing"]),
+    cemp("c_pappadeaux", "Pappadeaux", ["food"]),
+    cemp("c_petsmart", "PetSmart", ["retail"]),
+    cemp("c_lineage", "Lineage (Preferred Freezer Services)", ["warehouse"]),
+    cemp("c_linde", "Linde (Praxair)", ["manufacturing"]),
+    cemp("c_radisson", "Radisson", ["hospitality"]),
+    cemp("c_restaurantdepot", "Restaurant Depot", ["warehouse", "retail"]),
+    cemp("c_reyesbeveragegroup", "Reyes Beverage Group", ["warehouse", "transport"]),
+    cemp("c_rubbermaid", "Rubbermaid (Newell Brands)", ["manufacturing"]),
+    cemp("c_rubytuesday", "Ruby Tuesday", ["food"]),
+    cemp("c_seasons52", "Seasons 52", ["food"]),
+    cemp("c_sysco", "Sysco", ["warehouse", "transport"]),
+    cemp("c_teleperformance", "Teleperformance", ["office"]),
+    cemp("c_tesla", "Tesla", ["manufacturing", "tech"]),
+    cemp("c_usfoods", "US Foods (Food Services of America)", ["warehouse", "transport"]),
+    cemp("c_wincofoods", "WinCo Foods", ["retail"]),
+    cemp("c_yardhouse", "Yard House", ["food"])
   ];
 
   var rights = [
@@ -2686,7 +2825,7 @@ window.CLA_DATA = {
   };
 
   var work = [
-    { id: "employers", icon: "🤝", title: { en: "Second-Chance Employers", es: "Empleadores de Segunda Oportunidad" }, body: { en: "31 employers that have publicly supported fair-chance hiring.", es: "31 empleadores que han apoyado públicamente la contratación justa." }, route: "#/employers" },
+    { id: "employers", icon: "🤝", title: { en: "Second-Chance Employers", es: "Empleadores de Segunda Oportunidad" }, body: { en: "31 employers that have publicly supported fair-chance hiring, plus 116 more from community job lists (not confirmed).", es: "31 empleadores que han apoyado públicamente la contratación justa, más 116 de listas comunitarias de empleo (no confirmados)." }, route: "#/employers" },
     { id: "hiring", icon: "📢", title: { en: "Jobs Hiring Now", es: "Empleos Disponibles Ahora" }, body: { en: "We don't list job openings yet. Search open jobs on CalJOBS, California's free job board.", es: "Aún no mostramos vacantes. Busque empleos en CalJOBS, la bolsa de trabajo gratuita de California." }, url: "https://www.caljobs.ca.gov", cta: { en: "Search CalJOBS", es: "Buscar en CalJOBS" } },
     { id: "transitional", icon: "🔁", title: { en: "Transitional Employment", es: "Empleo Transitorio" }, body: { en: "Paid, short-term jobs with coaching while you look for a permanent job — for people recently home.", es: "Empleos pagados de corto plazo con orientación mientras busca un empleo permanente — para personas que regresaron recientemente." }, route: "#/support?tile=employment", cta: { en: "See CEO, Chrysalis, Homeboy", es: "Ver CEO, Chrysalis, Homeboy" } },
     { id: "federal", icon: "🦅", title: { en: "Federal Employment", es: "Empleo Federal" }, body: { en: "Under the federal Fair Chance to Compete Act, most federal agencies can't ask about criminal history until after a conditional offer.", es: "Bajo la ley federal Fair Chance to Compete Act, la mayoría de las agencias federales no pueden preguntar sobre antecedentes hasta después de una oferta condicional." }, url: "https://www.usajobs.gov", cta: { en: "Search USAJOBS", es: "Buscar en USAJOBS" } },
@@ -2837,6 +2976,10 @@ window.CLA_I18N = {
     workIntro: "Start with employers that have publicly supported second-chance hiring, or get paid work right away through a transitional job program.",
     open: "Open",
     // employers
+    empCommunityHead: "Also on community job lists (not confirmed)",
+    empCommunityNote: "These companies were on a printed list shared at a community program. We have not confirmed that they have a second-chance hiring policy, and some may not hire near you. In California, most employers cannot ask about convictions until after a job offer.",
+    empCommunityLine: "On a community-shared list of employers that have hired people with records. Not confirmed by our team \u2014 policies differ by location and job.",
+    empFindJobs: "Find their job site",
     empTitle: "Second-Chance & Fair-Chance Employers",
     empDisclaimer: "This employer has publicly supported second-chance or fair-chance employment. Eligibility can vary by job, location, background requirements, licensing requirements, and individual circumstances.",
     empListNote: "Being listed here does not guarantee a job. Filters help you browse — they don't decide who is eligible.",
@@ -2958,7 +3101,7 @@ window.CLA_I18N = {
     privNoAccount: "No account, no sign-in. Saved items and your ZIP code stay on this phone.",
     privAnalyticsOn: "To improve Connect LA and report to partners, we count anonymous visits and taps, such as which categories are used and how often Call is tapped. No cookies are used for this, and it is off if your browser sends Do Not Track or Global Privacy Control.",
     privAnalyticsOff: "Connect LA does not count visits or taps right now.",
-    privNever: "We never collect your name, phone number, email, exact location, ZIP code, what you type, or AI assistant conversations.",
+    privNever: "We never collect your name, phone number, email, exact location, ZIP code, what you type, or what you ask the assistant.",
     quickExitNote: "Quick Exit leaves this site fast, but it cannot erase your browser history. For more privacy, use a private window or clear your history.",
     jobsTitle: "Jobs & Training",
     jobsSub: "Free job centers, certificates that get you hired, training, and second-chance help",
@@ -3041,9 +3184,9 @@ window.CLA_I18N = {
     lb_card: "Library card", lb_classes: "Classes & tutoring", lb_reentry: "Reentry help",
     libraryNote: "Library Wi-Fi is free and open to everyone — you do not need a card, an address, or an ID to use it. LA County libraries keep their Wi-Fi on outside the building, so it still works after closing.",
     // Ask Connect LA
-    askTitle: "Connect LA AI Assistant",
-    askDisclosure: "AI-powered resource guide \u2014 not a live person.",
-    askFab: "Ask AI",
+    askTitle: "Connect LA Assistant",
+    askDisclosure: "Automated resource guide \u2014 not a live person.",
+    askFab: "Ask",
     askHomeSub: "Say what you need in your own words",
     askIntro: "Tell us what you need in everyday words. We look through Connect LA's own directory — we never invent an organization, a phone number, or hours.",
     askPh: "I just came home and need a job",
@@ -3075,7 +3218,7 @@ window.CLA_I18N = {
     askNoneTitle: "I couldn't find a matching Connect LA resource right now.",
     askNoneBody: "Try another search or browse our resource categories. You can also tell us what to add.",
     askBrowse: "Browse categories",
-    askDisclaimer: "The Connect LA AI Assistant only shows organizations from Connect LA's own directory, exactly as our team recorded them. It does not write its own answers about a resource, and it never says something is verified unless a person checked it. Always call to confirm.",
+    askDisclaimer: "The Connect LA Assistant only shows organizations from Connect LA's own directory, exactly as our team recorded them. It does not write its own answers about a resource, and it never says something is verified unless a person checked it. Always call to confirm.",
     askSpoken: function (n, list) { return n === 1 ? "I found 1 Connect LA resource for " + list + "." : "I found " + n + " Connect LA resources for " + list + "."; },
     askCrisisDV: "If you are in danger right now, call 911. The domestic violence hotline is free, confidential, and open 24 hours.",
     askCrisisSuicide: "You don't have to handle this alone. 988 is free, confidential, and open 24 hours — you can call or text.",
@@ -3236,6 +3379,10 @@ window.CLA_I18N = {
     workTitle: "Buscar Trabajo",
     workIntro: "Empiece con empleadores que han apoyado públicamente la contratación de segunda oportunidad, o consiga trabajo pagado de inmediato con un programa de empleo transitorio.",
     open: "Abrir",
+    empCommunityHead: "Tambi\u00e9n en listas comunitarias de empleo (no confirmados)",
+    empCommunityNote: "Estas empresas aparec\u00edan en una lista impresa compartida en un programa comunitario. No hemos confirmado que tengan una pol\u00edtica de contrataci\u00f3n de segunda oportunidad, y es posible que algunas no contraten cerca de usted. En California, la mayor\u00eda de los empleadores no puede preguntar por condenas hasta despu\u00e9s de una oferta de empleo.",
+    empCommunityLine: "En una lista comunitaria de empleadores que han contratado a personas con antecedentes. No confirmado por nuestro equipo \u2014 las pol\u00edticas var\u00edan seg\u00fan el lugar y el puesto.",
+    empFindJobs: "Buscar su p\u00e1gina de empleos",
     empTitle: "Empleadores de Segunda Oportunidad",
     empDisclaimer: "Este empleador ha apoyado públicamente el empleo de segunda oportunidad. La elegibilidad puede variar según el trabajo, la ubicación, los requisitos de antecedentes, las licencias y las circunstancias individuales.",
     empListNote: "Aparecer aquí no garantiza un empleo. Los filtros le ayudan a explorar — no deciden quién es elegible.",
@@ -3353,7 +3500,7 @@ window.CLA_I18N = {
     privNoAccount: "Sin cuenta ni inicio de sesi\u00f3n. Lo que guarda y su c\u00f3digo postal se quedan en este tel\u00e9fono.",
     privAnalyticsOn: "Para mejorar Connect LA e informar a nuestros socios, contamos visitas y toques an\u00f3nimos, como qu\u00e9 categor\u00edas se usan y cu\u00e1ntas veces se toca Llamar. No usamos cookies para esto, y se apaga si su navegador env\u00eda No Rastrear o Control Global de Privacidad.",
     privAnalyticsOff: "Connect LA no cuenta visitas ni toques en este momento.",
-    privNever: "Nunca recopilamos su nombre, tel\u00e9fono, correo, ubicaci\u00f3n exacta, c\u00f3digo postal, lo que escribe ni sus conversaciones con el asistente de IA.",
+    privNever: "Nunca recopilamos su nombre, tel\u00e9fono, correo, ubicaci\u00f3n exacta, c\u00f3digo postal, lo que escribe ni lo que le pregunta al asistente.",
     quickExitNote: "Salida R\u00e1pida sale de este sitio de inmediato, pero no puede borrar su historial. Para m\u00e1s privacidad, use una ventana privada o borre su historial.",
     jobsTitle: "Empleo y Capacitación",
     jobsSub: "Centros de empleo gratuitos, certificados para conseguir trabajo, capacitación y ayuda de segunda oportunidad",
@@ -3433,9 +3580,9 @@ window.CLA_I18N = {
     lb_card: "Tarjeta de biblioteca", lb_classes: "Clases y tutoría", lb_reentry: "Ayuda de reintegración",
     libraryNote: "El Wi-Fi de las bibliotecas es gratis y abierto para todos — no necesita tarjeta, dirección ni identificación. Las bibliotecas del Condado de LA dejan el Wi-Fi encendido afuera del edificio, así que funciona aun cerrado.",
     // Pregunte a Connect LA
-    askTitle: "Asistente de IA de Connect LA",
-    askDisclosure: "Gu\u00eda de recursos con inteligencia artificial \u2014 no es una persona.",
-    askFab: "Asistente IA",
+    askTitle: "Asistente de Connect LA",
+    askDisclosure: "Gu\u00eda automatizada de recursos \u2014 no es una persona.",
+    askFab: "Preguntar",
     askHomeSub: "Diga lo que necesita con sus propias palabras",
     askIntro: "Díganos qué necesita con palabras de todos los días. Buscamos en el directorio de Connect LA — nunca inventamos una organización, un teléfono ni un horario.",
     askPh: "Acabo de regresar a casa y necesito trabajo",
@@ -3467,7 +3614,7 @@ window.CLA_I18N = {
     askNoneTitle: "No encontré un recurso de Connect LA que coincida en este momento.",
     askNoneBody: "Pruebe otra búsqueda o explore nuestras categorías. También puede decirnos qué agregar.",
     askBrowse: "Ver categorías",
-    askDisclaimer: "El Asistente de IA de Connect LA solo muestra organizaciones del directorio de Connect LA, tal como las registró nuestro equipo. No escribe sus propias respuestas sobre un recurso y nunca dice que algo está verificado si una persona no lo revisó. Siempre llame para confirmar.",
+    askDisclaimer: "El Asistente de Connect LA solo muestra organizaciones del directorio de Connect LA, tal como las registró nuestro equipo. No escribe sus propias respuestas sobre un recurso y nunca dice que algo está verificado si una persona no lo revisó. Siempre llame para confirmar.",
     askSpoken: function (n, list) { return n === 1 ? "Encontré 1 recurso de Connect LA para " + list + "." : "Encontré " + n + " recursos de Connect LA para " + list + "."; },
     askCrisisDV: "Si está en peligro ahora, llame al 911. La línea de violencia doméstica es gratuita, confidencial y está abierta 24 horas.",
     askCrisisSuicide: "No tiene que enfrentar esto solo. El 988 es gratuito, confidencial y está abierto 24 horas — puede llamar o enviar un mensaje.",
@@ -3991,6 +4138,7 @@ window.CLA_I18N = {
   }
   function badgeFor(e) {
     var map = { "Coalition Verified": "badge_coalition", "Government Verified": "badge_government", "Verified Organization": "badge_organization", "Employer Verified": "badge_employer", "Community Reported": "badge_community" };
+    if (e.second_chance_status === "community") return '<span class="badge pending">' + esc(t("badge_community")) + "</span>";
     return '<span class="badge">✓ ' + esc(t(map[e.verification_type] || "badge_community")) + "</span>";
   }
   var IND = ["retail", "warehouse", "food", "construction", "transport", "hospitality", "healthcare", "office", "tech", "manufacturing", "government", "staffing"];
@@ -4001,7 +4149,7 @@ window.CLA_I18N = {
     h.push('<div class="tags">' + e.industries.map(function (i) { return '<span class="tag">' + esc(t("f_" + i)) + "</span>"; }).join("") + "</div>");
     h.push("<h3>" + esc(e.employer_name) + "</h3>");
     h.push('<div class="row">' + badgeFor(e) + (e.human_verified ? '<span class="badge">✓ ' + esc(t("humanVerified")) + "</span>" : '<span class="badge pending">' + esc(t("notHumanVerified")) + "</span>") + "</div>");
-    h.push('<p class="small">' + esc(e.desc ? L(e.desc) : t("empCardLine")) + "</p>");
+    h.push('<p class="small">' + esc(e.desc ? L(e.desc) : t(e.second_chance_status === "community" ? "empCommunityLine" : "empCardLine")) + "</p>");
     var types = [];
     if (e.entry_level) types.push(t("entryLevelNote"));
     if (e.training_available) types.push(t("trainingNote"));
@@ -4011,7 +4159,7 @@ window.CLA_I18N = {
     if (types.length) h.push('<p class="small"><b>' + esc(t("types")) + ":</b> " + esc(types.join(" · ")) + "</p>");
     h.push('<p class="small muted">' + esc(t("source")) + ": " + esc(e.verification_source) + " · " + esc(t("lastReviewed")) + " " + esc(fmtDate(e.last_human_verified || e.verification_date)) + "</p>");
     h.push('<div class="actions">');
-    h.push('<a class="btn primary full" href="' + esc(e.careers_url) + '" target="_blank" rel="noopener">' + esc(t("careers")) + " ↗</a>");
+    h.push('<a class="btn primary full" href="' + esc(e.careers_url) + '" target="_blank" rel="noopener">' + esc(t(e.second_chance_status === "community" ? "empFindJobs" : "careers")) + " ↗</a>");
     if (e.search_term) {
       var q = e.search_term + (S.empZip ? " near " + S.empZip : " near Los Angeles, CA");
       h.push('<a class="btn" href="' + esc(mapsSearch(q)) + '" target="_blank" rel="noopener">' + ico("pin") + " " + esc(t("nearby")) + "</a>");
@@ -4020,7 +4168,7 @@ window.CLA_I18N = {
     if (e.address) h.push('<a class="btn" href="' + esc(mapsSearch(e.address)) + '" target="_blank" rel="noopener">' + ico("pin") + " " + esc(t("directions")) + "</a>");
     h.push('<button class="btn" data-act="save" data-key="' + key + '" aria-pressed="' + isSaved(key) + '">' + (isSaved(key) ? esc(t("savedBtn")) : ico("star") + " " + esc(t("save"))) + "</button>");
     h.push("</div>");
-    h.push('<div class="minor-actions"><a class="linkbtn" href="#/rights/ca-fair-chance">' + esc(t("empRights")) + '</a><a class="linkbtn" href="' + esc(e.verification_url) + '" target="_blank" rel="noopener">' + esc(t("viewSource")) + '</a><button class="linkbtn" data-act="report" data-type="employer" data-id="' + esc(e.id) + '" data-name="' + esc(e.employer_name) + '">' + esc(t("report")) + "</button></div>");
+    h.push('<div class="minor-actions"><a class="linkbtn" href="#/rights/ca-fair-chance">' + esc(t("empRights")) + '</a>' + (e.verification_url ? '<a class="linkbtn" href="' + esc(e.verification_url) + '" target="_blank" rel="noopener">' + esc(t("viewSource")) + '</a>' : "") + '<button class="linkbtn" data-act="report" data-type="employer" data-id="' + esc(e.id) + '" data-name="' + esc(e.employer_name) + '">' + esc(t("report")) + "</button></div>");
     h.push("</article>");
     return h.join("");
   }
@@ -4439,8 +4587,11 @@ window.CLA_I18N = {
   function renderEmpResults() {
     var el = document.getElementById("empresults"); if (!el) return;
     var list = employers().filter(empMatches);
+    var conf = list.filter(function (e) { return e.second_chance_status !== "community"; });
+    var comm = list.filter(function (e) { return e.second_chance_status === "community"; });
     document.getElementById("empcount").textContent = tf("results", list.length);
-    el.innerHTML = list.length ? list.map(empCard).join("") : '<p class="muted">' + esc(t("empEmpty")) + '</p><a class="btn primary" href="#/support?tile=employment">' + esc(t("empEmptyCta")) + " →</a>";
+    el.innerHTML = list.length ? conf.map(empCard).join("") +
+      (comm.length ? '<h2 class="eyebrow">' + esc(t("empCommunityHead")) + '</h2><p class="callout small">' + esc(t("empCommunityNote")) + "</p>" + comm.map(empCard).join("") : "") : '<p class="muted">' + esc(t("empEmpty")) + '</p><a class="btn primary" href="#/support?tile=employment">' + esc(t("empEmptyCta")) + " →</a>";
   }
   function pageEmployers() {
     var h = [back("#/work")];
