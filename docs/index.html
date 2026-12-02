@@ -574,11 +574,12 @@ window.CLA_CONFIG = {
 
   /* reportEndpoint: leave "" and issue reports and feedback stay on the phone
      that sent them, visible under Admin Tools (that is how the demo build runs).
-     After you deploy netlify/functions/report.js and set AIRTABLE_TOKEN and
-     AIRTABLE_BASE_ID in Netlify, set this to "/.netlify/functions/report" and
-     each one is also written to the ConnectLA Airtable base, where an Airtable
-     automation emails the team. See docs/airtable-automation.md. */
-  reportEndpoint: ""
+     Set to "/.netlify/functions/report" (2026-12-02): each one is also sent
+     to netlify/functions/report.mjs, which writes it to the team's Airtable
+     base. If that function is not deployed or not configured, the post fails
+     quietly and the record stays on the phone, marked "not sent yet" under
+     Admin Tools. Setup: guides/feedback-setup.md. */
+  reportEndpoint: "/.netlify/functions/report"
 };
 
 </script>
@@ -4782,7 +4783,7 @@ window.CLA_I18N = {
     var endpoint = (window.CLA_CONFIG && window.CLA_CONFIG.reportEndpoint) || "";
     if (!endpoint || typeof fetch !== "function") return;
     var payload = {}; for (var k in record) payload[k] = record[k];
-    payload.kind = kind; payload.lang = S.lang;
+    payload.kind = kind; payload.lang = record.lang || S.lang;
     var ctrl = typeof AbortController === "function" ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
     fetch(endpoint, {
@@ -5277,6 +5278,25 @@ window.CLA_I18N = {
 
   window.addEventListener("hashchange", onRoute);
   onRoute();
+
+  /* Feedback sent with no signal (or before the relay was set up) is still on
+     the phone. Try those again once, a few seconds after the page settles, so
+     the community pilot does not lose what people told us. At most 20 per
+     visit, and nothing older than 30 days. */
+  function flushUnsent() {
+    if (!(window.CLA_CONFIG && window.CLA_CONFIG.reportEndpoint)) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    var cutoff = Date.now() - 30 * 864e5, budget = 20;
+    [["feedback", "feedback"], ["ratings", "rating"], ["reports", "report"]].forEach(function (pair) {
+      load(pair[0], []).forEach(function (rec) {
+        if (budget <= 0 || !rec || rec.sent) return;
+        var when = Date.parse(rec.created_at || "");
+        if (isNaN(when) || when < cutoff) return;
+        budget--; sendRecord(pair[1], rec);
+      });
+    });
+  }
+  setTimeout(flushUnsent, 4000);
 })();
 
 </script>
