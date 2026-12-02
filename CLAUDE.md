@@ -186,3 +186,21 @@ The five screens are all built. The home screen also carries, above the resource
 `npm audit` reports seven. Five are dev-only tooling (vite, vitest, esbuild) and affect the dev server and test runner, not the deployed site. Two are in `react-router` and reach production, but neither applies here: one is an SSR hydration issue and this is a client-only SPA, and the other is an open redirect through `Link`/`useNavigate`, which this app only ever calls with literals or database identifiers, never user input.
 
 Every available fix is a major-version bump, which the rule above rules out for now. Revisit after week three.
+
+---
+
+# Addendum 2: official listings and Southern California (2026-12-02)
+
+## Coverage is now Southern California
+
+`zipArea()` in `docs/index.html` maps ZIPs in LA, Orange, Riverside, San Bernardino, San Diego, Imperial, Ventura, Santa Barbara, San Luis Obispo and Kern counties to rough areas used for distance sorting. Inyo, Mono, Tulare and Kings ZIPs return "not covered". The table was built from USPS ZIP assignments, not an authoritative county list; have a person spot-check edge ZIPs (the same caveat as the LA ranges above).
+
+## Official listings (`docs/data/official.json`)
+
+`tools/import-official.mjs` pulls America's Job Centers of California (WorkSource / AJCC) and reentry programs from CareerOneStop (U.S. Department of Labor) and writes `docs/data/official.json`. `.github/workflows/import-official.yml` runs it every Monday and on demand. It needs repository secrets `COS_USER_ID` and `COS_TOKEN` from a free CareerOneStop web services registration.
+
+Team decision (2026-12-02): these show without a verification call, labelled "Official listing · Call ahead to confirm hours" plus the source and date. They never get the "Human verified" check. That is a deliberate, scoped exception to non-negotiable 3 for government sources only; nonprofit data scraped from directories still does not render unverified.
+
+Guards: the importer drops anything outside the SoCal box, closed or invalid centers, records with no phone or website, and anything whose name suggests a confidential location (domestic violence, safe house). Reentry program addresses render as "Address not yet confirmed". The app re-sanitizes every field on load and skips any listing whose phone matches a hand-entered one.
+
+They are kept out of `orgs()` so curated lists stay short. They appear on `#/centers` (sorted by ZIP, which never leaves the phone), as the three nearest job centers on the Map page, and in Saved.

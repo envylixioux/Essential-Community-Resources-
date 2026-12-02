@@ -2830,7 +2830,24 @@ window.CLA_I18N = {
     orArea: "or neighborhood",
     pickArea: "Choose a neighborhood",
     find: "Find",
-    zipBad: "Enter a 5-digit LA County ZIP code (starts with 90, 91, or 935).",
+    officialListing: "Official listing · Call ahead to confirm hours",
+    offUpdated: function (d) { return "source updated " + d; },
+    ctrTitle: "Job centers & reentry programs",
+    ctrIntro: "Free public job centers (America's Job Centers of California — called WorkSource Centers in the City of LA) and reentry programs across Southern California.",
+    ctrAjc: "Job centers (AJCC / WorkSource)",
+    ctrReentry: "Reentry programs",
+    ctrZip: "Your ZIP code",
+    ctrPrivacy: "Your ZIP code stays on this phone. It is not sent anywhere.",
+    ctrLoading: "Loading official listings…",
+    ctrFailed: "Official listings could not load right now. Call 211 and ask for the nearest America's Job Center.",
+    ctrEnterZip: "Enter your ZIP code to see the closest ones first.",
+    ctrAllSoCal: "All of Southern California",
+    ctrSource: function (d) { return "From CareerOneStop (U.S. Department of Labor)" + (d ? ", checked " + d : "") + ". Our team has not called these yet — call ahead before you go."; },
+    ctrNearestJobs: "Closest public job centers",
+    ctrSeeAll: "See all job centers & reentry programs",
+    ctrCardTitle: "Job centers near you (AJCC / WorkSource)",
+    ctrCardBody: "Free public job centers and reentry programs across Southern California, listed by the U.S. Department of Labor.",
+    zipBad: "Enter a 5-digit Southern California ZIP code (starts with 90, 91, 92, or 93).",
     nearLabel: function (a) { return "Closest to " + a; },
     approx: "Distances are approximate.",
     miAway: function (m) { return "about " + m + " mi"; },
@@ -3156,7 +3173,24 @@ window.CLA_I18N = {
     orArea: "o vecindario",
     pickArea: "Elija un vecindario",
     find: "Buscar",
-    zipBad: "Escriba un código postal de 5 dígitos del Condado de LA (empieza con 90, 91 o 935).",
+    officialListing: "Listado oficial · Llame antes para confirmar horarios",
+    offUpdated: function (d) { return "fuente actualizada el " + d; },
+    ctrTitle: "Centros de empleo y programas de reintegración",
+    ctrIntro: "Centros de empleo públicos y gratuitos (America's Job Centers of California, llamados WorkSource Centers en la Ciudad de LA) y programas de reintegración en todo el Sur de California.",
+    ctrAjc: "Centros de empleo (AJCC / WorkSource)",
+    ctrReentry: "Programas de reintegración",
+    ctrZip: "Su código postal",
+    ctrPrivacy: "Su código postal se queda en este teléfono. No se envía a ningún lugar.",
+    ctrLoading: "Cargando listados oficiales…",
+    ctrFailed: "No se pudieron cargar los listados oficiales. Llame al 211 y pida el America's Job Center más cercano.",
+    ctrEnterZip: "Escriba su código postal para ver primero los más cercanos.",
+    ctrAllSoCal: "Todo el Sur de California",
+    ctrSource: function (d) { return "De CareerOneStop (Departamento de Trabajo de EE. UU.)" + (d ? ", revisado el " + d : "") + ". Nuestro equipo aún no los ha llamado: llame antes de ir."; },
+    ctrNearestJobs: "Centros de empleo públicos más cercanos",
+    ctrSeeAll: "Ver todos los centros de empleo y programas de reintegración",
+    ctrCardTitle: "Centros de empleo cerca de usted (AJCC / WorkSource)",
+    ctrCardBody: "Centros de empleo públicos y gratuitos y programas de reintegración en todo el Sur de California, registrados por el Departamento de Trabajo de EE. UU.",
+    zipBad: "Escriba un código postal de 5 dígitos del Sur de California (empieza con 90, 91, 92 o 93).",
     nearLabel: function (a) { return "Más cerca de " + a; },
     approx: "Las distancias son aproximadas.",
     miAway: function (m) { return "aprox. " + m + " mi"; },
@@ -3362,6 +3396,67 @@ window.CLA_I18N = {
     });
   }
   function orgs() { return allOrgs().filter(function (o) { return !o.hidden; }); }
+
+  /* ---------- official listings (imported weekly from CareerOneStop) ----------
+     docs/data/official.json is written by tools/import-official.mjs. It is
+     fetched only when a page that uses it opens, so the home screen never
+     waits on it. These are not human-verified: cards say "Official listing ·
+     Call ahead". They are kept out of orgs() so the curated lists stay short;
+     the Job centers page and the Map page show the nearest ones. */
+  var OFF = { state: "idle", orgs: [], generated: "" };
+  var OFF_DESC = {
+    ajc: { en: "Free public job center (America's Job Center of California). Help with job search, résumés, training funds, and computers. Ask if they have reentry staff.",
+      es: "Centro de empleo público y gratuito (America's Job Center of California). Ayuda para buscar empleo, currículum, fondos para capacitación y computadoras. Pregunte si tienen personal de reintegración." },
+    reentry: { en: "Reentry program listed by the U.S. Department of Labor. Call to ask what they offer and who they serve.",
+      es: "Programa de reintegración registrado por el Departamento de Trabajo de EE. UU. Llame para preguntar qué ofrecen y a quién atienden." }
+  };
+  function offStr(v, max) { return String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").slice(0, max).trim(); }
+  function offOrg(r) {
+    if (!r || typeof r !== "object") return null;
+    var kind = r.official === "ajc" || r.official === "reentry" ? r.official : "";
+    if (!kind || !r.id || !r.name) return null;
+    var web = offStr(r.website, 300); if (!/^https?:\/\//i.test(web)) web = "";
+    var mode = ["shown", "unconfirmed", "none"].indexOf(r.addressMode) > -1 ? r.addressMode : "none";
+    var lat = +r.lat, lng = +r.lng, hasPt = mode !== "none" && isFinite(lat) && isFinite(lng) && lat !== 0;
+    var hrs = r.hours && r.hours.en ? { en: offStr(r.hours.en, 160), es: offStr(r.hours.es || r.hours.en, 160) } : null;
+    return {
+      id: offStr(r.id, 60), name: offStr(r.name, 160), official: kind,
+      tag: kind === "ajc" ? "employment" : "wraparound", homeCats: ["jobs"], reentry: kind === "reentry",
+      reentryTiles: [kind === "ajc" ? "employment" : "wraparound"],
+      phone: offStr(r.phone, 20), website: web, zip: offStr(r.zip, 5),
+      address: mode === "none" ? "" : offStr(r.address, 200), addressMode: mode,
+      lat: hasPt ? lat : null, lng: hasPt ? lng : null,
+      hours: hrs, desc: OFF_DESC[kind], sourceUpdated: /^\d{4}-\d{2}-\d{2}$/.test(r.sourceUpdated) ? r.sourceUpdated : "",
+      verified: false
+    };
+  }
+  function loadOfficial() {
+    if (OFF.state !== "idle") return;
+    if (typeof fetch !== "function") { OFF.state = "failed"; return; }
+    OFF.state = "loading";
+    fetch("data/official.json", { cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        /* Skip anything the team already lists by hand (same phone number). */
+        var have = {};
+        D.orgs.forEach(function (o) { var d = String(o.phone || "").replace(/\D/g, ""); if (d) have[d] = 1; });
+        OFF.orgs = (j && j.orgs || []).map(offOrg).filter(function (o) {
+          return o && !(o.phone && have[o.phone.replace(/\D/g, "")]);
+        });
+        OFF.generated = /^\d{4}-\d{2}-\d{2}$/.test(j && j.generated) ? j.generated : "";
+        OFF.state = "ready";
+      })
+      .catch(function () { OFF.state = "failed"; })
+      .then(function () { var p = parse().path; if (p === "/centers" || p === "/map" || p === "/saved") render(); });
+  }
+  function nearestOfficial(kind, pt) {
+    var list = OFF.orgs.filter(function (o) { return !kind || o.official === kind; });
+    if (!pt) return list.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (o) { return { o: o, d: null }; });
+    var located = [], rest = [];
+    list.forEach(function (o) { if (o.lat != null) located.push({ o: o, d: miles(pt, [o.lat, o.lng]) }); else rest.push({ o: o, d: null }); });
+    located.sort(function (a, b) { return a.d - b.d; });
+    return located.concat(rest);
+  }
   function employers() {
     var ov = overrides().emps || {};
     return R.employers.map(function (e) {
@@ -3441,9 +3536,31 @@ window.CLA_I18N = {
     sfv: { en: "San Fernando Valley", es: "Valle de San Fernando", p: [34.2, -118.45] },
     clarita: { en: "Santa Clarita", es: "Santa Clarita", p: [34.39, -118.54] },
     av: { en: "Antelope Valley", es: "Antelope Valley", p: [34.65, -118.15] },
-    greater: { en: "Greater Los Angeles", es: "Gran Los Ángeles", p: [34.052, -118.244] }
+    greater: { en: "Greater Los Angeles", es: "Gran Los Ángeles", p: [34.052, -118.244] },
+    /* Southern California beyond LA County (added 2026-12-02). Points are
+       rough centers used only to sort by distance; they are never shown. */
+    oc_north: { en: "North Orange County (Anaheim, Fullerton)", es: "Norte del Condado de Orange (Anaheim, Fullerton)", p: [33.85, -117.92] },
+    oc_central: { en: "Central Orange County (Santa Ana, Irvine)", es: "Centro del Condado de Orange (Santa Ana, Irvine)", p: [33.72, -117.85] },
+    oc_south: { en: "South Orange County", es: "Sur del Condado de Orange", p: [33.58, -117.67] },
+    riverside: { en: "Riverside, Corona & Moreno Valley", es: "Riverside, Corona y Moreno Valley", p: [33.95, -117.37] },
+    riverside_sw: { en: "Southwest Riverside County (Temecula, Hemet, Perris)", es: "Suroeste del Condado de Riverside (Temecula, Hemet, Perris)", p: [33.68, -117.15] },
+    coachella: { en: "Coachella Valley & Pass Area", es: "Valle de Coachella y zona del Paso", p: [33.8, -116.45] },
+    sb_valley: { en: "San Bernardino Valley (Ontario, Fontana, San Bernardino)", es: "Valle de San Bernardino (Ontario, Fontana, San Bernardino)", p: [34.08, -117.45] },
+    sb_desert: { en: "High Desert (Victorville, Hesperia, Barstow)", es: "Alto Desierto (Victorville, Hesperia, Barstow)", p: [34.5, -117.3] },
+    morongo: { en: "Morongo Basin (Yucca Valley, Twentynine Palms)", es: "Cuenca de Morongo (Yucca Valley, Twentynine Palms)", p: [34.13, -116.25] },
+    imperial: { en: "Imperial County (El Centro, Calexico)", es: "Condado de Imperial (El Centro, Calexico)", p: [32.79, -115.56] },
+    sd_north: { en: "North San Diego County (Oceanside, Escondido)", es: "Norte del Condado de San Diego (Oceanside, Escondido)", p: [33.15, -117.2] },
+    sd_metro: { en: "San Diego metro", es: "Área metropolitana de San Diego", p: [32.75, -117.1] },
+    ventura: { en: "Ventura & Oxnard", es: "Ventura y Oxnard", p: [34.23, -119.18] },
+    ventura_east: { en: "East Ventura County (Thousand Oaks, Simi Valley)", es: "Este del Condado de Ventura (Thousand Oaks, Simi Valley)", p: [34.22, -118.85] },
+    santabarbara: { en: "Santa Barbara & Goleta", es: "Santa Bárbara y Goleta", p: [34.42, -119.75] },
+    santamaria: { en: "Santa Maria & Lompoc", es: "Santa María y Lompoc", p: [34.85, -120.43] },
+    slo: { en: "San Luis Obispo County", es: "Condado de San Luis Obispo", p: [35.28, -120.66] },
+    bakersfield: { en: "Bakersfield & Kern County", es: "Bakersfield y Condado de Kern", p: [35.37, -119.02] },
+    eastkern: { en: "East Kern (Tehachapi, Mojave, Ridgecrest)", es: "Este de Kern (Tehachapi, Mojave, Ridgecrest)", p: [35.1, -118.1] }
   };
-  var AREA_ORDER = ["eastla", "boyle", "downtown", "south", "compton", "longbeach", "pasadena", "sfv", "inglewood", "pomona", "hollywood", "watts", "westside", "southbay", "southeast", "nela", "glendale", "sgv", "clarita", "av", "greater"];
+  var AREA_ORDER = ["eastla", "boyle", "downtown", "south", "compton", "longbeach", "pasadena", "sfv", "inglewood", "pomona", "hollywood", "watts", "westside", "southbay", "southeast", "nela", "glendale", "sgv", "clarita", "av", "greater",
+    "oc_north", "oc_central", "oc_south", "riverside", "riverside_sw", "coachella", "sb_valley", "sb_desert", "morongo", "sd_north", "sd_metro", "imperial", "ventura_east", "ventura", "santabarbara", "santamaria", "slo", "bakersfield", "eastkern"];
   var ZIPS = {
     downtown: "90012 90013 90014 90015 90017 90021 90071 90079",
     boyle: "90023 90033 90063",
@@ -3461,12 +3578,45 @@ window.CLA_I18N = {
   var RANGES = [[90245, 90278, "southbay"], [90501, 90510, "southbay"], [90710, 90749, "southbay"], [90801, 90899, "longbeach"],
     [91001, 91199, "pasadena"], [91201, 91214, "glendale"], [91501, 91510, "glendale"], [91350, 91390, "clarita"],
     [91301, 91499, "sfv"], [91601, 91618, "sfv"], [91700, 91799, "sgv"], [93500, 93599, "av"], [90000, 90099, "greater"], [90600, 90699, "southeast"], [90200, 90299, "southeast"], [90300, 90399, "inglewood"]];
+  /* Southern California outside LA County (added 2026-12-02). Checked
+     BEFORE the LA ranges above, because several LA ranges used to swallow
+     neighbors: 906xx/907xx Orange County towns, 917xx Inland Empire
+     cities, 913xx Ventura County, and 935xx Kern/Inyo. "none" means we do
+     not cover that ZIP (Inyo, Mono, Tulare, Kings). County lines were
+     drawn from USPS ZIP assignments; have a person spot-check before
+     relying on an edge ZIP. */
+  var SOCAL_ZIPS = {
+    oc_north: "90620 90621 90622 90623 90624 90630 90631 90632 90633 90680 90720 90721 90740 90742 90743",
+    oc_south: "92607 92610 92624 92629 92630 92637 92651 92652 92653 92654 92656",
+    sb_valley: "91701 91708 91709 91710 91729 91730 91737 91739 91743 91758 91759 91761 91762 91763 91764 91784 91785 91786 " +
+      "92313 92314 92315 92316 92317 92318 92322 92324 92325 92333 92335 92336 92337 92339 92346 92350 92352 92354 92357 92358 92359 " +
+      "92369 92373 92374 92375 92376 92377 92378 92382 92385 92386 92391 92399",
+    riverside: "92320 92551 92552 92553 92554 92555 92556 92557 92860 92877 92878 92879 92880 92881 92882 92883",
+    ventura_east: "91319 91320 91358 91359 91360 91361 91362 91377 93021 93062 93063 93064 93065",
+    santabarbara: "93013 93014 93067",
+    santamaria: "93427 93429 93434 93436 93437 93438 93440 93441 93454 93455 93456 93457 93458 93460 93463 93464",
+    imperial: "92222 92227 92231 92232 92233 92243 92244 92249 92250 92251 92257 92259 92266 92273 92275 92281 92283",
+    morongo: "92252 92256 92268 92277 92278 92284 92285 92286",
+    sb_desert: "92242 92280",
+    sd_metro: "92019 92020 92021 92022 92037 92040 92071",
+    bakersfield: "93203 93205 93206 93215 93216 93220 93222 93224 93225 93226 93238 93240 93241 93243 93249 93250 93251 93252 93255 93263 93268 93276 93280 93283 93285 93287",
+    eastkern: "93501 93505 93516 93518 93519 93523 93524 93527 93528 93531 93554 93555 93556 93560 93561 93596",
+    none: "93512 93513 93514 93515 93517 93522 93526 93529 93530 93541 93542 93545 93546 93549"
+  };
+  var SOCAL_RANGES = [[92201, 92299, "coachella"], [92301, 92399, "sb_desert"], [92401, 92427, "sb_valley"],
+    [92501, 92529, "riverside"], [92530, 92599, "riverside_sw"], [92672, 92699, "oc_south"], [92602, 92799, "oc_central"],
+    [92801, 92899, "oc_north"], [91901, 91999, "sd_metro"], [92101, 92199, "sd_metro"], [92003, 92099, "sd_north"],
+    [93001, 93099, "ventura"], [93101, 93199, "santabarbara"], [93401, 93499, "slo"], [93301, 93399, "bakersfield"],
+    [93200, 93299, "none"]];
   function zipArea(zip) {
     for (var a in ZIPS) if ((" " + ZIPS[a] + " ").indexOf(" " + zip + " ") > -1) return a;
-    var n = +zip;
-    for (var i = 0; i < RANGES.length; i++) if (n >= RANGES[i][0] && n <= RANGES[i][1]) return RANGES[i][2];
+    var n = +zip, i;
+    for (var s in SOCAL_ZIPS) if ((" " + SOCAL_ZIPS[s] + " ").indexOf(" " + zip + " ") > -1) return s === "none" ? null : s;
+    for (i = 0; i < SOCAL_RANGES.length; i++) if (n >= SOCAL_RANGES[i][0] && n <= SOCAL_RANGES[i][1]) return SOCAL_RANGES[i][2] === "none" ? null : SOCAL_RANGES[i][2];
+    for (i = 0; i < RANGES.length; i++) if (n >= RANGES[i][0] && n <= RANGES[i][1]) return RANGES[i][2];
     return null;
   }
+  function inLACounty(area) { return AREA_ORDER.indexOf(area) > -1 && AREA_ORDER.indexOf(area) <= AREA_ORDER.indexOf("greater"); }
   function miles(a, b) {
     var r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
     var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
@@ -3528,7 +3678,8 @@ window.CLA_I18N = {
     h.push('<article class="card c-' + esc(o.tag) + '">');
     h.push('<div class="tags"><span class="tag">' + esc(tagLabel(o.tag)) + "</span>" + (o.lgbtq && o.tag !== "lgbtq" ? '<span class="tag lg">' + esc(t("tag_lgbtq")) + "</span>" : "") + "</div>");
     h.push("<h3>" + esc(o.name) + "</h3>");
-    h.push(o.verified ? '<p class="verif ok">✓ ' + esc(t("humanVerified")) + "</p>" : '<p class="verif">' + esc(t("beingVerified")) + "</p>");
+    if (o.official) h.push('<p class="verif">' + esc(t("officialListing")) + (o.sourceUpdated ? " · " + esc(tf("offUpdated", fmtDate(o.sourceUpdated))) : "") + "</p>");
+    else h.push(o.verified ? '<p class="verif ok">✓ ' + esc(t("humanVerified")) + "</p>" : '<p class="verif">' + esc(t("beingVerified")) + "</p>");
     if (extraLine) h.push('<p class="small"><b>' + esc(extraLine) + "</b></p>");
     if (o.addressMode === "private") h.push('<p class="addr-note">' + esc(t("addrPrivate")) + "</p>");
     else if (o.addressMode === "none") h.push('<p class="addr-note">' + esc(t("addrNone")) + "</p>");
@@ -3852,6 +4003,7 @@ window.CLA_I18N = {
       list = orgs().filter(function (o) { return o.reentry; });
     }
     h.push('<p class="callout small">' + esc(t("verifyNote")) + "</p>");
+    if (tile === "employment" || tile === "wraparound") h.push(centersLink());
     if (!list.length) h.push('<p class="muted">' + esc(t("emptyTile")) + '</p><a class="btn call" href="tel:211">' + ico("phone") + " 211</a>");
     var shown = (!tile && !S.supportExpanded) ? list.slice(0, 4) : list;
     shown.forEach(function (o) { h.push(orgCard(o)); });
@@ -3861,8 +4013,46 @@ window.CLA_I18N = {
     return h.join("");
   }
 
+  function centersLink() {
+    return '<a class="big accent c-employment" href="#/centers"><span class="tile-ico">' + ico("employment") + "</span><span><b>" + esc(t("ctrCardTitle")) +
+      '</b><span class="small">' + esc(t("ctrCardBody")) + "</span></span></a>";
+  }
+  function pageCenters(params) {
+    loadOfficial();
+    var kind = params.kind === "reentry" ? "reentry" : "ajc";
+    var zip = S.ctrZip != null ? S.ctrZip : (S.homeZip || "");
+    var area = S.ctrZip != null ? S.ctrArea : (S.homeArea || "");
+    var h = [back("#/work")];
+    h.push('<header class="stack"><h1>' + esc(t("ctrTitle")) + "</h1><p>" + esc(t("ctrIntro")) + "</p></header>");
+    h.push('<div class="chips wrap" role="group" aria-label="' + esc(t("ctrTitle")) + '">' +
+      '<a class="chip" href="#/centers" aria-pressed="' + (kind === "ajc") + '">' + esc(t("ctrAjc")) + "</a>" +
+      '<a class="chip" href="#/centers?kind=reentry" aria-pressed="' + (kind === "reentry") + '">' + esc(t("ctrReentry")) + "</a></div>");
+    h.push('<form class="zipbar" data-form="ctrzip" novalidate role="search"><label for="ctrzip" class="zipbar-label">' + ico("pin") + " " + esc(t("ctrZip")) + "</label>" +
+      '<div class="zipbar-row"><input id="ctrzip" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]*" placeholder="' + esc(t("zipEnter")) + '" value="' + esc(zip) + '" autocomplete="off" aria-describedby="ctrzip-err">' +
+      '<button class="zipbar-go" type="submit">' + esc(t("find")) + "</button></div>" +
+      '<p id="ctrzip-err" class="small zip-err" role="alert">' + esc(S.ctrErr || "") + "</p>" +
+      '<p class="small zipbar-note">' + ico("lock") + " " + esc(t("ctrPrivacy")) + "</p></form>");
+    if (OFF.state === "idle" || OFF.state === "loading") { h.push('<p class="muted" aria-live="polite">' + esc(t("ctrLoading")) + "</p>"); return h.join(""); }
+    var rows = OFF.state === "ready" ? nearestOfficial(kind, area ? AREAS[area].p : null) : [];
+    if (!rows.length) {
+      h.push('<p class="callout">' + esc(t("ctrFailed")) + '</p><a class="btn call" href="tel:211">' + ico("phone") + " 211</a>");
+      return h.join("");
+    }
+    var limit = S.ctrShowAll ? rows.length : 8;
+    h.push('<section class="stack" id="ctr-list"><h2>' + esc(area ? tf("nearLabel", (zip ? zip + " (" + AREAS[area][S.lang] + ")" : AREAS[area][S.lang])) : t("ctrAllSoCal")) + "</h2>");
+    h.push('<p class="small muted" aria-live="polite">' + esc(tf("results", rows.length)) + (area ? " · " + esc(t("approx")) : "") + "</p>");
+    if (!area) h.push('<p class="small">' + esc(t("ctrEnterZip")) + "</p>");
+    h.push('<p class="callout small">' + esc(tf("ctrSource", fmtDate(OFF.generated))) + "</p>");
+    rows.slice(0, limit).forEach(function (x) { h.push(orgCard(x.o, x.d != null ? tf("miAway", fmtMi(x.d)) : (x.o.city || ""))); });
+    if (limit < rows.length) h.push('<button class="btn" data-act="ctrmore">' + esc(tf("moreOrgs", rows.length - limit)) + "</button>");
+    h.push("</section>");
+    h.push(disclaimer());
+    return h.join("");
+  }
+
   function pageWork() {
     var h = [back("#/reentry"), '<header class="stack"><h1>' + esc(t("workTitle")) + "</h1><p>" + esc(t("workIntro")) + "</p></header>"];
+    h.push(centersLink());
     R.work.forEach(function (w) {
       h.push('<article class="card"><h3>' + ico("employment", "h-ico") + " " + esc(L(w.title)) + "</h3><p>" + esc(L(w.body)) + "</p>");
       if (w.route) h.push('<a class="btn primary" href="' + w.route + '">' + esc(w.cta ? L(w.cta) : t("open")) + " →</a>");
@@ -4025,6 +4215,15 @@ window.CLA_I18N = {
       else rest.push(o);
     });
     located.sort(function (a, b) { return a.d - b.d; });
+    loadOfficial();
+    if (OFF.state === "ready" && (S.mapCat === "all" || S.mapCat === "jobs")) {
+      var near = nearestOfficial("ajc", S.mapPoint).filter(function (x) { return x.d != null; }).slice(0, 3);
+      if (near.length) {
+        h.push('<section class="stack"><h2>' + esc(t("ctrNearestJobs")) + "</h2>");
+        near.forEach(function (x) { h.push(orgCard(x.o, tf("miAway", fmtMi(x.d)))); });
+        h.push('<a class="btn" href="#/centers">' + esc(t("ctrSeeAll")) + " →</a></section>");
+      }
+    }
     h.push('<section class="stack"><h2>' + esc(tf("nearLabel", S.mapLabel)) + '</h2><p class="small muted" aria-live="polite">' + esc(tf("results", list.length)) + " · " + esc(t("approx")) + "</p>");
     located.forEach(function (x) { h.push(orgCard(x.o, tf("miAway", fmtMi(x.d)))); });
     rest.forEach(function (o) { h.push(orgCard(o, o.addressMode === "private" ? t("privateLoc") : t("anyLocation"))); });
@@ -4112,7 +4311,7 @@ window.CLA_I18N = {
     var locals = D.localBuses || [];
     if (area) {
       var label = S.trZip ? S.trZip + " (" + AREAS[area][S.lang] + ")" : AREAS[area][S.lang];
-      var origin = S.trZip ? S.trZip + ", CA" : AREAS[area].en + ", Los Angeles County, CA";
+      var origin = S.trZip ? S.trZip + ", CA" : AREAS[area].en + (inLACounty(area) ? ", Los Angeles County, CA" : ", CA");
       h.push('<h3>' + esc(tf("trServing", label)) + "</h3>");
       h.push('<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origin) + '&travelmode=transit" target="_blank" rel="noopener">' + ico("pin") + " " + esc(t("trPlan")) + " ↗</a>");
       var here = locals.filter(function (b) { return b.areas.indexOf(area) > -1; });
@@ -4435,7 +4634,8 @@ window.CLA_I18N = {
 
   function pageSaved() {
     var s = savedList(), h = [back("#/"), "<h1>" + esc(t("savedTitle")) + "</h1>"];
-    var os = orgs().filter(function (o) { return s.indexOf("org:" + o.id) > -1; });
+    loadOfficial();
+    var os = orgs().concat(OFF.orgs).filter(function (o) { return s.indexOf("org:" + o.id) > -1; });
     var es = employers().filter(function (e) { return s.indexOf("emp:" + e.id) > -1; });
     if (!os.length && !es.length) h.push('<p class="muted">' + esc(t("savedEmpty")) + "</p>");
     os.forEach(function (o) { h.push(orgCard(o)); });
@@ -4688,6 +4888,7 @@ window.CLA_I18N = {
     else if (p === "/reentry") html = pageReentry();
     else if (p === "/support") html = pageSupport(r.params);
     else if (p === "/work") html = pageWork();
+    else if (p === "/centers") html = pageCenters(r.params);
     else if (p === "/employers") html = pageEmployers();
     else if (p === "/rights") html = pageRights();
     else if (p === "/rights/withdrawn") html = pageWithdrawn();
@@ -4757,7 +4958,7 @@ window.CLA_I18N = {
   function onRoute() {
     var p = parse().path;
     if (p !== lastPath || /^\/(seniors|youth|lifeskills|lgbtq|library)$/.test(p)) {
-      S.supportExpanded = false; S.confirmHide = false; S.confirmReset = false;
+      S.supportExpanded = false; S.confirmHide = false; S.confirmReset = false; S.ctrShowAll = false;
       if (p !== "/about") { S.fbSent = false; S.fbPick = ""; S.fbNote = ""; S.fbErr = ""; }
       if (p !== "/ask" && p !== "/" && p !== "") {
         if (S.askRec) { try { S.askRec.stop(); } catch (e) {} S.askRec = null; }
@@ -4797,6 +4998,7 @@ window.CLA_I18N = {
     var queue = allOrgs().filter(function (o) { return !o.verified && !o.hidden; });
     switch (act) {
       case "lang": S.lang = S.lang === "en" ? "es" : "en"; store("lang", S.lang); render(); break;
+      case "ctrmore": S.ctrShowAll = true; render(); break;
       case "adminSetPass": {
         var p1 = (document.getElementById("g_pass") || {}).value || "";
         var p2 = (document.getElementById("g_pass2") || {}).value || "";
@@ -4928,6 +5130,19 @@ window.CLA_I18N = {
       S.rsArea = ra || "";
       render();
       var rr = document.getElementById("rs-results"); if (rr && !rr.hidden) rr.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if (f.dataset.form === "ctrzip") {
+      ev.preventDefault();
+      var cz = document.getElementById("ctrzip").value.replace(/\D/g, "");
+      var ca = /^\d{5}$/.test(cz) ? zipArea(cz) : null;
+      S.ctrShowAll = false;
+      if (!cz) { S.ctrZip = ""; S.ctrArea = ""; S.ctrErr = ""; }
+      else if (!ca) { S.ctrErr = t("zipBad"); }
+      else { S.ctrZip = cz; S.ctrArea = ca; S.ctrErr = ""; }
+      render();
+      var cl = document.getElementById(S.ctrErr ? "ctrzip" : "ctr-list");
+      if (cl) { if (S.ctrErr) cl.focus(); else cl.scrollIntoView({ block: "start", behavior: "smooth" }); }
       return;
     }
     if (f.dataset.form === "homezip") {
