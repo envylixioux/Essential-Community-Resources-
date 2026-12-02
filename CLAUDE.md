@@ -204,3 +204,9 @@ Team decision (2026-12-02): these show without a verification call, labelled "Of
 Guards: the importer drops anything outside the SoCal box, closed or invalid centers, records with no phone or website, and anything whose name suggests a confidential location (domestic violence, safe house). Reentry program addresses render as "Address not yet confirmed". The app re-sanitizes every field on load and skips any listing whose phone matches a hand-entered one.
 
 They are kept out of `orgs()` so curated lists stay short. They appear on `#/centers` (sorted by ZIP, which never leaves the phone), as the three nearest job centers on the Map page, and in Saved.
+
+## Added 2026-12-02 (later): flyer resources and the Jobs & Training section
+
+- 48 listings from six community flyers, all `verified: false`: 14 L.A. Care & Blue Shield Promise Community Resource Centers (free CPR card, Medi-Cal help, court-ordered classes), 5 Gracelight Community Health centers, 15 mental health entries (DMH ACCESS line, county clinics, psychiatric hospitals), A Step To Freedom, 3 health-plan ride lines, 10 guard card schools. Each listing's `notes` records where the flyer was wrong or out of date. A Step To Freedom's housing sites are deliberately unpublished (`addressMode: "none"`).
+- Cards can carry `social: [{kind, url}]` (Instagram, Facebook, YouTube, TikTok, LinkedIn, X; https only, max 3) and `cprLink`.
+- `#/jobs` (Jobs & Training) is a `GROUPS` page. Topics come from `jobTopicsOf()`: explicit `jobTopics`, plus `fairchance` for reentry orgs with the employment tile, `youth` for youth job listings, `training` for career/education listings. It links to `#/centers` and `#/work`. `cat_jobs` now reads "Jobs & Training".
