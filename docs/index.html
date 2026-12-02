@@ -574,11 +574,12 @@ window.CLA_CONFIG = {
 
   /* reportEndpoint: leave "" and issue reports and feedback stay on the phone
      that sent them, visible under Admin Tools (that is how the demo build runs).
-     After you deploy netlify/functions/report.js and set AIRTABLE_TOKEN and
-     AIRTABLE_BASE_ID in Netlify, set this to "/.netlify/functions/report" and
-     each one is also written to the ConnectLA Airtable base, where an Airtable
-     automation emails the team. See docs/airtable-automation.md. */
-  reportEndpoint: ""
+     Set to "/.netlify/functions/report" (2026-12-02): each one is also sent
+     to netlify/functions/report.mjs, which writes it to the team's Airtable
+     base. If that function is not deployed or not configured, the post fails
+     quietly and the record stays on the phone, marked "not sent yet" under
+     Admin Tools. Setup: guides/feedback-setup.md. */
+  reportEndpoint: "/.netlify/functions/report"
 };
 
 </script>
@@ -2026,7 +2027,57 @@ window.CLA_DATA = {
       notes: "",
       source: "211la.org",
       verified: true
-    }
+    },
+    /* ---- Added 2026-12-02 from community flyers (CPR/CRCs, guard card schools, mental health clinics,
+       A Step To Freedom ECM, health-plan ride lines, Gracelight). All unverified until a team call. ---- */
+    {"id": "crc_eastla", "name": "L.A. Care & Blue Shield Promise Community Resource Center — East LA", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "213-438-5570", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "4801 Whittier Blvd., Los Angeles, CA 90022", "zip": "90022", "addressMode": "shown", "lat": 34.022, "lng": -118.165, "hours": {"en": "Free CPR: 2nd & 4th Thursdays, 10 AM · call to confirm", "es": "RCP gratis: 2.º y 4.º jueves, 10 AM · llame para confirmar"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_elmonte", "name": "L.A. Care & Blue Shield Promise Community Resource Center — El Monte", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "213-428-1495", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "3570 Santa Anita Ave., El Monte, CA 91731", "zip": "91731", "addressMode": "shown", "lat": 34.072, "lng": -118.031, "hours": {"en": "Free CPR: 2nd, 3rd & 4th Tuesdays, 1 PM · call to confirm", "es": "RCP gratis: 2.º, 3.º y 4.º martes, 1 PM · llame para confirmar"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_inglewood", "name": "L.A. Care & Blue Shield Promise Community Resource Center — Inglewood", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "310-330-3130", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "2864 W. Imperial Hwy., Inglewood, CA 90303", "zip": "90303", "addressMode": "shown", "lat": 33.931, "lng": -118.326, "hours": {"en": "Free CPR: Register by phone · 1st Wednesday 1 PM & 4th Saturday 9:30 AM · call to confirm", "es": "RCP gratis: Inscríbase por teléfono · 1.er miércoles 1 PM y 4.º sábado 9:30 AM · llame para confirmar"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_lincolnheights", "name": "L.A. Care & Blue Shield Promise Community Resource Center — Lincoln Heights", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "213-294-2840", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "2430 N. Broadway, Los Angeles, CA 90031", "zip": "90031", "addressMode": "shown", "lat": 34.073, "lng": -118.214, "hours": {"en": "Free CPR: Call for CPR dates · call to confirm", "es": "RCP gratis: Llame para fechas de RCP · llame para confirmar"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02). Flyer listed 'Boyle Heights, 1200 N. State St. #1069' with this phone (213-294-2840); the current CPR page lists this phone at Lincoln Heights. Confirm which site holds classes.", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_longbeach", "name": "L.A. Care & Blue Shield Promise Community Resource Center — Long Beach", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "562-256-9810", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "5599 Atlantic Ave., Long Beach, CA 90805", "zip": "90805", "addressMode": "shown", "lat": 33.861, "lng": -118.185, "hours": {"en": "Call for class times", "es": "Llame para horarios de clases"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_lynwood", "name": "L.A. Care & Blue Shield Promise Community Resource Center — Lynwood", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "310-661-3000", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "3200 E. Imperial Hwy., Lynwood, CA 90262", "zip": "90262", "addressMode": "shown", "lat": 33.93, "lng": -118.211, "hours": {"en": "Free CPR: Register by phone · Fridays 10 AM · call to confirm", "es": "RCP gratis: Inscríbase por teléfono · viernes 10 AM · llame para confirmar"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_metrola", "name": "L.A. Care & Blue Shield Promise Community Resource Center — Metro LA", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "213-428-1457", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "1233 S. Western Ave., Los Angeles, CA 90006", "zip": "90006", "addressMode": "shown", "lat": 34.048, "lng": -118.309, "hours": {"en": "Free CPR: 1st & 3rd Thursdays, 9:30 AM · call to confirm", "es": "RCP gratis: 1.er y 3.er jueves, 9:30 AM · llame para confirmar"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_norwalk", "name": "L.A. Care & Blue Shield Promise Community Resource Center — Norwalk", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "562-651-6060", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "11721 Rosecrans Ave., Norwalk, CA 90650", "zip": "90650", "addressMode": "shown", "lat": 33.902, "lng": -118.073, "hours": {"en": "Call for class times", "es": "Llame para horarios de clases"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_panorama", "name": "L.A. Care & Blue Shield Promise Community Resource Center — Panorama City", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "213-438-5497", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "7868 Van Nuys Blvd., Panorama City, CA 91402", "zip": "91402", "addressMode": "shown", "lat": 34.215, "lng": -118.449, "hours": {"en": "Free CPR: Arrive by 7 AM · first 30 people · call to confirm", "es": "RCP gratis: Llegue antes de las 7 AM · primeras 30 personas · llame para confirmar"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_palmdale", "name": "L.A. Care & Blue Shield Promise Community Resource Center — Palmdale", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "213-438-5580", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "2072 E. Palmdale Blvd., Palmdale, CA 93550", "zip": "93550", "addressMode": "shown", "lat": 34.579, "lng": -118.09, "hours": {"en": "Free CPR: Walk-in only · select Fridays · call to confirm", "es": "RCP gratis: Sin cita · algunos viernes · llame para confirmar"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_pomona", "name": "L.A. Care & Blue Shield Promise Community Resource Center — Pomona", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "909-620-1661", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "696 W. Holt Ave., Pomona, CA 91768", "zip": "91768", "addressMode": "shown", "lat": 34.063, "lng": -117.761, "hours": {"en": "Free CPR: 1st & 3rd Thursdays, 12 PM · call to confirm", "es": "RCP gratis: 1.er y 3.er jueves, 12 PM · llame para confirmar"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_westla", "name": "L.A. Care & Blue Shield Promise Community Resource Center — West LA", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "310-231-3854", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "11173 W. Pico Blvd., Los Angeles, CA 90064", "zip": "90064", "addressMode": "shown", "lat": 34.036, "lng": -118.432, "hours": {"en": "Call for class times", "es": "Llame para horarios de clases"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02).", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_wilmington", "name": "L.A. Care & Blue Shield Promise Community Resource Center — Wilmington", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "213-428-1490", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "911 N. Avalon Blvd., Wilmington, CA 90744", "zip": "90744", "addressMode": "shown", "lat": 33.787, "lng": -118.263, "hours": {"en": "Free CPR: 1st Wednesday, 9:30 AM & 2 PM · call to confirm", "es": "RCP gratis: 1.er miércoles, 9:30 AM y 2 PM · llame para confirmar"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02). Address from L.A. Care CRC renewal flyer; not on the current CPR page — confirm CPR is still offered here.", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "crc_southla", "name": "L.A. Care & Blue Shield Promise Community Resource Center — South LA", "tag": "health", "homeCats": ["health"], "reentryTiles": ["family"], "lifeTopics": ["parenting"], "jobTopics": ["certs", "training"], "phone": "877-287-6290", "website": "https://communityresourcecenterla.org", "social": [{"kind": "youtube", "url": "https://www.youtube.com/c/ActiveHealthyInformed"}], "cprLink": "https://acls123.com/Free-CPR/", "address": "5710 Crenshaw Blvd., Los Angeles, CA 90043", "zip": "90043", "addressMode": "shown", "lat": 33.99, "lng": -118.331, "hours": {"en": "Call for class times", "es": "Llame para horarios de clases"}, "desc": {"en": "Free classes open to everyone, not just members: free CPR, First Aid & AED class with a certification card (English and Spanish), Medi-Cal enrollment and renewal help, food pantry, fitness, nutrition, and parenting classes. Also court-ordered anger management and parenting classes.", "es": "Clases gratuitas abiertas a todos, no solo a miembros: clase gratuita de RCP, primeros auxilios y DEA con tarjeta de certificación (inglés y español), ayuda para inscribirse y renovar Medi-Cal, despensa de alimentos, ejercicio, nutrición y clases para padres. También clases de manejo de ira y para padres ordenadas por la corte."}, "notes": "CPR schedule from Critical Care Training Center / L.A. Care flyer and acls123.com/Free-CPR (checked 2026-12-02). No site phone found; using the CRC info line (877) 287-6290 from Blue Shield Promise's provider flyer.", "source": "communityresourcecenterla.org; acls123.com/Free-CPR; flyer", "reentry": false, "verified": false},
+    {"id": "gracelight_hollywood", "name": "Gracelight Community Health — Hollywood", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "323-953-7170", "phoneNote": {"en": "Appointments: 323-953-7330 (24/7 patient line)", "es": "Citas: 323-953-7330 (línea 24/7 para pacientes)"}, "website": "https://gracelight.org/locations/", "social": [{"kind": "instagram", "url": "https://www.instagram.com/gracelightcommunityhealth/"}, {"kind": "facebook", "url": "https://www.facebook.com/gracelightcommunityhealth"}], "address": "5000 W. Sunset Blvd., 4th & 5th floors, Los Angeles, CA 90027", "zip": "90027", "addressMode": "shown", "lat": 34.098, "lng": -118.296, "hours": {"en": "Mon–Fri 8 AM–5:30 PM", "es": "Lun–Vie 8 AM–5:30 PM"}, "desc": {"en": "Community health center for all ages: primary care, kids' care, women's health, dental, behavioral health, immunizations, case management, and help signing up for coverage. Works with people who are uninsured. Also runs a mobile medical clinic.", "es": "Centro de salud comunitario para todas las edades: atención primaria, pediatría, salud de la mujer, dental, salud mental, vacunas, manejo de casos y ayuda para obtener cobertura. Atiende a personas sin seguro. También tiene una clínica médica móvil."}, "notes": "Mobile clinic van shows (323) 953-7170; gracelight.org does not list a mobile-clinic schedule.", "source": "gracelight.org/locations (checked 2026-12-02); flyer", "reentry": false, "verified": false},
+    {"id": "gracelight_echopark", "name": "Gracelight Community Health — Echo Park", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "213-380-7298", "phoneNote": {"en": "Appointments: 323-953-7330 (24/7 patient line)", "es": "Citas: 323-953-7330 (línea 24/7 para pacientes)"}, "website": "https://gracelight.org/locations/", "social": [{"kind": "instagram", "url": "https://www.instagram.com/gracelightcommunityhealth/"}, {"kind": "facebook", "url": "https://www.facebook.com/gracelightcommunityhealth"}], "address": "150 N. Reno St., Los Angeles, CA 90026", "zip": "90026", "addressMode": "shown", "lat": 34.073, "lng": -118.282, "hours": {"en": "Mon–Fri 8 AM–5:30 PM · Sat 8 AM–5 PM", "es": "Lun–Vie 8 AM–5:30 PM · Sáb 8 AM–5 PM"}, "desc": {"en": "Community health center for all ages: primary care, kids' care, women's health, dental, behavioral health, immunizations, case management, and help signing up for coverage. Works with people who are uninsured. Also runs a mobile medical clinic.", "es": "Centro de salud comunitario para todas las edades: atención primaria, pediatría, salud de la mujer, dental, salud mental, vacunas, manejo de casos y ayuda para obtener cobertura. Atiende a personas sin seguro. También tiene una clínica médica móvil."}, "notes": "", "source": "gracelight.org/locations (checked 2026-12-02); flyer", "reentry": false, "verified": false},
+    {"id": "gracelight_east3rd", "name": "Gracelight Community Health — East 3rd Street", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "323-780-4510", "phoneNote": {"en": "Appointments: 323-953-7330 (24/7 patient line)", "es": "Citas: 323-953-7330 (línea 24/7 para pacientes)"}, "website": "https://gracelight.org/locations/", "social": [{"kind": "instagram", "url": "https://www.instagram.com/gracelightcommunityhealth/"}, {"kind": "facebook", "url": "https://www.facebook.com/gracelightcommunityhealth"}], "address": "4816 E. 3rd St., East Los Angeles, CA 90022", "zip": "90022", "addressMode": "shown", "lat": 34.034, "lng": -118.166, "hours": {"en": "Mon–Fri 8 AM–5:30 PM", "es": "Lun–Vie 8 AM–5:30 PM"}, "desc": {"en": "Community health center for all ages: primary care, kids' care, women's health, dental, behavioral health, immunizations, case management, and help signing up for coverage. Works with people who are uninsured. Also runs a mobile medical clinic.", "es": "Centro de salud comunitario para todas las edades: atención primaria, pediatría, salud de la mujer, dental, salud mental, vacunas, manejo de casos y ayuda para obtener cobertura. Atiende a personas sin seguro. También tiene una clínica médica móvil."}, "notes": "", "source": "gracelight.org/locations (checked 2026-12-02); flyer", "reentry": false, "verified": false},
+    {"id": "gracelight_eaglerock", "name": "Gracelight Community Health — Eagle Rock", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "323-344-5233", "phoneNote": {"en": "Appointments: 323-953-7330 (24/7 patient line)", "es": "Citas: 323-953-7330 (línea 24/7 para pacientes)"}, "website": "https://gracelight.org/locations/", "social": [{"kind": "instagram", "url": "https://www.instagram.com/gracelightcommunityhealth/"}, {"kind": "facebook", "url": "https://www.facebook.com/gracelightcommunityhealth"}], "address": "4448 York Blvd., Los Angeles, CA 90041", "zip": "90041", "addressMode": "shown", "lat": 34.123, "lng": -118.209, "hours": {"en": "Mon–Fri 8:30 AM–5:30 PM (closed 12:30–1:30)", "es": "Lun–Vie 8:30 AM–5:30 PM (cerrado 12:30–1:30)"}, "desc": {"en": "Community health center for all ages: primary care, kids' care, women's health, dental, behavioral health, immunizations, case management, and help signing up for coverage. Works with people who are uninsured. Also runs a mobile medical clinic.", "es": "Centro de salud comunitario para todas las edades: atención primaria, pediatría, salud de la mujer, dental, salud mental, vacunas, manejo de casos y ayuda para obtener cobertura. Atiende a personas sin seguro. También tiene una clínica médica móvil."}, "notes": "", "source": "gracelight.org/locations (checked 2026-12-02); flyer", "reentry": false, "verified": false},
+    {"id": "gracelight_westlake", "name": "Gracelight Community Health — Westlake North", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "323-635-1140", "phoneNote": {"en": "Appointments: 323-953-7330 (24/7 patient line)", "es": "Citas: 323-953-7330 (línea 24/7 para pacientes)"}, "website": "https://gracelight.org/locations/", "social": [{"kind": "instagram", "url": "https://www.instagram.com/gracelightcommunityhealth/"}, {"kind": "facebook", "url": "https://www.facebook.com/gracelightcommunityhealth"}], "address": "303 Loma Dr., Suite 202, Los Angeles, CA 90017", "zip": "90017", "addressMode": "shown", "lat": 34.062, "lng": -118.266, "hours": {"en": "Mon–Fri 8 AM–5 PM (closed 12–1)", "es": "Lun–Vie 8 AM–5 PM (cerrado 12–1)"}, "desc": {"en": "Community health center for all ages: primary care, kids' care, women's health, dental, behavioral health, immunizations, case management, and help signing up for coverage. Works with people who are uninsured. Also runs a mobile medical clinic.", "es": "Centro de salud comunitario para todas las edades: atención primaria, pediatría, salud de la mujer, dental, salud mental, vacunas, manejo de casos y ayuda para obtener cobertura. Atiende a personas sin seguro. También tiene una clínica médica móvil."}, "notes": "Flyer said '303 S Loma St'; gracelight.org says 303 Loma Drive, Suite 202.", "source": "gracelight.org/locations (checked 2026-12-02); flyer", "reentry": false, "verified": false},
+    {"id": "dmh_access", "name": "LA County Mental Health ACCESS Line", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "800-854-7771", "website": "https://dmh.lacounty.gov", "address": "", "zip": "", "addressMode": "none", "lat": null, "lng": null, "hours": {"en": "24/7", "es": "24/7"}, "desc": {"en": "Call any time to find a mental health clinic, get a crisis team sent out, or get help for someone else. Free. In a life-threatening emergency call 911; for a suicide or mental health crisis call or text 988.", "es": "Llame a cualquier hora para encontrar una clínica de salud mental, pedir un equipo de crisis o pedir ayuda para otra persona. Gratis. En una emergencia que pone en peligro la vida llame al 911; para una crisis de salud mental o suicidio llame o envíe texto al 988."}, "notes": "", "source": "dmh.lacounty.gov Service Area 6 resources (checked 2026-12-02)", "phoneNote": {"en": "24/7 · or text “LA” to 741741", "es": "24/7 · o envíe “LA” al 741741"}, "reentry": false, "social": [], "verified": false},
+    {"id": "dmh_compton", "name": "Compton Family Mental Health Center (LA County DMH)", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "310-668-6800", "website": "https://dmh.lacounty.gov", "address": "921 E. Compton Blvd., Compton, CA 90221", "zip": "90221", "addressMode": "shown", "lat": 33.896, "lng": -118.214, "hours": {"en": "Walk-in Mon–Fri 8 AM–5 PM (come early)", "es": "Sin cita Lun–Vie 8 AM–5 PM (llegue temprano)"}, "desc": {"en": "County mental health clinic for adults and children. Walk in for a first visit.", "es": "Clínica de salud mental del condado para adultos y niños. Puede llegar sin cita para la primera visita."}, "notes": "", "source": "dmh.lacounty.gov SA6 page", "reentry": false, "social": [], "verified": false},
+    {"id": "dmh_hawkins", "name": "Augustus F. Hawkins Mental Health Center (LA County DMH)", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "310-668-4272", "website": "https://dmh.lacounty.gov", "address": "1720 E. 120th St., Los Angeles, CA 90059", "zip": "90059", "addressMode": "shown", "lat": 33.925, "lng": -118.243, "hours": {"en": "Call for hours · urgent walk-ins", "es": "Llame para horarios · urgencias sin cita"}, "desc": {"en": "County mental health center for children and adults. Serves people regardless of immigration status.", "es": "Centro de salud mental del condado para niños y adultos. Atiende a personas sin importar su estatus migratorio."}, "notes": "", "source": "dmh.lacounty.gov; MLKCH resource list", "reentry": false, "social": [], "verified": false},
+    {"id": "dmh_downtown", "name": "Downtown Mental Health Center (LA County DMH)", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "213-430-6700", "website": "https://dmh.lacounty.gov", "address": "529 S. Maple Ave., Los Angeles, CA 90013", "zip": "90013", "addressMode": "shown", "lat": 34.044, "lng": -118.249, "hours": {"en": "Walk-in Mon–Fri 8 AM–5 PM", "es": "Sin cita Lun–Vie 8 AM–5 PM"}, "desc": {"en": "County mental health clinic for adults in Downtown LA.", "es": "Clínica de salud mental del condado para adultos en el centro de LA."}, "notes": "", "source": "LA County service locator; flyer", "reentry": false, "social": [], "verified": false},
+    {"id": "dmh_edelman", "name": "Edelman Westside Mental Health Center (LA County DMH)", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "310-966-6500", "website": "https://dmh.lacounty.gov", "address": "11080 W. Olympic Blvd., Los Angeles, CA 90064", "zip": "90064", "addressMode": "shown", "lat": 34.04, "lng": -118.437, "hours": {"en": "Walk-in Mon–Fri 8 AM–3:30 PM", "es": "Sin cita Lun–Vie 8 AM–3:30 PM"}, "desc": {"en": "County mental health clinic on the Westside. First visit can be a walk-in.", "es": "Clínica de salud mental del condado en el Westside. La primera visita puede ser sin cita."}, "notes": "", "source": "LA County service locator; flyer", "reentry": false, "social": [], "verified": false},
+    {"id": "didihirsch_culver", "name": "Didi Hirsch Mental Health Services — Culver City", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "310-390-6612", "website": "https://www.didihirsch.org", "address": "4760 S. Sepulveda Blvd., Culver City, CA 90230", "zip": "90230", "addressMode": "shown", "lat": 33.998, "lng": -118.401, "hours": {"en": "Walk-in Mon–Fri 8:30 AM–5 PM", "es": "Sin cita Lun–Vie 8:30 AM–5 PM"}, "desc": {"en": "Nonprofit mental health and substance use services for adults and older adults. English, Spanish, and Farsi.", "es": "Servicios sin fines de lucro de salud mental y uso de sustancias para adultos y adultos mayores. Inglés, español y farsi."}, "notes": "", "source": "LA County DMH locator; flyer", "reentry": false, "social": [], "verified": false},
+    {"id": "kedren", "name": "Kedren Health — Psychiatric Hospital & Community Mental Health Center", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "323-233-0425", "website": "https://kedren.org", "address": "4211 S. Avalon Blvd., Los Angeles, CA 90011", "zip": "90011", "addressMode": "shown", "lat": 34.007, "lng": -118.265, "hours": {"en": "Walk-in adults Mon–Fri 8:30 AM–3:30 PM · children Mon–Fri 8:30 AM–2 PM", "es": "Sin cita adultos Lun–Vie 8:30 AM–3:30 PM · niños Lun–Vie 8:30 AM–2 PM"}, "desc": {"en": "South LA mental health center and psychiatric hospital for children and adults; also primary care.", "es": "Centro de salud mental y hospital psiquiátrico en el Sur de LA para niños y adultos; también atención primaria."}, "notes": "", "source": "HCAI; CCALAC; flyer", "reentry": false, "social": [], "verified": false},
+    {"id": "mlkch", "name": "Martin Luther King Jr. Community Hospital", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "424-338-8000", "website": "https://www.mlkch.org", "address": "1680 E. 120th St., Los Angeles, CA 90059", "zip": "90059", "addressMode": "unconfirmed", "lat": 33.926, "lng": -118.244, "hours": {"en": "Emergency room 24/7", "es": "Sala de emergencias 24/7"}, "desc": {"en": "South LA community hospital with a 24/7 emergency room.", "es": "Hospital comunitario del Sur de LA con sala de emergencias 24/7."}, "notes": "", "source": "Community Services mental health clinic list (flyer)", "reentry": false, "social": [], "verified": false},
+    {"id": "gateways", "name": "Gateways Hospital & Mental Health Center", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "323-644-2000", "website": "http://www.gatewayshospital.org", "address": "1891 Effie St., Los Angeles, CA 90026", "zip": "90026", "addressMode": "shown", "lat": 34.083, "lng": -118.27, "hours": {"en": "No walk-in hours · call first", "es": "No atiende sin cita · llame primero"}, "desc": {"en": "Nonprofit psychiatric hospital (inpatient). Flyer lists it for teens 13–17.", "es": "Hospital psiquiátrico sin fines de lucro (internación). El folleto lo indica para adolescentes de 13 a 17 años."}, "notes": "", "source": "LA County service locator; flyer", "youthTopics": ["teens"], "reentry": false, "social": [], "verified": false},
+    {"id": "delamo", "name": "Del Amo Behavioral Health System", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "310-530-1151", "website": "", "address": "23700 Camino del Sol, Torrance, CA 90505", "zip": "90505", "addressMode": "shown", "lat": 33.809, "lng": -118.346, "hours": {"en": "24 hours · call before going", "es": "24 horas · llame antes de ir"}, "desc": {"en": "Psychiatric hospital for adults, teens 13–17, and children 7–12.", "es": "Hospital psiquiátrico para adultos, adolescentes de 13 a 17 y niños de 7 a 12."}, "notes": "", "source": "HCAI; LA County service locator; flyer", "youthTopics": ["teens"], "reentry": false, "social": [], "verified": false},
+    {"id": "collegehospital_cerritos", "name": "College Hospital Cerritos", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "800-352-3301", "website": "http://www.collegehospitals.com", "address": "10802 College Pl., Cerritos, CA 90703", "zip": "90703", "addressMode": "shown", "lat": 33.865, "lng": -118.075, "hours": {"en": "Call for admissions · main line 562-924-9581", "es": "Llame para admisiones · línea principal 562-924-9581"}, "desc": {"en": "Private psychiatric hospital for children 5–17 and adults. Flyer says Medi-Cal only.", "es": "Hospital psiquiátrico privado para niños de 5 a 17 y adultos. El folleto dice solo Medi-Cal."}, "notes": "", "source": "LA County service locator; DHCS LPS list; flyer", "youthTopics": ["teens"], "reentry": false, "social": [], "verified": false},
+    {"id": "college_longbeach", "name": "College Medical Center — Long Beach", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "562-997-2000", "website": "http://www.collegehospitals.com", "address": "2776 Pacific Ave., Long Beach, CA 90806", "zip": "90806", "addressMode": "shown", "lat": 33.808, "lng": -118.193, "hours": {"en": "24 hours · walk-ins 24 hours", "es": "24 horas · sin cita 24 horas"}, "desc": {"en": "Hospital with psychiatric emergency and inpatient care for adults. Accepts Medi-Cal.", "es": "Hospital con emergencias psiquiátricas e internación para adultos. Acepta Medi-Cal."}, "notes": "Flyer listed 'Pacific Hospital (Medi-cal), 776 Pacific Avenue, (800) 633-7888'. The hospital at 2776 Pacific Ave is now College Medical Center; county locator gives (562) 997-2000.", "source": "LA County DMH locator (checked 2026-12-02)", "reentry": false, "social": [], "verified": false},
+    {"id": "college_hawthorne", "name": "College Medical Center — Hawthorne Campus", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "424-365-3000", "website": "http://www.collegehospitals.com", "address": "13300 S. Hawthorne Blvd., Hawthorne, CA 90250", "zip": "90250", "addressMode": "unconfirmed", "lat": 33.912, "lng": -118.352, "hours": {"en": "Call first", "es": "Llame primero"}, "desc": {"en": "Psychiatric hospital and partial hospitalization program for adults.", "es": "Hospital psiquiátrico y programa de hospitalización parcial para adultos."}, "notes": "Flyer listed 'LA Metro Adult (Medi-Cal), Hawthorne CA 91250, (800) 787-4357, walk-ins 8 AM–8 PM'. ZIP is 90250; the building is now College Medical Center Hawthorne Campus. Walk-in hours unconfirmed.", "source": "211 LA; LA almanac; flyer", "reentry": false, "social": [], "verified": false},
+    {"id": "bhc_alhambra", "name": "BHC Alhambra Hospital", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "800-235-5570", "website": "http://www.bhcalhambra.com", "address": "4619 N. Rosemead Blvd., Rosemead, CA 91770", "zip": "91770", "addressMode": "shown", "lat": 34.091, "lng": -118.075, "hours": {"en": "Assessments 24 hours · no walk-ins · not an emergency room", "es": "Evaluaciones 24 horas · no atiende sin cita · no es sala de emergencias"}, "desc": {"en": "Private psychiatric hospital for children 5–17 and adults. Flyer: Medi-Cal for adults under 25 or over 65; sliding-scale fee.", "es": "Hospital psiquiátrico privado para niños de 5 a 17 y adultos. Folleto: Medi-Cal para adultos menores de 25 o mayores de 65; tarifa según ingresos."}, "notes": "", "source": "LA County service locator; flyer", "phoneNote": {"en": "Intake line · main 626-286-1191", "es": "Línea de admisión · principal 626-286-1191"}, "youthTopics": ["teens"], "reentry": false, "social": [], "verified": false},
+    {"id": "harbor_ucla", "name": "Harbor-UCLA Medical Center — Psychiatric Services", "tag": "health", "homeCats": ["health"], "reentryTiles": ["health"], "phone": "310-222-3151", "website": "https://dhs.lacounty.gov/harbor-ucla-medical-center/", "address": "1000 W. Carson St., Bldg. 5, Torrance, CA 90502", "zip": "90502", "addressMode": "unconfirmed", "lat": 33.83, "lng": -118.293, "hours": {"en": "Call first · hospital main line 424-306-4000", "es": "Llame primero · línea principal del hospital 424-306-4000"}, "desc": {"en": "LA County public hospital in the South Bay.", "es": "Hospital público del Condado de LA en el South Bay."}, "notes": "Flyer gave ZIP 90509; county hospital directory gives 90502. 310-222-3151 is from the flyer only.", "source": "LA County DHS hospital directory; flyer", "reentry": false, "social": [], "verified": false},
+    {"id": "asf", "name": "A Step To Freedom (ASF)", "tag": "wraparound", "reentry": true, "reentryTiles": ["housing", "employment", "wraparound", "family", "health"], "homeCats": ["housing", "jobs", "health"], "jobTopics": ["fairchance"], "phone": "888-617-7309", "website": "https://asteptofreedom.org", "social": [{"kind": "instagram", "url": "https://www.instagram.com/AStep2Freedom"}, {"kind": "facebook", "url": "https://www.facebook.com/AStep2Freedom"}, {"kind": "tiktok", "url": "https://www.tiktok.com/@astep2freedom"}], "addressMode": "none", "hours": {"en": "Call for intake", "es": "Llame para admisión"}, "desc": {"en": "South LA nonprofit for people coming home and people who are unhoused: interim housing, the Rise & Thrive reentry workforce program, mental health and recovery support, and family reunification. Helps Anthem Blue Cross Medi-Cal members enroll in Enhanced Care Management (ECM).", "es": "Organización sin fines de lucro del Sur de LA para personas que regresan de la cárcel y personas sin vivienda: vivienda temporal, el programa laboral de reintegración Rise & Thrive, apoyo de salud mental y recuperación, y reunificación familiar. Ayuda a miembros de Medi-Cal de Anthem Blue Cross a inscribirse en Manejo Mejorado de la Atención (ECM)."}, "notes": "Flyer lists three ECM case managers by name with direct lines and emails; kept out of the public app. Housing sites are not published (some residents are DV survivors). Charity Navigator shows a concern alert citing a July 22, 2026 LA Times report on payments to companies owned by the CEO — team to review before verifying.", "source": "asteptofreedom.org (checked 2026-12-02); Anthem ECM flyer", "address": "", "zip": "", "lat": null, "lng": null, "verified": false},
+    {"id": "rides_anthem", "name": "Free Medical Rides — Anthem Blue Cross Medi-Cal members", "tag": "transport", "reentryTiles": ["transport"], "homeCats": ["transport", "health"], "transitAreas": ["all"], "transitTopics": ["medical"], "seniorTopics": ["transport"], "phone": "877-931-4755", "phoneNote": {"en": "Mon–Fri 7 AM–7 PM · call at least 5 business days ahead · TTY 711", "es": "Lun–Vie 7 AM–7 PM · llame al menos 5 días hábiles antes · TTY 711"}, "website": "https://mss.anthem.com/california-medicaid/benefits/medi-cal-plan-benefits/transportation.html", "hours": {"en": "Book ahead of your appointment", "es": "Reserve antes de su cita"}, "desc": {"en": "Free rides to medical, dental, mental health, and pharmacy visits for Anthem Blue Cross Medi-Cal members.", "es": "Viajes gratis a citas médicas, dentales, de salud mental y a la farmacia para miembros de Anthem Blue Cross Medi-Cal."}, "notes": "", "source": "health plan website (checked 2026-12-02); health plan flyer", "reentry": false, "social": [], "address": "", "zip": "", "addressMode": "none", "lat": null, "lng": null, "verified": false},
+    {"id": "rides_bsp", "name": "Free Medical Rides — Blue Shield Promise Medi-Cal members", "tag": "transport", "reentryTiles": ["transport"], "homeCats": ["transport", "health"], "transitAreas": ["all"], "transitTopics": ["medical"], "seniorTopics": ["transport"], "phone": "877-433-2178", "phoneNote": {"en": "24/7 · call at least 1 business day ahead · TTY 711", "es": "24/7 · llame al menos 1 día hábil antes · TTY 711"}, "website": "https://www.blueshieldca.com/en/bsp/medi-cal-members/benefits/transportation-information", "hours": {"en": "Book ahead of your appointment", "es": "Reserve antes de su cita"}, "desc": {"en": "Free rides to medical, dental, mental health, and pharmacy visits for Blue Shield Promise Medi-Cal members.", "es": "Viajes gratis a citas médicas, dentales, de salud mental y a la farmacia para miembros de Blue Shield Promise Medi-Cal."}, "notes": "", "source": "health plan website (checked 2026-12-02); health plan flyer", "reentry": false, "social": [], "address": "", "zip": "", "addressMode": "none", "lat": null, "lng": null, "verified": false},
+    {"id": "rides_alignment", "name": "Free Medical Rides — Alignment Health Plan (Medicare) members", "tag": "transport", "reentryTiles": ["transport"], "homeCats": ["transport", "health"], "transitAreas": ["all"], "transitTopics": ["medical"], "seniorTopics": ["transport", "health"], "phone": "866-327-2247", "phoneNote": {"en": "Mon–Sat · have your member ID · TTY 711", "es": "Lun–Sáb · tenga su número de miembro · TTY 711"}, "website": "https://www.alignmenthealthplan.com/find-care/schedule-transportation", "hours": {"en": "Book ahead of your appointment", "es": "Reserve antes de su cita"}, "desc": {"en": "Free rides to medical, dental, mental health, and pharmacy visits for Alignment Health Plan (Medicare) members. Ride benefit depends on your plan.", "es": "Viajes gratis a citas médicas, dentales, de salud mental y a la farmacia para miembros de Alignment Health Plan (Medicare). El beneficio de transporte depende de su plan."}, "notes": "Alignment is Medicare Advantage, not Medi-Cal. Hours on its site vary by page (8 AM–8 PM or 5 AM–8 PM PT).", "source": "health plan website (checked 2026-12-02); health plan flyer", "reentry": false, "social": [], "address": "", "zip": "", "addressMode": "none", "lat": null, "lng": null, "verified": false},
+    {"id": "gc_stc_upland", "name": "Security Training Center — Upland", "tag": "employment", "homeCats": ["jobs"], "jobTopics": ["certs"], "phone": "714-768-0315", "website": "https://security-training-center.com", "social": [{"kind": "facebook", "url": "https://www.facebook.com/SecTrainingCenter"}], "address": "280 N. Benson Ave., Suite 8, Upland, CA 91786", "zip": "91786", "addressMode": "unconfirmed", "lat": 34.097, "lng": -117.68, "hours": {"en": "Call for class dates and price", "es": "Llame para fechas y precio"}, "desc": {"en": "Private, paid school for the California guard card (BSIS security guard registration): the 8-hour Powers to Arrest class and the 32 hours you need in your first 6 months. Ask the price, whether Live Scan fingerprints are done on site, and whether they help you file with BSIS.", "es": "Escuela privada y pagada para la tarjeta de guardia de California (registro BSIS): la clase de 8 horas de Poderes de Arresto y las 32 horas que necesita en sus primeros 6 meses. Pregunte el precio, si toman huellas Live Scan ahí y si le ayudan a enviar la solicitud a BSIS."}, "notes": "BSIS license TFF 1617 current (DCA search). Flyer phone is 714; directories list 909-579-0777.", "source": "DCA license search; directories; flyer", "phoneNote": {"en": "Also listed: 909-579-0777", "es": "También: 909-579-0777"}, "reentry": false, "reentryTiles": [], "verified": false},
+    {"id": "gc_stc_burbank", "name": "Security Training Center — Burbank", "tag": "employment", "homeCats": ["jobs"], "jobTopics": ["certs"], "phone": "855-979-9001", "website": "https://security-training-center.com", "social": [], "address": "1060 N. Lake St., Burbank, CA 91502", "zip": "91502", "addressMode": "unconfirmed", "lat": 34.191, "lng": -118.316, "hours": {"en": "Call for class dates and price", "es": "Llame para fechas y precio"}, "desc": {"en": "Private, paid school for the California guard card (BSIS security guard registration): the 8-hour Powers to Arrest class and the 32 hours you need in your first 6 months. Ask the price, whether Live Scan fingerprints are done on site, and whether they help you file with BSIS.", "es": "Escuela privada y pagada para la tarjeta de guardia de California (registro BSIS): la clase de 8 horas de Poderes de Arresto y las 32 horas que necesita en sus primeros 6 meses. Pregunte el precio, si toman huellas Live Scan ahí y si le ayudan a enviar la solicitud a BSIS."}, "notes": "The BSIS facility license at 1060 N. Lake St. shows Cancelled; the company's current license is registered in West Hills. Confirm Burbank still holds classes.", "source": "DCA license search; flyer", "reentry": false, "reentryTiles": [], "verified": false},
+    {"id": "gc_glendale", "name": "Glendale School of Security & Investigative Services", "tag": "employment", "homeCats": ["jobs"], "jobTopics": ["certs"], "phone": "877-669-4291", "website": "https://glendale-school-of-security-investigative-services.thinkific.com", "social": [], "address": "201 N. Brand Blvd., Suite 200, Glendale, CA 91203", "zip": "91203", "addressMode": "unconfirmed", "lat": 34.148, "lng": -118.255, "hours": {"en": "Call for class dates and price", "es": "Llame para fechas y precio"}, "desc": {"en": "Private, paid school for the California guard card (BSIS security guard registration): the 8-hour Powers to Arrest class and the 32 hours you need in your first 6 months. Ask the price, whether Live Scan fingerprints are done on site, and whether they help you file with BSIS.", "es": "Escuela privada y pagada para la tarjeta de guardia de California (registro BSIS): la clase de 8 horas de Poderes de Arresto y las 32 horas que necesita en sus primeros 6 meses. Pregunte el precio, si toman huellas Live Scan ahí y si le ayudan a enviar la solicitud a BSIS."}, "notes": "BSIS training facility TFF 1351 (current). Veteran-owned; also offers Red Cross CPR.", "source": "DCA license search; school's site; BBB", "reentry": false, "reentryTiles": [], "verified": false},
+    {"id": "gc_royal", "name": "Royal Security Training Academy", "tag": "employment", "homeCats": ["jobs"], "jobTopics": ["certs"], "phone": "909-376-6283", "website": "", "social": [], "address": "1111 W. 6th St., Suite 100, Los Angeles, CA 90017", "zip": "90017", "addressMode": "unconfirmed", "lat": 34.052, "lng": -118.262, "hours": {"en": "Call for class dates and price", "es": "Llame para fechas y precio"}, "desc": {"en": "Private, paid school for the California guard card (BSIS security guard registration): the 8-hour Powers to Arrest class and the 32 hours you need in your first 6 months. Ask the price, whether Live Scan fingerprints are done on site, and whether they help you file with BSIS.", "es": "Escuela privada y pagada para la tarjeta de guardia de California (registro BSIS): la clase de 8 horas de Poderes de Arresto y las 32 horas que necesita en sus primeros 6 meses. Pregunte el precio, si toman huellas Live Scan ahí y si le ayudan a enviar la solicitud a BSIS."}, "notes": "Phone from flyer only (909 area code for a Los Angeles address). No official website found.", "source": "directories; flyer", "reentry": false, "reentryTiles": [], "verified": false},
+    {"id": "gc_valley", "name": "Valley Guard Training", "tag": "employment", "homeCats": ["jobs"], "jobTopics": ["certs"], "phone": "818-989-7825", "website": "https://www.valleyguardtraining.com", "social": [], "address": "16140 Cohasset St., Van Nuys, CA 91406", "zip": "91406", "addressMode": "unconfirmed", "lat": 34.204, "lng": -118.484, "hours": {"en": "Call for class dates and price", "es": "Llame para fechas y precio"}, "desc": {"en": "Private, paid school for the California guard card (BSIS security guard registration): the 8-hour Powers to Arrest class and the 32 hours you need in your first 6 months. Ask the price, whether Live Scan fingerprints are done on site, and whether they help you file with BSIS.", "es": "Escuela privada y pagada para la tarjeta de guardia de California (registro BSIS): la clase de 8 horas de Poderes de Arresto y las 32 horas que necesita en sus primeros 6 meses. Pregunte el precio, si toman huellas Live Scan ahí y si le ayudan a enviar la solicitud a BSIS."}, "notes": "Since 1993; guard card, PSO, fingerprinting, indoor range.", "source": "directories; flyer", "reentry": false, "reentryTiles": [], "verified": false},
+    {"id": "gc_westpoint", "name": "Westpoint Security & Detective Training Academy", "tag": "employment", "homeCats": ["jobs"], "jobTopics": ["certs"], "phone": "626-443-0301", "website": "", "social": [], "address": "5017 Peck Rd., Suite 2, El Monte, CA 91732", "zip": "91732", "addressMode": "unconfirmed", "lat": 34.072, "lng": -118.013, "hours": {"en": "Call for class dates and price", "es": "Llame para fechas y precio"}, "desc": {"en": "Private, paid school for the California guard card (BSIS security guard registration): the 8-hour Powers to Arrest class and the 32 hours you need in your first 6 months. Ask the price, whether Live Scan fingerprints are done on site, and whether they help you file with BSIS.", "es": "Escuela privada y pagada para la tarjeta de guardia de California (registro BSIS): la clase de 8 horas de Poderes de Arresto y las 32 horas que necesita en sus primeros 6 meses. Pregunte el precio, si toman huellas Live Scan ahí y si le ayudan a enviar la solicitud a BSIS."}, "notes": "Flyer name: 'West Point Security Training'. Phone from flyer only.", "source": "directories; flyer", "reentry": false, "reentryTiles": [], "verified": false},
+    {"id": "gc_psi", "name": "Public Safety Institute (formerly Security Officer Training Center)", "tag": "employment", "homeCats": ["jobs"], "jobTopics": ["certs"], "phone": "323-767-8484", "website": "https://www.publicsafetyinstitute.us", "social": [], "address": "6400 E. Washington Blvd., #108, Commerce, CA 90040", "zip": "90040", "addressMode": "unconfirmed", "lat": 33.996, "lng": -118.149, "hours": {"en": "Call for class dates and price", "es": "Llame para fechas y precio"}, "desc": {"en": "Private, paid school for the California guard card (BSIS security guard registration): the 8-hour Powers to Arrest class and the 32 hours you need in your first 6 months. Ask the price, whether Live Scan fingerprints are done on site, and whether they help you file with BSIS.", "es": "Escuela privada y pagada para la tarjeta de guardia de California (registro BSIS): la clase de 8 horas de Poderes de Arresto y las 32 horas que necesita en sus primeros 6 meses. Pregunte el precio, si toman huellas Live Scan ahí y si le ayudan a enviar la solicitud a BSIS."}, "notes": "Flyer name: 'Security Officer Training Center, Commerce'. Same phone now listed as Public Safety Institute, BSIS TFF 1303.", "source": "school's course pages; directories; flyer", "reentry": false, "reentryTiles": [], "verified": false},
+    {"id": "gc_crossroads", "name": "Crossroad Security (Crossroads Training Center)", "tag": "employment", "homeCats": ["jobs"], "jobTopics": ["certs"], "phone": "626-966-6059", "website": "", "social": [], "address": "948 N. Citrus Ave., Covina, CA 91722", "zip": "91722", "addressMode": "unconfirmed", "lat": 34.097, "lng": -117.89, "hours": {"en": "Call for class dates and price", "es": "Llame para fechas y precio"}, "desc": {"en": "Private, paid school for the California guard card (BSIS security guard registration): the 8-hour Powers to Arrest class and the 32 hours you need in your first 6 months. Ask the price, whether Live Scan fingerprints are done on site, and whether they help you file with BSIS.", "es": "Escuela privada y pagada para la tarjeta de guardia de California (registro BSIS): la clase de 8 horas de Poderes de Arresto y las 32 horas que necesita en sus primeros 6 meses. Pregunte el precio, si toman huellas Live Scan ahí y si le ayudan a enviar la solicitud a BSIS."}, "notes": "BBB lists this phone as Crossroad Security at 948 and 908 N. Citrus Ave. BBB rating C+.", "source": "BBB; flyer", "reentry": false, "reentryTiles": [], "verified": false},
+    {"id": "gc_lunas", "name": "Luna's Security Training Academy", "tag": "employment", "homeCats": ["jobs"], "jobTopics": ["certs"], "phone": "213-590-3036", "website": "", "social": [], "address": "5255 S. Broadway, Los Angeles, CA 90037", "zip": "90037", "addressMode": "unconfirmed", "lat": 33.994, "lng": -118.278, "hours": {"en": "Call for class dates and price", "es": "Llame para fechas y precio"}, "desc": {"en": "Private, paid school for the California guard card (BSIS security guard registration): the 8-hour Powers to Arrest class and the 32 hours you need in your first 6 months. Ask the price, whether Live Scan fingerprints are done on site, and whether they help you file with BSIS.", "es": "Escuela privada y pagada para la tarjeta de guardia de California (registro BSIS): la clase de 8 horas de Poderes de Arresto y las 32 horas que necesita en sus primeros 6 meses. Pregunte el precio, si toman huellas Live Scan ahí y si le ayudan a enviar la solicitud a BSIS."}, "notes": "Flyer phone 323-985-6258; BBB and other listings show 213-590-3036. BBB A+ accredited. Also Live Scan and CPR.", "source": "BBB; directories; flyer", "phoneNote": {"en": "Flyer number: 323-985-6258", "es": "Número del folleto: 323-985-6258"}, "reentry": false, "reentryTiles": [], "verified": false},
+    {"id": "gc_americantraining", "name": "American Training Academy", "tag": "employment", "homeCats": ["jobs"], "jobTopics": ["certs"], "phone": "310-673-8936", "website": "", "social": [], "address": "8611 S. Crenshaw Blvd., #103, Inglewood, CA 90305", "zip": "90305", "addressMode": "unconfirmed", "lat": 33.957, "lng": -118.327, "hours": {"en": "Call for class dates and price", "es": "Llame para fechas y precio"}, "desc": {"en": "Private, paid school for the California guard card (BSIS security guard registration): the 8-hour Powers to Arrest class and the 32 hours you need in your first 6 months. Ask the price, whether Live Scan fingerprints are done on site, and whether they help you file with BSIS.", "es": "Escuela privada y pagada para la tarjeta de guardia de California (registro BSIS): la clase de 8 horas de Poderes de Arresto y las 32 horas que necesita en sus primeros 6 meses. Pregunte el precio, si toman huellas Live Scan ahí y si le ayudan a enviar la solicitud a BSIS."}, "notes": "BBB shows 2024 complaints that guard card paperwork was not submitted. Team to review before verifying.", "source": "BBB; directories; flyer", "reentry": false, "reentryTiles": [], "verified": false}
   ],
 
   /* Local city bus lines (from Access Services' regional transit directory). Areas match the Map tab. */
@@ -2638,7 +2689,7 @@ window.CLA_I18N = {
     lgbtqSub: "Affirming health care, housing, youth and senior programs, and safety support",
     lgbtqStartHere: "Not sure where to start? Call the LA LGBT Center.",
     lg_health: "Health care", lg_trans: "Trans & nonbinary", lg_youth: "Youth", lg_seniors: "Seniors 50+", lg_housing: "Housing", lg_safety: "Safety & legal",
-    cat_housing: "Emergency Housing", cat_jobs: "Fair Chance Jobs", cat_docs: "Docs & Expungement",
+    cat_housing: "Emergency Housing", cat_jobs: "Jobs & Training", cat_docs: "Docs & Expungement",
     cat_food: "Food & Meals", cat_health: "Health & Support", tile_health: "Health & Support", cat_clothing: "Clothing",
     cat_transport: "Transportation", tag_transport: "Transportation", tile_transport: "Transpor\u00ADtation", tile_docs: "Docs & Expunge\u00ADment", tile_housing: "Emer\u00ADgency Housing",
     kw_transport: "bus buses train trains metro dash ride rides uber lyft tap fare fares transit paratransit shuttle medical rides",
@@ -2830,7 +2881,31 @@ window.CLA_I18N = {
     orArea: "or neighborhood",
     pickArea: "Choose a neighborhood",
     find: "Find",
-    zipBad: "Enter a 5-digit LA County ZIP code (starts with 90, 91, or 935).",
+    jobsTitle: "Jobs & Training",
+    jobsSub: "Free job centers, certificates that get you hired, training, and second-chance help",
+    jobsIntro: "Public job centers are free. Training schools marked \u201cpaid\u201d charge fees \u2014 ask the full price before you sign up.",
+    jb_centers: "Job centers", jb_certs: "Licenses & certificates", jb_training: "Classes & training", jb_fairchance: "Second-chance help", jb_youth: "Jobs 14\u201324",
+    jobsCertsNote: "Guard card (BSIS security guard registration): take the 8-hour Powers to Arrest class, then get Live Scan fingerprints for an FBI and California DOJ background check. Once registered, you must finish 32 more hours of training within 6 months. A record does not always mean you will be denied \u2014 ask a free reentry legal clinic (see Know Your Rights) before you pay.",
+    jobsFairNote: "These programs work with people who have a record. For employers that have publicly backed fair-chance hiring, open Find Work.",
+    cprSignup: "Sign up for free CPR",
+    officialListing: "Official listing · Call ahead to confirm hours",
+    offUpdated: function (d) { return "source updated " + d; },
+    ctrTitle: "Job centers & reentry programs",
+    ctrIntro: "Free public job centers (America's Job Centers of California — called WorkSource Centers in the City of LA) and reentry programs across Southern California.",
+    ctrAjc: "Job centers (AJCC / WorkSource)",
+    ctrReentry: "Reentry programs",
+    ctrZip: "Your ZIP code",
+    ctrPrivacy: "Your ZIP code stays on this phone. It is not sent anywhere.",
+    ctrLoading: "Loading official listings…",
+    ctrFailed: "Official listings could not load right now. Call 211 and ask for the nearest America's Job Center.",
+    ctrEnterZip: "Enter your ZIP code to see the closest ones first.",
+    ctrAllSoCal: "All of Southern California",
+    ctrSource: function (d) { return "From CareerOneStop (U.S. Department of Labor)" + (d ? ", checked " + d : "") + ". Our team has not called these yet — call ahead before you go."; },
+    ctrNearestJobs: "Closest public job centers",
+    ctrSeeAll: "See all job centers & reentry programs",
+    ctrCardTitle: "Job centers near you (AJCC / WorkSource)",
+    ctrCardBody: "Free public job centers and reentry programs across Southern California, listed by the U.S. Department of Labor.",
+    zipBad: "Enter a 5-digit Southern California ZIP code (starts with 90, 91, 92, or 93).",
     nearLabel: function (a) { return "Closest to " + a; },
     approx: "Distances are approximate.",
     miAway: function (m) { return "about " + m + " mi"; },
@@ -2972,7 +3047,7 @@ window.CLA_I18N = {
     lgbtqSub: "Atención de salud afirmativa, vivienda, programas para jóvenes y mayores, y apoyo de seguridad",
     lgbtqStartHere: "¿No sabe por dónde empezar? Llame al LA LGBT Center.",
     lg_health: "Salud", lg_trans: "Trans y no binario", lg_youth: "Jóvenes", lg_seniors: "Mayores 50+", lg_housing: "Vivienda", lg_safety: "Seguridad y legal",
-    cat_housing: "Vivienda de Emergencia", tile_housing: "Vivienda de Emer\u00ADgencia", cat_jobs: "Empleos de Segunda Oportunidad", cat_docs: "Documentos y Antecedentes",
+    cat_housing: "Vivienda de Emergencia", tile_housing: "Vivienda de Emer\u00ADgencia", cat_jobs: "Empleo y Capacitación", cat_docs: "Documentos y Antecedentes",
     tile_docs: "Documen\u00ADtos y Antece\u00ADdentes", tile_transport: "Transporte",
     cat_food: "Comida", cat_health: "Salud y Apoyo", cat_clothing: "Ropa",
     cat_transport: "Transporte", tag_transport: "Transporte",
@@ -3156,7 +3231,31 @@ window.CLA_I18N = {
     orArea: "o vecindario",
     pickArea: "Elija un vecindario",
     find: "Buscar",
-    zipBad: "Escriba un código postal de 5 dígitos del Condado de LA (empieza con 90, 91 o 935).",
+    jobsTitle: "Empleo y Capacitación",
+    jobsSub: "Centros de empleo gratuitos, certificados para conseguir trabajo, capacitación y ayuda de segunda oportunidad",
+    jobsIntro: "Los centros de empleo públicos son gratuitos. Las escuelas marcadas como \u201cpagadas\u201d cobran \u2014 pregunte el precio total antes de inscribirse.",
+    jb_centers: "Centros de empleo", jb_certs: "Licencias y certificados", jb_training: "Clases y capacitación", jb_fairchance: "Ayuda de segunda oportunidad", jb_youth: "Empleos 14\u201324",
+    jobsCertsNote: "Tarjeta de guardia (registro BSIS): tome la clase de 8 horas de Poderes de Arresto y luego tómese las huellas Live Scan para una revisión de antecedentes del FBI y del DOJ de California. Ya registrado, debe completar 32 horas más de capacitación en 6 meses. Tener antecedentes no siempre significa que le negarán \u2014 consulte a una clínica legal gratuita de reintegración (vea Conozca sus Derechos) antes de pagar.",
+    jobsFairNote: "Estos programas trabajan con personas con antecedentes. Para empleadores que han apoyado públicamente la contratación de segunda oportunidad, abra Buscar Trabajo.",
+    cprSignup: "Inscríbase a RCP gratis",
+    officialListing: "Listado oficial · Llame antes para confirmar horarios",
+    offUpdated: function (d) { return "fuente actualizada el " + d; },
+    ctrTitle: "Centros de empleo y programas de reintegración",
+    ctrIntro: "Centros de empleo públicos y gratuitos (America's Job Centers of California, llamados WorkSource Centers en la Ciudad de LA) y programas de reintegración en todo el Sur de California.",
+    ctrAjc: "Centros de empleo (AJCC / WorkSource)",
+    ctrReentry: "Programas de reintegración",
+    ctrZip: "Su código postal",
+    ctrPrivacy: "Su código postal se queda en este teléfono. No se envía a ningún lugar.",
+    ctrLoading: "Cargando listados oficiales…",
+    ctrFailed: "No se pudieron cargar los listados oficiales. Llame al 211 y pida el America's Job Center más cercano.",
+    ctrEnterZip: "Escriba su código postal para ver primero los más cercanos.",
+    ctrAllSoCal: "Todo el Sur de California",
+    ctrSource: function (d) { return "De CareerOneStop (Departamento de Trabajo de EE. UU.)" + (d ? ", revisado el " + d : "") + ". Nuestro equipo aún no los ha llamado: llame antes de ir."; },
+    ctrNearestJobs: "Centros de empleo públicos más cercanos",
+    ctrSeeAll: "Ver todos los centros de empleo y programas de reintegración",
+    ctrCardTitle: "Centros de empleo cerca de usted (AJCC / WorkSource)",
+    ctrCardBody: "Centros de empleo públicos y gratuitos y programas de reintegración en todo el Sur de California, registrados por el Departamento de Trabajo de EE. UU.",
+    zipBad: "Escriba un código postal de 5 dígitos del Sur de California (empieza con 90, 91, 92 o 93).",
     nearLabel: function (a) { return "Más cerca de " + a; },
     approx: "Las distancias son aproximadas.",
     miAway: function (m) { return "aprox. " + m + " mi"; },
@@ -3362,6 +3461,67 @@ window.CLA_I18N = {
     });
   }
   function orgs() { return allOrgs().filter(function (o) { return !o.hidden; }); }
+
+  /* ---------- official listings (imported weekly from CareerOneStop) ----------
+     docs/data/official.json is written by tools/import-official.mjs. It is
+     fetched only when a page that uses it opens, so the home screen never
+     waits on it. These are not human-verified: cards say "Official listing ·
+     Call ahead". They are kept out of orgs() so the curated lists stay short;
+     the Job centers page and the Map page show the nearest ones. */
+  var OFF = { state: "idle", orgs: [], generated: "" };
+  var OFF_DESC = {
+    ajc: { en: "Free public job center (America's Job Center of California). Help with job search, résumés, training funds, and computers. Ask if they have reentry staff.",
+      es: "Centro de empleo público y gratuito (America's Job Center of California). Ayuda para buscar empleo, currículum, fondos para capacitación y computadoras. Pregunte si tienen personal de reintegración." },
+    reentry: { en: "Reentry program listed by the U.S. Department of Labor. Call to ask what they offer and who they serve.",
+      es: "Programa de reintegración registrado por el Departamento de Trabajo de EE. UU. Llame para preguntar qué ofrecen y a quién atienden." }
+  };
+  function offStr(v, max) { return String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").slice(0, max).trim(); }
+  function offOrg(r) {
+    if (!r || typeof r !== "object") return null;
+    var kind = r.official === "ajc" || r.official === "reentry" ? r.official : "";
+    if (!kind || !r.id || !r.name) return null;
+    var web = offStr(r.website, 300); if (!/^https?:\/\//i.test(web)) web = "";
+    var mode = ["shown", "unconfirmed", "none"].indexOf(r.addressMode) > -1 ? r.addressMode : "none";
+    var lat = +r.lat, lng = +r.lng, hasPt = mode !== "none" && isFinite(lat) && isFinite(lng) && lat !== 0;
+    var hrs = r.hours && r.hours.en ? { en: offStr(r.hours.en, 160), es: offStr(r.hours.es || r.hours.en, 160) } : null;
+    return {
+      id: offStr(r.id, 60), name: offStr(r.name, 160), official: kind,
+      tag: kind === "ajc" ? "employment" : "wraparound", homeCats: ["jobs"], reentry: kind === "reentry",
+      reentryTiles: [kind === "ajc" ? "employment" : "wraparound"],
+      phone: offStr(r.phone, 20), website: web, zip: offStr(r.zip, 5),
+      address: mode === "none" ? "" : offStr(r.address, 200), addressMode: mode,
+      lat: hasPt ? lat : null, lng: hasPt ? lng : null,
+      hours: hrs, desc: OFF_DESC[kind], sourceUpdated: /^\d{4}-\d{2}-\d{2}$/.test(r.sourceUpdated) ? r.sourceUpdated : "",
+      verified: false
+    };
+  }
+  function loadOfficial() {
+    if (OFF.state !== "idle") return;
+    if (typeof fetch !== "function") { OFF.state = "failed"; return; }
+    OFF.state = "loading";
+    fetch("data/official.json", { cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        /* Skip anything the team already lists by hand (same phone number). */
+        var have = {};
+        D.orgs.forEach(function (o) { var d = String(o.phone || "").replace(/\D/g, ""); if (d) have[d] = 1; });
+        OFF.orgs = (j && j.orgs || []).map(offOrg).filter(function (o) {
+          return o && !(o.phone && have[o.phone.replace(/\D/g, "")]);
+        });
+        OFF.generated = /^\d{4}-\d{2}-\d{2}$/.test(j && j.generated) ? j.generated : "";
+        OFF.state = "ready";
+      })
+      .catch(function () { OFF.state = "failed"; })
+      .then(function () { var p = parse().path; if (p === "/centers" || p === "/map" || p === "/saved") render(); });
+  }
+  function nearestOfficial(kind, pt) {
+    var list = OFF.orgs.filter(function (o) { return !kind || o.official === kind; });
+    if (!pt) return list.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (o) { return { o: o, d: null }; });
+    var located = [], rest = [];
+    list.forEach(function (o) { if (o.lat != null) located.push({ o: o, d: miles(pt, [o.lat, o.lng]) }); else rest.push({ o: o, d: null }); });
+    located.sort(function (a, b) { return a.d - b.d; });
+    return located.concat(rest);
+  }
   function employers() {
     var ov = overrides().emps || {};
     return R.employers.map(function (e) {
@@ -3395,6 +3555,7 @@ window.CLA_I18N = {
   var EXTRA_CATS = [
     { id: "youth", cls: "c-youth", route: "#/youth" }, { id: "lifeskills", cls: "c-lifeskills", route: "#/lifeskills" },
     { id: "seniors", cls: "c-seniors", route: "#/seniors" }, { id: "lgbtq", cls: "c-lgbtq", route: "#/lgbtq" },
+    { id: "jobs", cls: "c-jobs", route: "#/jobs" },
     { id: "library", cls: "c-library", route: "#/library" }
   ];
   var CHIP_CATS = HOME_CATS.concat([{ id: "youth" }, { id: "seniors" }]);
@@ -3407,10 +3568,23 @@ window.CLA_I18N = {
       topics: ["home", "meals", "health", "benefits", "transport", "housing", "legal", "social", "reentry"], quick: ["friendship", "aps", "city_aging"], notes: { reentry: "seniorsReentryNote" } },
     youth: { route: "#/youth", cat: "youth", field: "youthTopics", start: "youthStart", tp: "yt_", title: "youthTitle", sub: "youthSub", startHere: "youthStartHere",
       topics: ["kids", "school", "teens", "jobs", "housing", "food", "safety", "lgbtq", "family"], quick: ["teenline", "trevor", "dcfs"], notes: { family: "youthFamilyNote" } },
+    jobs: { route: "#/jobs", cat: "jobs", field: "jobTopics", start: "jobStart", tp: "jb_", title: "jobsTitle", sub: "jobsSub", startHere: "startHere",
+      topics: ["certs", "training", "fairchance", "youth"], quick: [], notes: { certs: "jobsCertsNote", fairchance: "jobsFairNote" },
+      intro: "jobsIntro", extra: function () { return centersLink() + workLink(); },
+      inAll: function (o) { return o.homeCats.indexOf("jobs") > -1 || jobTopicsOf(o).length > 0; },
+      has: function (o, x) { return jobTopicsOf(o).indexOf(x) > -1; } },
     library: { route: "#/library", cat: "library", field: "libTopics", start: "libStart", tp: "lb_", title: "libraryTitle", sub: "librarySub", startHere: "libraryStartHere",
       topics: ["wifi", "computers", "borrow", "card", "classes", "reentry"], quick: ["tech2go"], notes: {},
       intro: "libraryNote", inAll: function (o) { return (o.libTopics || []).length > 0; } }
   };
+  /* Employment section topics: explicit jobTopics, plus what older listings already say about themselves. */
+  function jobTopicsOf(o) {
+    var out = (o.jobTopics || []).slice(), add = function (x) { if (out.indexOf(x) < 0) out.push(x); };
+    if (o.reentry && (o.reentryTiles || []).indexOf("employment") > -1) add("fairchance");
+    if ((o.youthTopics || []).indexOf("jobs") > -1) add("youth");
+    if ((o.lifeTopics || []).indexOf("career") > -1 || (o.reentryTiles || []).indexOf("education") > -1) add("training");
+    return out;
+  }
   var TILES = [
     { id: "housing" }, { id: "employment" }, { id: "iddocs" }, { id: "legal" },
     { id: "transport" }, { id: "education" }, { id: "wraparound" }, { id: "family" },
@@ -3441,9 +3615,31 @@ window.CLA_I18N = {
     sfv: { en: "San Fernando Valley", es: "Valle de San Fernando", p: [34.2, -118.45] },
     clarita: { en: "Santa Clarita", es: "Santa Clarita", p: [34.39, -118.54] },
     av: { en: "Antelope Valley", es: "Antelope Valley", p: [34.65, -118.15] },
-    greater: { en: "Greater Los Angeles", es: "Gran Los Ángeles", p: [34.052, -118.244] }
+    greater: { en: "Greater Los Angeles", es: "Gran Los Ángeles", p: [34.052, -118.244] },
+    /* Southern California beyond LA County (added 2026-12-02). Points are
+       rough centers used only to sort by distance; they are never shown. */
+    oc_north: { en: "North Orange County (Anaheim, Fullerton)", es: "Norte del Condado de Orange (Anaheim, Fullerton)", p: [33.85, -117.92] },
+    oc_central: { en: "Central Orange County (Santa Ana, Irvine)", es: "Centro del Condado de Orange (Santa Ana, Irvine)", p: [33.72, -117.85] },
+    oc_south: { en: "South Orange County", es: "Sur del Condado de Orange", p: [33.58, -117.67] },
+    riverside: { en: "Riverside, Corona & Moreno Valley", es: "Riverside, Corona y Moreno Valley", p: [33.95, -117.37] },
+    riverside_sw: { en: "Southwest Riverside County (Temecula, Hemet, Perris)", es: "Suroeste del Condado de Riverside (Temecula, Hemet, Perris)", p: [33.68, -117.15] },
+    coachella: { en: "Coachella Valley & Pass Area", es: "Valle de Coachella y zona del Paso", p: [33.8, -116.45] },
+    sb_valley: { en: "San Bernardino Valley (Ontario, Fontana, San Bernardino)", es: "Valle de San Bernardino (Ontario, Fontana, San Bernardino)", p: [34.08, -117.45] },
+    sb_desert: { en: "High Desert (Victorville, Hesperia, Barstow)", es: "Alto Desierto (Victorville, Hesperia, Barstow)", p: [34.5, -117.3] },
+    morongo: { en: "Morongo Basin (Yucca Valley, Twentynine Palms)", es: "Cuenca de Morongo (Yucca Valley, Twentynine Palms)", p: [34.13, -116.25] },
+    imperial: { en: "Imperial County (El Centro, Calexico)", es: "Condado de Imperial (El Centro, Calexico)", p: [32.79, -115.56] },
+    sd_north: { en: "North San Diego County (Oceanside, Escondido)", es: "Norte del Condado de San Diego (Oceanside, Escondido)", p: [33.15, -117.2] },
+    sd_metro: { en: "San Diego metro", es: "Área metropolitana de San Diego", p: [32.75, -117.1] },
+    ventura: { en: "Ventura & Oxnard", es: "Ventura y Oxnard", p: [34.23, -119.18] },
+    ventura_east: { en: "East Ventura County (Thousand Oaks, Simi Valley)", es: "Este del Condado de Ventura (Thousand Oaks, Simi Valley)", p: [34.22, -118.85] },
+    santabarbara: { en: "Santa Barbara & Goleta", es: "Santa Bárbara y Goleta", p: [34.42, -119.75] },
+    santamaria: { en: "Santa Maria & Lompoc", es: "Santa María y Lompoc", p: [34.85, -120.43] },
+    slo: { en: "San Luis Obispo County", es: "Condado de San Luis Obispo", p: [35.28, -120.66] },
+    bakersfield: { en: "Bakersfield & Kern County", es: "Bakersfield y Condado de Kern", p: [35.37, -119.02] },
+    eastkern: { en: "East Kern (Tehachapi, Mojave, Ridgecrest)", es: "Este de Kern (Tehachapi, Mojave, Ridgecrest)", p: [35.1, -118.1] }
   };
-  var AREA_ORDER = ["eastla", "boyle", "downtown", "south", "compton", "longbeach", "pasadena", "sfv", "inglewood", "pomona", "hollywood", "watts", "westside", "southbay", "southeast", "nela", "glendale", "sgv", "clarita", "av", "greater"];
+  var AREA_ORDER = ["eastla", "boyle", "downtown", "south", "compton", "longbeach", "pasadena", "sfv", "inglewood", "pomona", "hollywood", "watts", "westside", "southbay", "southeast", "nela", "glendale", "sgv", "clarita", "av", "greater",
+    "oc_north", "oc_central", "oc_south", "riverside", "riverside_sw", "coachella", "sb_valley", "sb_desert", "morongo", "sd_north", "sd_metro", "imperial", "ventura_east", "ventura", "santabarbara", "santamaria", "slo", "bakersfield", "eastkern"];
   var ZIPS = {
     downtown: "90012 90013 90014 90015 90017 90021 90071 90079",
     boyle: "90023 90033 90063",
@@ -3461,12 +3657,45 @@ window.CLA_I18N = {
   var RANGES = [[90245, 90278, "southbay"], [90501, 90510, "southbay"], [90710, 90749, "southbay"], [90801, 90899, "longbeach"],
     [91001, 91199, "pasadena"], [91201, 91214, "glendale"], [91501, 91510, "glendale"], [91350, 91390, "clarita"],
     [91301, 91499, "sfv"], [91601, 91618, "sfv"], [91700, 91799, "sgv"], [93500, 93599, "av"], [90000, 90099, "greater"], [90600, 90699, "southeast"], [90200, 90299, "southeast"], [90300, 90399, "inglewood"]];
+  /* Southern California outside LA County (added 2026-12-02). Checked
+     BEFORE the LA ranges above, because several LA ranges used to swallow
+     neighbors: 906xx/907xx Orange County towns, 917xx Inland Empire
+     cities, 913xx Ventura County, and 935xx Kern/Inyo. "none" means we do
+     not cover that ZIP (Inyo, Mono, Tulare, Kings). County lines were
+     drawn from USPS ZIP assignments; have a person spot-check before
+     relying on an edge ZIP. */
+  var SOCAL_ZIPS = {
+    oc_north: "90620 90621 90622 90623 90624 90630 90631 90632 90633 90680 90720 90721 90740 90742 90743",
+    oc_south: "92607 92610 92624 92629 92630 92637 92651 92652 92653 92654 92656",
+    sb_valley: "91701 91708 91709 91710 91729 91730 91737 91739 91743 91758 91759 91761 91762 91763 91764 91784 91785 91786 " +
+      "92313 92314 92315 92316 92317 92318 92322 92324 92325 92333 92335 92336 92337 92339 92346 92350 92352 92354 92357 92358 92359 " +
+      "92369 92373 92374 92375 92376 92377 92378 92382 92385 92386 92391 92399",
+    riverside: "92320 92551 92552 92553 92554 92555 92556 92557 92860 92877 92878 92879 92880 92881 92882 92883",
+    ventura_east: "91319 91320 91358 91359 91360 91361 91362 91377 93021 93062 93063 93064 93065",
+    santabarbara: "93013 93014 93067",
+    santamaria: "93427 93429 93434 93436 93437 93438 93440 93441 93454 93455 93456 93457 93458 93460 93463 93464",
+    imperial: "92222 92227 92231 92232 92233 92243 92244 92249 92250 92251 92257 92259 92266 92273 92275 92281 92283",
+    morongo: "92252 92256 92268 92277 92278 92284 92285 92286",
+    sb_desert: "92242 92280",
+    sd_metro: "92019 92020 92021 92022 92037 92040 92071",
+    bakersfield: "93203 93205 93206 93215 93216 93220 93222 93224 93225 93226 93238 93240 93241 93243 93249 93250 93251 93252 93255 93263 93268 93276 93280 93283 93285 93287",
+    eastkern: "93501 93505 93516 93518 93519 93523 93524 93527 93528 93531 93554 93555 93556 93560 93561 93596",
+    none: "93512 93513 93514 93515 93517 93522 93526 93529 93530 93541 93542 93545 93546 93549"
+  };
+  var SOCAL_RANGES = [[92201, 92299, "coachella"], [92301, 92399, "sb_desert"], [92401, 92427, "sb_valley"],
+    [92501, 92529, "riverside"], [92530, 92599, "riverside_sw"], [92672, 92699, "oc_south"], [92602, 92799, "oc_central"],
+    [92801, 92899, "oc_north"], [91901, 91999, "sd_metro"], [92101, 92199, "sd_metro"], [92003, 92099, "sd_north"],
+    [93001, 93099, "ventura"], [93101, 93199, "santabarbara"], [93401, 93499, "slo"], [93301, 93399, "bakersfield"],
+    [93200, 93299, "none"]];
   function zipArea(zip) {
     for (var a in ZIPS) if ((" " + ZIPS[a] + " ").indexOf(" " + zip + " ") > -1) return a;
-    var n = +zip;
-    for (var i = 0; i < RANGES.length; i++) if (n >= RANGES[i][0] && n <= RANGES[i][1]) return RANGES[i][2];
+    var n = +zip, i;
+    for (var s in SOCAL_ZIPS) if ((" " + SOCAL_ZIPS[s] + " ").indexOf(" " + zip + " ") > -1) return s === "none" ? null : s;
+    for (i = 0; i < SOCAL_RANGES.length; i++) if (n >= SOCAL_RANGES[i][0] && n <= SOCAL_RANGES[i][1]) return SOCAL_RANGES[i][2] === "none" ? null : SOCAL_RANGES[i][2];
+    for (i = 0; i < RANGES.length; i++) if (n >= RANGES[i][0] && n <= RANGES[i][1]) return RANGES[i][2];
     return null;
   }
+  function inLACounty(area) { return AREA_ORDER.indexOf(area) > -1 && AREA_ORDER.indexOf(area) <= AREA_ORDER.indexOf("greater"); }
   function miles(a, b) {
     var r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
     var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
@@ -3523,12 +3752,14 @@ window.CLA_I18N = {
 
   /* ---------- shared pieces ---------- */
   function tagLabel(tag) { return t("tag_" + tag); }
+  var SOCIAL_LABEL = { instagram: "Instagram", facebook: "Facebook", youtube: "YouTube", tiktok: "TikTok", linkedin: "LinkedIn", x: "X" };
   function orgCard(o, extraLine) {
     var key = "org:" + o.id, h = [];
     h.push('<article class="card c-' + esc(o.tag) + '">');
     h.push('<div class="tags"><span class="tag">' + esc(tagLabel(o.tag)) + "</span>" + (o.lgbtq && o.tag !== "lgbtq" ? '<span class="tag lg">' + esc(t("tag_lgbtq")) + "</span>" : "") + "</div>");
     h.push("<h3>" + esc(o.name) + "</h3>");
-    h.push(o.verified ? '<p class="verif ok">✓ ' + esc(t("humanVerified")) + "</p>" : '<p class="verif">' + esc(t("beingVerified")) + "</p>");
+    if (o.official) h.push('<p class="verif">' + esc(t("officialListing")) + (o.sourceUpdated ? " · " + esc(tf("offUpdated", fmtDate(o.sourceUpdated))) : "") + "</p>");
+    else h.push(o.verified ? '<p class="verif ok">✓ ' + esc(t("humanVerified")) + "</p>" : '<p class="verif">' + esc(t("beingVerified")) + "</p>");
     if (extraLine) h.push('<p class="small"><b>' + esc(extraLine) + "</b></p>");
     if (o.addressMode === "private") h.push('<p class="addr-note">' + esc(t("addrPrivate")) + "</p>");
     else if (o.addressMode === "none") h.push('<p class="addr-note">' + esc(t("addrNone")) + "</p>");
@@ -3542,6 +3773,11 @@ window.CLA_I18N = {
     h.push('<div class="actions">');
     if (o.phone) h.push('<a class="btn call" href="' + telHref(o.phone) + '">' + ico("phone") + " " + esc(t("call")) + ' <span class="sr">' + esc(o.name) + " " + esc(o.phone) + "</span></a>");
     if (o.website) h.push('<a class="btn" href="' + esc(o.website) + '" target="_blank" rel="noopener">' + ico("globe") + " " + esc(t("website")) + "</a>");
+    if (o.cprLink && /^https:\/\//.test(o.cprLink)) h.push('<a class="btn" href="' + esc(o.cprLink) + '" target="_blank" rel="noopener">' + esc(t("cprSignup")) + ' <span class="sr">' + esc(o.name) + "</span></a>");
+    (o.social || []).slice(0, 3).forEach(function (x) {
+      if (!x || !SOCIAL_LABEL[x.kind] || !/^https:\/\//.test(x.url || "")) return;
+      h.push('<a class="btn" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(SOCIAL_LABEL[x.kind]) + ' <span class="sr">' + esc(o.name) + "</span></a>");
+    });
     if (o.address && (o.addressMode === "shown" || o.addressMode === "unconfirmed")) h.push('<a class="btn" href="' + esc(mapsSearch(o.address)) + '" target="_blank" rel="noopener">' + ico("pin") + " " + esc(t("map")) + "</a>");
     h.push('<button class="btn" data-act="save" data-key="' + key + '" aria-pressed="' + isSaved(key) + '">' + (isSaved(key) ? esc(t("savedBtn")) : ico("star") + " " + esc(t("save"))) + "</button>");
     h.push("</div>");
@@ -3852,6 +4088,7 @@ window.CLA_I18N = {
       list = orgs().filter(function (o) { return o.reentry; });
     }
     h.push('<p class="callout small">' + esc(t("verifyNote")) + "</p>");
+    if (tile === "employment" || tile === "wraparound") h.push(centersLink());
     if (!list.length) h.push('<p class="muted">' + esc(t("emptyTile")) + '</p><a class="btn call" href="tel:211">' + ico("phone") + " 211</a>");
     var shown = (!tile && !S.supportExpanded) ? list.slice(0, 4) : list;
     shown.forEach(function (o) { h.push(orgCard(o)); });
@@ -3861,8 +4098,50 @@ window.CLA_I18N = {
     return h.join("");
   }
 
+  function workLink() {
+    return '<a class="big accent c-legal" href="#/work"><span class="tile-ico">' + ico("employment") + "</span><span><b>" + esc(t("rl_work")) +
+      '</b><span class="small">' + esc(t("rl_work_items")) + "</span></span></a>";
+  }
+  function centersLink() {
+    return '<a class="big accent c-employment" href="#/centers"><span class="tile-ico">' + ico("employment") + "</span><span><b>" + esc(t("ctrCardTitle")) +
+      '</b><span class="small">' + esc(t("ctrCardBody")) + "</span></span></a>";
+  }
+  function pageCenters(params) {
+    loadOfficial();
+    var kind = params.kind === "reentry" ? "reentry" : "ajc";
+    var zip = S.ctrZip != null ? S.ctrZip : (S.homeZip || "");
+    var area = S.ctrZip != null ? S.ctrArea : (S.homeArea || "");
+    var h = [back("#/work")];
+    h.push('<header class="stack"><h1>' + esc(t("ctrTitle")) + "</h1><p>" + esc(t("ctrIntro")) + "</p></header>");
+    h.push('<div class="chips wrap" role="group" aria-label="' + esc(t("ctrTitle")) + '">' +
+      '<a class="chip" href="#/centers" aria-pressed="' + (kind === "ajc") + '">' + esc(t("ctrAjc")) + "</a>" +
+      '<a class="chip" href="#/centers?kind=reentry" aria-pressed="' + (kind === "reentry") + '">' + esc(t("ctrReentry")) + "</a></div>");
+    h.push('<form class="zipbar" data-form="ctrzip" novalidate role="search"><label for="ctrzip" class="zipbar-label">' + ico("pin") + " " + esc(t("ctrZip")) + "</label>" +
+      '<div class="zipbar-row"><input id="ctrzip" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]*" placeholder="' + esc(t("zipEnter")) + '" value="' + esc(zip) + '" autocomplete="off" aria-describedby="ctrzip-err">' +
+      '<button class="zipbar-go" type="submit">' + esc(t("find")) + "</button></div>" +
+      '<p id="ctrzip-err" class="small zip-err" role="alert">' + esc(S.ctrErr || "") + "</p>" +
+      '<p class="small zipbar-note">' + ico("lock") + " " + esc(t("ctrPrivacy")) + "</p></form>");
+    if (OFF.state === "idle" || OFF.state === "loading") { h.push('<p class="muted" aria-live="polite">' + esc(t("ctrLoading")) + "</p>"); return h.join(""); }
+    var rows = OFF.state === "ready" ? nearestOfficial(kind, area ? AREAS[area].p : null) : [];
+    if (!rows.length) {
+      h.push('<p class="callout">' + esc(t("ctrFailed")) + '</p><a class="btn call" href="tel:211">' + ico("phone") + " 211</a>");
+      return h.join("");
+    }
+    var limit = S.ctrShowAll ? rows.length : 8;
+    h.push('<section class="stack" id="ctr-list"><h2>' + esc(area ? tf("nearLabel", (zip ? zip + " (" + AREAS[area][S.lang] + ")" : AREAS[area][S.lang])) : t("ctrAllSoCal")) + "</h2>");
+    h.push('<p class="small muted" aria-live="polite">' + esc(tf("results", rows.length)) + (area ? " · " + esc(t("approx")) : "") + "</p>");
+    if (!area) h.push('<p class="small">' + esc(t("ctrEnterZip")) + "</p>");
+    h.push('<p class="callout small">' + esc(tf("ctrSource", fmtDate(OFF.generated))) + "</p>");
+    rows.slice(0, limit).forEach(function (x) { h.push(orgCard(x.o, x.d != null ? tf("miAway", fmtMi(x.d)) : (x.o.city || ""))); });
+    if (limit < rows.length) h.push('<button class="btn" data-act="ctrmore">' + esc(tf("moreOrgs", rows.length - limit)) + "</button>");
+    h.push("</section>");
+    h.push(disclaimer());
+    return h.join("");
+  }
+
   function pageWork() {
     var h = [back("#/reentry"), '<header class="stack"><h1>' + esc(t("workTitle")) + "</h1><p>" + esc(t("workIntro")) + "</p></header>"];
+    h.push(centersLink());
     R.work.forEach(function (w) {
       h.push('<article class="card"><h3>' + ico("employment", "h-ico") + " " + esc(L(w.title)) + "</h3><p>" + esc(L(w.body)) + "</p>");
       if (w.route) h.push('<a class="btn primary" href="' + w.route + '">' + esc(w.cta ? L(w.cta) : t("open")) + " →</a>");
@@ -4025,6 +4304,15 @@ window.CLA_I18N = {
       else rest.push(o);
     });
     located.sort(function (a, b) { return a.d - b.d; });
+    loadOfficial();
+    if (OFF.state === "ready" && (S.mapCat === "all" || S.mapCat === "jobs")) {
+      var near = nearestOfficial("ajc", S.mapPoint).filter(function (x) { return x.d != null; }).slice(0, 3);
+      if (near.length) {
+        h.push('<section class="stack"><h2>' + esc(t("ctrNearestJobs")) + "</h2>");
+        near.forEach(function (x) { h.push(orgCard(x.o, tf("miAway", fmtMi(x.d)))); });
+        h.push('<a class="btn" href="#/centers">' + esc(t("ctrSeeAll")) + " →</a></section>");
+      }
+    }
     h.push('<section class="stack"><h2>' + esc(tf("nearLabel", S.mapLabel)) + '</h2><p class="small muted" aria-live="polite">' + esc(tf("results", list.length)) + " · " + esc(t("approx")) + "</p>");
     located.forEach(function (x) { h.push(orgCard(x.o, tf("miAway", fmtMi(x.d)))); });
     rest.forEach(function (o) { h.push(orgCard(o, o.addressMode === "private" ? t("privateLoc") : t("anyLocation"))); });
@@ -4063,11 +4351,13 @@ window.CLA_I18N = {
   function pageGroup(g, params) {
     var topic = params.topic || "";
     var inAll = g.inAll || function (o) { return o.homeCats.indexOf(g.cat) > -1; };
+    var has = g.has || function (o, x) { return (o[g.field] || []).indexOf(x) > -1; };
     var all = orgs().filter(function (o) { return inAll(o) || (o[g.field] || []).length; });
     var start = all.filter(function (o) { return o[g.start]; })[0];
     var h = [back("#/")];
     h.push('<header class="stack"><h1>' + esc(t(g.title)) + "</h1><p>" + esc(t(g.sub)) + "</p>" +
       (g.intro ? '<p class="callout small">' + esc(t(g.intro)) + "</p>" : "") + "</header>");
+    if (g.extra) h.push(g.extra());
     if (start) {
       h.push('<section class="card hot"><p class="small"><b>' + esc(t(g.startHere)) + "</b></p><h2>" + esc(start.name) + '</h2><p class="small">' + esc(L(start.desc)) + '</p><p class="small muted">' + esc(L(start.phoneNote || start.hours)) + '</p><div class="actions"><a class="btn call" style="font-size:1.15rem" href="' + telHref(start.phone) + '">' + ico("phone") + " " + esc(start.phone) + "</a>" + (start.phoneNote && /text|mensaje/i.test(L(start.phoneNote)) ? '<a class="btn" href="sms:' + start.phone.replace(/\D/g, "") + '">' + ico("ask") + " " + esc(t("textBtn")) + '</a>' : "") + "</div></section>");
     }
@@ -4079,7 +4369,7 @@ window.CLA_I18N = {
     h.push('<div class="chips wrap" role="group" aria-label="' + esc(t(g.title)) + '"><a class="chip" href="' + g.route + '" aria-pressed="' + (!topic) + '">' + esc(t("all")) + "</a>");
     g.topics.forEach(function (x) { h.push('<a class="chip" href="' + g.route + "?topic=" + x + '" aria-pressed="' + (topic === x) + '">' + esc(t(g.tp + x)) + "</a>"); });
     h.push("</div>");
-    var list = all.filter(function (o) { return topic ? (o[g.field] || []).indexOf(topic) > -1 : inAll(o) && !o[g.start]; });
+    var list = all.filter(function (o) { return topic ? has(o, topic) : inAll(o) && !o[g.start]; });
     h.push('<p aria-live="polite">' + esc(tf("results", list.length)) + "</p>");
     if (g.notes[topic]) h.push('<p class="callout small">' + esc(t(g.notes[topic])) + "</p>");
     h.push('<p class="callout small">' + esc(t("verifyNoteGeneral")) + "</p>");
@@ -4112,7 +4402,7 @@ window.CLA_I18N = {
     var locals = D.localBuses || [];
     if (area) {
       var label = S.trZip ? S.trZip + " (" + AREAS[area][S.lang] + ")" : AREAS[area][S.lang];
-      var origin = S.trZip ? S.trZip + ", CA" : AREAS[area].en + ", Los Angeles County, CA";
+      var origin = S.trZip ? S.trZip + ", CA" : AREAS[area].en + (inLACounty(area) ? ", Los Angeles County, CA" : ", CA");
       h.push('<h3>' + esc(tf("trServing", label)) + "</h3>");
       h.push('<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origin) + '&travelmode=transit" target="_blank" rel="noopener">' + ico("pin") + " " + esc(t("trPlan")) + " ↗</a>");
       var here = locals.filter(function (b) { return b.areas.indexOf(area) > -1; });
@@ -4435,7 +4725,8 @@ window.CLA_I18N = {
 
   function pageSaved() {
     var s = savedList(), h = [back("#/"), "<h1>" + esc(t("savedTitle")) + "</h1>"];
-    var os = orgs().filter(function (o) { return s.indexOf("org:" + o.id) > -1; });
+    loadOfficial();
+    var os = orgs().concat(OFF.orgs).filter(function (o) { return s.indexOf("org:" + o.id) > -1; });
     var es = employers().filter(function (e) { return s.indexOf("emp:" + e.id) > -1; });
     if (!os.length && !es.length) h.push('<p class="muted">' + esc(t("savedEmpty")) + "</p>");
     os.forEach(function (o) { h.push(orgCard(o)); });
@@ -4582,7 +4873,7 @@ window.CLA_I18N = {
     var endpoint = (window.CLA_CONFIG && window.CLA_CONFIG.reportEndpoint) || "";
     if (!endpoint || typeof fetch !== "function") return;
     var payload = {}; for (var k in record) payload[k] = record[k];
-    payload.kind = kind; payload.lang = S.lang;
+    payload.kind = kind; payload.lang = record.lang || S.lang;
     var ctrl = typeof AbortController === "function" ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
     fetch(endpoint, {
@@ -4688,6 +4979,7 @@ window.CLA_I18N = {
     else if (p === "/reentry") html = pageReentry();
     else if (p === "/support") html = pageSupport(r.params);
     else if (p === "/work") html = pageWork();
+    else if (p === "/centers") html = pageCenters(r.params);
     else if (p === "/employers") html = pageEmployers();
     else if (p === "/rights") html = pageRights();
     else if (p === "/rights/withdrawn") html = pageWithdrawn();
@@ -4698,6 +4990,7 @@ window.CLA_I18N = {
     else if (p === "/saved") html = pageSaved();
     else if (p === "/seniors") html = pageGroup(GROUPS.seniors, r.params);
     else if (p === "/youth") html = pageGroup(GROUPS.youth, r.params);
+    else if (p === "/jobs") html = pageGroup(GROUPS.jobs, r.params);
     else if (p === "/lifeskills") html = pageGroup(GROUPS.lifeskills, r.params);
     else if (p === "/lgbtq") html = pageGroup(GROUPS.lgbtq, r.params);
     else if (p === "/library") html = pageGroup(GROUPS.library, r.params);
@@ -4756,8 +5049,8 @@ window.CLA_I18N = {
   var lastPath = null;
   function onRoute() {
     var p = parse().path;
-    if (p !== lastPath || /^\/(seniors|youth|lifeskills|lgbtq|library)$/.test(p)) {
-      S.supportExpanded = false; S.confirmHide = false; S.confirmReset = false;
+    if (p !== lastPath || /^\/(seniors|youth|lifeskills|lgbtq|library|jobs)$/.test(p)) {
+      S.supportExpanded = false; S.confirmHide = false; S.confirmReset = false; S.ctrShowAll = false;
       if (p !== "/about") { S.fbSent = false; S.fbPick = ""; S.fbNote = ""; S.fbErr = ""; }
       if (p !== "/ask" && p !== "/" && p !== "") {
         if (S.askRec) { try { S.askRec.stop(); } catch (e) {} S.askRec = null; }
@@ -4797,6 +5090,7 @@ window.CLA_I18N = {
     var queue = allOrgs().filter(function (o) { return !o.verified && !o.hidden; });
     switch (act) {
       case "lang": S.lang = S.lang === "en" ? "es" : "en"; store("lang", S.lang); render(); break;
+      case "ctrmore": S.ctrShowAll = true; render(); break;
       case "adminSetPass": {
         var p1 = (document.getElementById("g_pass") || {}).value || "";
         var p2 = (document.getElementById("g_pass2") || {}).value || "";
@@ -4928,6 +5222,19 @@ window.CLA_I18N = {
       S.rsArea = ra || "";
       render();
       var rr = document.getElementById("rs-results"); if (rr && !rr.hidden) rr.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if (f.dataset.form === "ctrzip") {
+      ev.preventDefault();
+      var cz = document.getElementById("ctrzip").value.replace(/\D/g, "");
+      var ca = /^\d{5}$/.test(cz) ? zipArea(cz) : null;
+      S.ctrShowAll = false;
+      if (!cz) { S.ctrZip = ""; S.ctrArea = ""; S.ctrErr = ""; }
+      else if (!ca) { S.ctrErr = t("zipBad"); }
+      else { S.ctrZip = cz; S.ctrArea = ca; S.ctrErr = ""; }
+      render();
+      var cl = document.getElementById(S.ctrErr ? "ctrzip" : "ctr-list");
+      if (cl) { if (S.ctrErr) cl.focus(); else cl.scrollIntoView({ block: "start", behavior: "smooth" }); }
       return;
     }
     if (f.dataset.form === "homezip") {
@@ -5062,6 +5369,25 @@ window.CLA_I18N = {
 
   window.addEventListener("hashchange", onRoute);
   onRoute();
+
+  /* Feedback sent with no signal (or before the relay was set up) is still on
+     the phone. Try those again once, a few seconds after the page settles, so
+     the community pilot does not lose what people told us. At most 20 per
+     visit, and nothing older than 30 days. */
+  function flushUnsent() {
+    if (!(window.CLA_CONFIG && window.CLA_CONFIG.reportEndpoint)) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    var cutoff = Date.now() - 30 * 864e5, budget = 20;
+    [["feedback", "feedback"], ["ratings", "rating"], ["reports", "report"]].forEach(function (pair) {
+      load(pair[0], []).forEach(function (rec) {
+        if (budget <= 0 || !rec || rec.sent) return;
+        var when = Date.parse(rec.created_at || "");
+        if (isNaN(when) || when < cutoff) return;
+        budget--; sendRecord(pair[1], rec);
+      });
+    });
+  }
+  setTimeout(flushUnsent, 4000);
 })();
 
 </script>

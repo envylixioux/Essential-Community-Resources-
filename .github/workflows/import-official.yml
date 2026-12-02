@@ -1,0 +1,43 @@
+name: Import official listings
+
+# Weekly refresh of docs/data/official.json from CareerOneStop (U.S. DOL).
+# Runs on and commits to the `development` branch only. Production (`main`)
+# changes only through a founder-approved merge, and each production deploy
+# costs Netlify credits (15 of the free plan's 300 a month).
+#
+# America's Job Centers of California (WorkSource / AJCC) and reentry
+# programs across Southern California. Needs two repository secrets:
+#   COS_USER_ID and COS_TOKEN  (free registration at careeronestop.org)
+on:
+  schedule:
+    - cron: '17 13 * * 1'   # Mondays, 5:17 AM Pacific (standard time)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: development
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Import
+        env:
+          COS_USER_ID: ${{ secrets.COS_USER_ID }}
+          COS_TOKEN: ${{ secrets.COS_TOKEN }}
+        run: node tools/import-official.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- docs/data/official.json && git ls-files --error-unmatch docs/data/official.json >/dev/null 2>&1; then
+            echo "No changes."; exit 0
+          fi
+          git config user.name "connect-la-bot"
+          git config user.email "connect-la-bot@users.noreply.github.com"
+          git add docs/data/official.json
+          git commit -m "Refresh official listings (CareerOneStop)"
+          git push origin HEAD:development

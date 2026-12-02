@@ -398,3 +398,15 @@ Not yet deployed, and the directory is still placeholder data. The database
 needs at least 40 verified resources across all five categories before this
 is demoable, and each one needs a person to call and confirm it. See the
 note at the top of `src/data/sampleResources.ts`.
+
+## Official listings (job centers and reentry programs)
+
+`docs/data/official.json` holds America's Job Centers of California (WorkSource / AJCC) and reentry programs across Southern California, imported from CareerOneStop (U.S. Department of Labor).
+
+1. Register for free CareerOneStop web services at https://www.careeronestop.org/Developers/WebAPI/web-api.aspx (use the data request form) to get a UserID and API token.
+2. In GitHub → Settings → Secrets and variables → Actions, add `COS_USER_ID` and `COS_TOKEN`.
+3. Actions → "Import official listings" → Run workflow. After that it refreshes every Monday.
+
+To run it locally: `COS_USER_ID=… COS_TOKEN=… node tools/import-official.mjs`.
+
+The app loads the file only when someone opens Job centers, the Map, or Saved. If the file is missing, those pages tell the person to call 211.
