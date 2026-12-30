@@ -1,0 +1,48 @@
+{
+  "languages": [
+    {
+      "code": "zh-Hant",
+      "name": "中文（繁體）",
+      "locale": "zh-Hant-US",
+      "dir": "ltr",
+      "also": [
+        "zh"
+      ],
+      "show": false,
+      "checkedOn": "",
+      "checkedBy": ""
+    },
+    {
+      "code": "hy",
+      "name": "Հայերեն",
+      "locale": "hy-AM",
+      "dir": "ltr",
+      "also": [],
+      "show": false,
+      "checkedOn": "",
+      "checkedBy": ""
+    },
+    {
+      "code": "ko",
+      "name": "한국어",
+      "locale": "ko-KR",
+      "dir": "ltr",
+      "also": [],
+      "show": false,
+      "checkedOn": "",
+      "checkedBy": ""
+    },
+    {
+      "code": "tl",
+      "name": "Tagalog",
+      "locale": "fil-PH",
+      "dir": "ltr",
+      "also": [
+        "fil"
+      ],
+      "show": false,
+      "checkedOn": "",
+      "checkedBy": ""
+    }
+  ]
+}

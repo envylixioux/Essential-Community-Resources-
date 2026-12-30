@@ -99,7 +99,7 @@ function fieldsFor(kind, b) {
   const f = {
     "Kind": KINDS[kind],
     "Submitted At": /^\d{4}-\d{2}-\d{2}T/.test(str(b.created_at, 40)) ? str(b.created_at, 40) : new Date().toISOString(),
-    "Language": b.lang === "es" ? "Spanish" : "English",
+    "Language": b.lang === "es" ? "Spanish" : !b.lang || b.lang === "en" ? "English" : b.lang,
     "Status": "New",
     "App Record ID": str(b.id, 40)
   };

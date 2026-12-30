@@ -609,6 +609,14 @@ window.CLA_CONFIG = {
      The request says nothing about the visitor. Set "" to turn it off. */
   directoryEndpoint: "/.netlify/functions/directory",
 
+  /* languageFolder: languages other than English and Spanish. lang/index.json
+     lists them and each has one file there. A language is offered to the public
+     only when its entry says show: true and has the date a fluent person
+     checked it. On test copies the unchecked ones are offered too, marked
+     "draft". Adding a language needs no change to this file.
+     Guide: guides/languages.md. */
+  languageFolder: "lang/",
+
   /* pilot: true shows the Community Pilot banner instead of the development
      banner. Homeboy Industries approved the pilot (founder, 2026-12-02). */
   pilot: true,
@@ -2868,7 +2876,8 @@ window.CLA_DATA = {
 /* Connect LA — interface strings (English / Spanish). No user-facing English lives in app.js. */
 window.CLA_I18N = {
   en: {
-    langToggle: "Español",
+    langToggle: "Español", langPick: "Language", langFail: "That language could not load. Check your connection and try again.",
+    askLangNote: "The assistant understands English and Spanish only. In danger? Call 911. For other help, choose a category or call 211.",
     back: "← Back",
     nav_home: "Home", nav_map: "Map", nav_safety: "Safety", nav_rights: "Rights",
     devBanner: "This directory is in development. Always call to confirm before you go.",
@@ -3129,7 +3138,7 @@ window.CLA_I18N = {
     privNoAccount: "No account, no sign-in. Saved items and your ZIP code stay on this phone.",
     privAnalyticsOn: "To improve Connect LA and report to partners, we count anonymous visits and taps, such as which categories are used and how often Call is tapped. No cookies are used for this, and it is off if your browser sends Do Not Track or Global Privacy Control.",
     privAnalyticsOff: "Connect LA does not count visits or taps right now.",
-    privNever: "We never ask for your name or exact location, and your ZIP code, searches and questions to the assistant are not sent to us. If you send feedback or report an issue, we get only what you wrote.",
+    privNever: "We never ask for your name or exact location, and your ZIP code, searches and questions to the assistant are not sent to us. If you send a rating or a report, the privacy page lists exactly what we receive.",
     privMore: "Read the full privacy statement", privFoot: "Privacy",
     privacy: [
       ["The short version", ["You can use Connect LA without an account, a name, or your location. We do not sell or share information about you, and there are no ads."]],
@@ -3284,7 +3293,8 @@ window.CLA_I18N = {
     team: "Admin Tools"
   },
   es: {
-    langToggle: "English",
+    langToggle: "English", langPick: "Idioma", langFail: "No se pudo cargar ese idioma. Revise su conexión e intente otra vez.",
+    askLangNote: "El asistente solo entiende inglés y español. ¿Está en peligro? Llame al 911. Para otra ayuda, elija una categoría o llame al 211.",
     back: "← Atrás",
     nav_home: "Inicio", nav_map: "Mapa", nav_safety: "Seguridad", nav_rights: "Derechos",
     devBanner: "Este directorio está en desarrollo. Siempre llame para confirmar antes de ir.",
@@ -3538,7 +3548,7 @@ window.CLA_I18N = {
     privNoAccount: "Sin cuenta ni inicio de sesi\u00f3n. Lo que guarda y su c\u00f3digo postal se quedan en este tel\u00e9fono.",
     privAnalyticsOn: "Para mejorar Connect LA e informar a nuestros socios, contamos visitas y toques an\u00f3nimos, como qu\u00e9 categor\u00edas se usan y cu\u00e1ntas veces se toca Llamar. No usamos cookies para esto, y se apaga si su navegador env\u00eda No Rastrear o Control Global de Privacidad.",
     privAnalyticsOff: "Connect LA no cuenta visitas ni toques en este momento.",
-    privNever: "Nunca pedimos su nombre ni su ubicación exacta, y su código postal, sus búsquedas y sus preguntas al asistente no se nos envían. Si envía comentarios o reporta un problema, recibimos solo lo que escribió.",
+    privNever: "Nunca pedimos su nombre ni su ubicación exacta, y su código postal, sus búsquedas y sus preguntas al asistente no se nos envían. Si envía una calificación o un reporte, la página de privacidad dice exactamente qué recibimos.",
     privMore: "Lea la declaración de privacidad completa", privFoot: "Privacidad",
     privacy: [
       ["En pocas palabras", ["Puede usar Connect LA sin cuenta, sin dar su nombre y sin compartir su ubicación. No vendemos ni compartimos información sobre usted, y no hay anuncios."]],
@@ -3759,9 +3769,81 @@ window.CLA_I18N = {
     wq: { step: 0, a: {} },
     adminIdx: 0, confirmHide: false, confirmReset: false
   };
-  function t(k) { var v = I[S.lang][k]; if (v === undefined) v = I.en[k]; return v === undefined ? k : v; }
+  /* ---------- languages ----------
+     English and Spanish are built in. Others come from the lang/ folder: `ui`
+     holds the screen words by key, `text` holds everything else (listings,
+     rights, safety notes) by its exact English wording. Matching on the English
+     means that when someone edits a listing, an old translation is never shown
+     for new words: that line goes back to English until it is translated. */
+  var LNG = { list: [], meta: { en: { locale: "en-US", name: "English" }, es: { locale: "es-US", name: "Español" } }, text: {}, want: "" };
+  if (!I[S.lang]) { LNG.want = S.lang; S.lang = "en"; }
+  function T(en) { var m = LNG.text[S.lang]; return (en && m && m[en]) || en; }
+  function locale() { return (LNG.meta[S.lang] || {}).locale || "en-US"; }
+  var PROD_HOST = ((window.CLA_CONFIG || {}).analytics || {}).productionHost || "connectlaapp.netlify.app";
+  /* Test copies only: "something--connectlaapp.netlify.app" or this computer. */
+  var DRAFTS = location.hostname.slice(-(PROD_HOST.length + 2)) === "--" + PROD_HOST || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  function langUse(code, j) {
+    if (!j || j.code !== code || typeof j.text !== "object") return false;
+    if (code !== "es") {
+      var ui = {};
+      Object.keys(j.ui || {}).forEach(function (k) {
+        var v = j.ui[k]; if (typeof v !== "string" || !v || I.en[k] === undefined) return;
+        ui[k] = typeof I.en[k] !== "function" ? v : function () {
+          var a = arguments; return v.replace(/\{(\d)\}/g, function (m, n) { return a[+n] == null ? "" : a[+n]; });
+        };
+      });
+      I[code] = ui;
+    }
+    LNG.text[code] = j.text;
+    return true;
+  }
+  function langFile(name) {
+    var dir = (window.CLA_CONFIG && window.CLA_CONFIG.languageFolder) || "";
+    if (!dir || !/^https?:$/.test(location.protocol) || typeof fetch !== "function") return Promise.reject(new Error("off"));
+    return fetch(dir + name, { credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+  function setLang(code, quiet) {
+    var go = function () {
+      S.lang = code; LNG.want = ""; store("lang", code);
+      if (!quiet) AN.send("language_changed", { language: code });
+      if (!document.querySelector(".sheet-wrap") || !quiet) { closeSheet(); render(); }
+    };
+    if (code === "en" || (I[code] && LNG.text[code])) return go();
+    if (code === "es") { go(); return langFile("es.json").then(function (j) { if (langUse("es", j) && S.lang === "es") render(); }).catch(function () {}); }
+    return langFile(code + ".json").then(function (j) { if (langUse(code, j)) go(); }).catch(function () {
+      var e = document.getElementById("lang_err"); if (e) e.textContent = t("langFail");
+    });
+  }
+  function langChoices() { return [{ code: "en", name: "English" }, { code: "es", name: "Español" }].concat(LNG.list); }
+  function loadLangs() {
+    langFile("index.json").then(function (j) {
+      LNG.list = (Array.isArray(j.languages) ? j.languages : []).filter(function (x) {
+        return x && /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(x.code) && typeof x.name === "string" && ((x.show === true && /^\d{4}-\d{2}-\d{2}$/.test(x.checkedOn || "")) || DRAFTS);
+      }).map(function (x) { return { code: x.code, name: x.name.slice(0, 40), locale: x.locale || x.code, dir: x.dir === "rtl" ? "rtl" : "ltr", also: x.also || [], draft: !(x.show === true && x.checkedOn) }; });
+      LNG.list.forEach(function (x) { LNG.meta[x.code] = x; });
+      var phone = (navigator.language || "").toLowerCase();
+      var mine = LNG.want || (load("lang", null) ? "" : (LNG.list.filter(function (x) {
+        return !x.draft && [x.code].concat(x.also).some(function (c) { return phone.indexOf(String(c).toLowerCase()) === 0; });
+      })[0] || {}).code);
+      if (mine && LNG.meta[mine]) return setLang(mine, true);
+      if (LNG.want) { LNG.want = ""; store("lang", "en"); }
+      if (LNG.list.length && !document.querySelector(".sheet-wrap") && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")) render();
+    }).catch(function () {});
+    if (S.lang === "es") setLang("es", true);
+  }
+  function openLangs() {
+    var w = document.createElement("div");
+    w.className = "sheet-wrap"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "lang_h");
+    w.innerHTML = '<div class="sheet"><h2 id="lang_h">' + esc(t("langPick")) + '</h2><div class="stack">' + langChoices().map(function (x) {
+      return '<button type="button" class="btn full" data-act="setlang" data-v="' + esc(x.code) + '" lang="' + esc(x.code) + '" aria-pressed="' + (x.code === S.lang) + '">' + esc(x.name) + (x.draft ? ' <span class="muted small" lang="en">draft</span>' : "") + "</button>";
+    }).join("") + '</div><p id="lang_err" class="small zip-err" role="alert"></p><div class="actions"><button type="button" class="btn" data-act="closeSheet">' + esc(t("cancel")) + "</button></div></div>";
+    document.body.appendChild(w);
+    var on = w.querySelector('[aria-pressed="true"]') || w.querySelector("button"); on.focus();
+  }
+
+  function t(k) { var v = (I[S.lang] || {})[k]; if (v === undefined) v = I.en[k]; return v === undefined ? k : v; }
   function tf(k) { var f = t(k); var args = [].slice.call(arguments, 1); return typeof f === "function" ? f.apply(null, args) : f; }
-  function L(o) { return o ? (o[S.lang] || o.en || "") : ""; }
+  function L(o) { return o ? (o[S.lang] || T(o.en) || "") : ""; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function telHref(p) { return "tel:" + String(p).replace(/[^\d+]/g, ""); }
 
@@ -3851,7 +3933,7 @@ window.CLA_I18N = {
   function fmtDate(iso) {
     if (!iso) return "";
     var d = new Date(iso + "T12:00:00");
-    try { return d.toLocaleDateString(S.lang === "es" ? "es-US" : "en-US", { month: "long", day: "numeric", year: "numeric" }); } catch (e) { return iso; }
+    try { return d.toLocaleDateString(locale(), { month: "long", day: "numeric", year: "numeric" }); } catch (e) { return iso; }
   }
   function mapsSearch(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
 
@@ -4270,7 +4352,7 @@ window.CLA_I18N = {
   function tagLabel(tag) { return I.en["tag_" + tag] === undefined && DIR.types[tag] ? L(DIR.types[tag]) : t("tag_" + tag); }
   /* "Thu, January 21, 10:00 AM – 2:00 PM", always in Los Angeles time. */
   function fmtWhen(o) {
-    var loc = S.lang === "es" ? "es-US" : "en-US", z = "America/Los_Angeles", a = new Date(o.eventStart), b = new Date(o.eventEnd);
+    var loc = locale(), z = "America/Los_Angeles", a = new Date(o.eventStart), b = new Date(o.eventEnd);
     try {
       var day = function (d) { return d.toLocaleDateString(loc, { weekday: "short", month: "long", day: "numeric", timeZone: z }); };
       var hr = function (d) { return d.toLocaleTimeString(loc, { hour: "numeric", minute: "2-digit", timeZone: z }); };
@@ -4305,9 +4387,9 @@ window.CLA_I18N = {
     if (o.phoneNote) h.push('<p class="small">' + esc(L(o.phoneNote)) + "</p>");
     else if (o.hours) h.push('<p class="small muted">' + esc(t("hours")) + ": " + esc(L(o.hours)) + "</p>");
     if (o.desc) h.push('<p class="small">' + esc(L(o.desc)) + "</p>");
-    if (o.eligibility) h.push('<p class="small"><b>' + esc(t("whoFor")) + ":</b> " + esc(o.eligibility) + "</p>");
-    if (o.cost) h.push('<p class="small"><b>' + esc(t("costLabel")) + ":</b> " + esc(o.cost) + "</p>");
-    if (o.languages && o.languages.length) h.push('<p class="small"><b>' + esc(t("langsLabel")) + ":</b> " + esc(o.languages.join(", ")) + "</p>");
+    if (o.eligibility) h.push('<p class="small"><b>' + esc(t("whoFor")) + ":</b> " + esc(T(o.eligibility)) + "</p>");
+    if (o.cost) h.push('<p class="small"><b>' + esc(t("costLabel")) + ":</b> " + esc(T(o.cost)) + "</p>");
+    if (o.languages && o.languages.length) h.push('<p class="small"><b>' + esc(t("langsLabel")) + ":</b> " + esc(o.languages.map(T).join(", ")) + "</p>");
     h.push('<div class="actions">');
     if (o.phone) h.push('<a class="btn call" href="' + telHref(o.phone) + '">' + ico("phone") + " " + esc(t("call")) + ' <span class="sr">' + esc(o.name) + " " + esc(o.phone) + "</span></a>");
     if (o.website) h.push('<a class="btn" data-lt="website" href="' + esc(o.website) + '" target="_blank" rel="noopener">' + ico("globe") + " " + esc(t("website")) + "</a>");
@@ -4403,16 +4485,17 @@ window.CLA_I18N = {
       ["cat_", "tag_", "t_", "kw_"].forEach(function (pre) {
         if (I.en[pre + id]) out.push(I.en[pre + id]);
         if (I.es[pre + id]) out.push(I.es[pre + id]);
+        if (S.lang !== "en" && S.lang !== "es" && (I[S.lang] || {})[pre + id]) out.push(I[S.lang][pre + id]);
       });
     });
     return out;
   }
   function sectionWords(o) {
-    return DIR.sections.filter(function (x) { return (o.sections || []).indexOf(x.id) > -1; }).map(function (x) { return x.label.en + " " + x.label.es; });
+    return DIR.sections.filter(function (x) { return (o.sections || []).indexOf(x.id) > -1; }).map(function (x) { return x.label.en + " " + x.label.es + " " + L(x.label); });
   }
   /* What the listing itself says: name, both descriptions, its category labels, address, ZIP. */
   function directText(o) {
-    return [o.name, o.desc && o.desc.en, o.desc && o.desc.es, L(o.phoneNote || {}), o.address, o.zip]
+    return [o.name, o.desc && o.desc.en, o.desc && o.desc.es, L(o.desc), L(o.phoneNote || {}), o.address, o.zip]
       .concat(labelsFor(orgIds(o)), sectionWords(o)).join(" ").toLowerCase();
   }
   /* Plain words for the categories the listing belongs to ("expungement" finds legal-aid orgs). */
@@ -4480,7 +4563,7 @@ window.CLA_I18N = {
         '<button class="btn primary" data-act="reportMissing">' + esc(t("rsSuggest")) + "</button></div>");
       el.innerHTML = h.join(""); return;
     }
-    h.push('<p class="small muted" aria-live="polite">' + esc(tf("results", total)) + (S.rsArea ? " · " + esc(tf("nearLabel", S.rsZip + " (" + AREAS[S.rsArea][S.lang] + ")")) + " · " + esc(t("approx")) : "") + "</p>");
+    h.push('<p class="small muted" aria-live="polite">' + esc(tf("results", total)) + (S.rsArea ? " · " + esc(tf("nearLabel", S.rsZip + " (" + L(AREAS[S.rsArea]) + ")")) + " · " + esc(t("approx")) : "") + "</p>");
     var limit = S.rsShowAll ? out.res.length : 6;
     out.res.slice(0, limit).forEach(function (x) {
       h.push(orgCard(x.o, x.d != null ? tf("miAway", fmtMi(x.d)) : (x.o.addressMode === "private" ? t("privateLoc") : (x.o.addressMode === "none" ? t("anyLocation") : ""))));
@@ -4506,7 +4589,7 @@ window.CLA_I18N = {
     if (!S.homeArea && S.homeCat === "all") { el.hidden = true; el.innerHTML = ""; return; }
     var list = orgs().filter(function (o) { return S.homeCat === "all" || o.homeCats.indexOf(S.homeCat) > -1; });
     var h = [], label = [];
-    if (S.homeArea) label.push(tf("nearLabel", S.homeZip + " (" + AREAS[S.homeArea][S.lang] + ")"));
+    if (S.homeArea) label.push(tf("nearLabel", S.homeZip + " (" + L(AREAS[S.homeArea]) + ")"));
     if (S.homeCat !== "all") label.push(t("cat_" + S.homeCat));
     var cards = [];
     if (S.homeArea) {
@@ -4534,7 +4617,7 @@ window.CLA_I18N = {
      language: "Clothing" first in English, "Adultos Mayores" first in Spanish.
      Soft hyphens are stripped before comparing so they can't affect the order. */
   function alphaBy(list, label) {
-    var loc = S.lang === "es" ? "es" : "en";
+    var loc = locale();
     return list.slice().sort(function (a, b) {
       var x = String(label(a)).replace(/\u00AD/g, ""), y = String(label(b)).replace(/\u00AD/g, "");
       try { return x.localeCompare(y, loc, { sensitivity: "base" }); }
@@ -4570,7 +4653,7 @@ window.CLA_I18N = {
   }
 
   function tileHTML(c) {
-    var lbl = '<span class="lbl">' + esc(I[S.lang]["tile_" + c.id] || catLabel(c)) + "</span>";
+    var lbl = '<span class="lbl">' + esc((I[S.lang] || {})["tile_" + c.id] || catLabel(c)) + "</span>";
     var ico = '<span class="tile-ico">' + icoFor(c.id) + "</span>";
     if (c.route) return '<a class="tile ' + c.cls + '" href="' + c.route + '" aria-label="' + esc(catLabel(c)) + '">' + ico + lbl + "</a>";
     return '<button class="tile ' + c.cls + '" data-act="homecat" data-cat="' + c.id + '" aria-label="' + esc(t("cat_" + c.id)) + '" aria-pressed="' + (S.homeCat === c.id) + '">' + ico + lbl + "</button>";
@@ -4786,7 +4869,7 @@ window.CLA_I18N = {
       return h.join("");
     }
     var limit = S.ctrShowAll ? rows.length : 8;
-    h.push('<section class="stack" id="ctr-list"><h2>' + esc(area ? tf("nearLabel", (zip ? zip + " (" + AREAS[area][S.lang] + ")" : AREAS[area][S.lang])) : t("ctrAllSoCal")) + "</h2>");
+    h.push('<section class="stack" id="ctr-list"><h2>' + esc(area ? tf("nearLabel", (zip ? zip + " (" + L(AREAS[area]) + ")" : L(AREAS[area]))) : t("ctrAllSoCal")) + "</h2>");
     h.push('<p class="small muted" aria-live="polite">' + esc(tf("results", rows.length)) + (area ? " · " + esc(t("approx")) : "") + "</p>");
     if (!area) h.push('<p class="small">' + esc(t("ctrEnterZip")) + "</p>");
     h.push('<p class="callout small">' + esc(tf("ctrSource", fmtDate(OFF.generated))) + "</p>");
@@ -4870,9 +4953,9 @@ window.CLA_I18N = {
     var prim = r.actions.filter(function (a) { return a.primary; });
     if (prim.length) h.push('<div class="stack">' + prim.map(function (a) { return actionBtn(a, true); }).join("") + "</div>");
     h.push('<section class="section"><h2>' + esc(t("whoCovered")) + "</h2><p>" + esc(L(r.covered)) + "</p></section>");
-    h.push('<section class="section"><h2>' + esc(t("yourRights")) + '</h2><ul class="plain">' + (r.rights[S.lang] || r.rights.en).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>");
+    h.push('<section class="section"><h2>' + esc(t("yourRights")) + '</h2><ul class="plain">' + (r.rights[S.lang] || r.rights.en).map(function (x) { return "<li>" + esc(T(x)) + "</li>"; }).join("") + "</ul></section>");
     h.push('<section class="section"><h2>' + esc(t("exceptions")) + "</h2><p>" + esc(L(r.exceptions)) + "</p></section>");
-    h.push('<section class="section"><h2>' + esc(t("nextSteps")) + '</h2><ul class="plain">' + (r.steps[S.lang] || r.steps.en).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>");
+    h.push('<section class="section"><h2>' + esc(t("nextSteps")) + '</h2><ul class="plain">' + (r.steps[S.lang] || r.steps.en).map(function (x) { return "<li>" + esc(T(x)) + "</li>"; }).join("") + "</ul></section>");
     if (r.professions) h.push('<section class="section"><h2>' + esc(t("professions")) + '</h2><div class="tags">' + r.professions.map(function (p) { return '<span class="tag">' + esc(p) + "</span>"; }).join("") + "</div></section>");
     var ag = r.agency;
     h.push('<section class="card"><h2>' + esc(t("agency")) + "</h2><p><b>" + esc(ag.name) + "</b></p>");
@@ -4952,7 +5035,7 @@ window.CLA_I18N = {
     h.push('<form class="stack" data-form="zip" novalidate><div class="field"><label for="mapzip"><b>' + esc(t("zipLabel")) + '</b></label><div class="row" style="flex-wrap:nowrap"><input id="mapzip" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]*" placeholder="' + esc(t("zipPh")) + '" value="' + esc(S.mapZip) + '" autocomplete="off" aria-describedby="ziperr"><button class="btn primary" type="submit">' + esc(t("find")) + "</button></div>");
     h.push('<p id="ziperr" class="small" style="color:var(--danger)" role="alert">' + esc(S.mapErr) + "</p></div>");
     h.push('<div class="field"><label for="maparea" class="small">' + esc(t("orArea")) + '</label><select id="maparea" data-act="area"><option value="">' + esc(t("pickArea")) + "</option>");
-    AREA_ORDER.forEach(function (a) { h.push('<option value="' + a + '"' + (S.mapArea === a ? " selected" : "") + ">" + esc(AREAS[a][S.lang]) + "</option>"); });
+    AREA_ORDER.forEach(function (a) { h.push('<option value="' + a + '"' + (S.mapArea === a ? " selected" : "") + ">" + esc(L(AREAS[a])) + "</option>"); });
     h.push("</select></div></form>");
     h.push('<div class="chips"><button class="chip" data-act="mapcat" data-cat="all" aria-pressed="' + (S.mapCat === "all") + '">' + esc(t("all")) + "</button>");
     CHIP_CATS.forEach(function (c) { h.push('<button class="chip" data-act="mapcat" data-cat="' + c.id + '" aria-pressed="' + (S.mapCat === c.id) + '">' + esc(t("cat_" + c.id)) + "</button>"); });
@@ -5058,11 +5141,11 @@ window.CLA_I18N = {
     h.push('<form class="stack" data-form="trzip" novalidate><div class="row" style="flex-wrap:nowrap"><label class="sr" for="trzip">' + esc(t("zipLabel")) + '</label><input id="trzip" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]*" placeholder="' + esc(t("zipPh")) + '" value="' + esc(S.trZip || "") + '" autocomplete="off" aria-describedby="trerr"><button class="btn primary" type="submit">' + esc(t("find")) + "</button></div>");
     h.push('<p id="trerr" class="small" style="color:var(--danger)" role="alert">' + esc(S.trErr || "") + "</p>");
     h.push('<label for="trarea" class="small">' + esc(t("orArea")) + '</label><select id="trarea"><option value="">' + esc(t("pickArea")) + "</option>");
-    AREA_ORDER.forEach(function (a) { h.push('<option value="' + a + '"' + (area === a && !S.trZip ? " selected" : "") + ">" + esc(AREAS[a][S.lang]) + "</option>"); });
+    AREA_ORDER.forEach(function (a) { h.push('<option value="' + a + '"' + (area === a && !S.trZip ? " selected" : "") + ">" + esc(L(AREAS[a])) + "</option>"); });
     h.push("</select></form>");
     var locals = D.localBuses || [];
     if (area) {
-      var label = S.trZip ? S.trZip + " (" + AREAS[area][S.lang] + ")" : AREAS[area][S.lang];
+      var label = S.trZip ? S.trZip + " (" + L(AREAS[area]) + ")" : L(AREAS[area]);
       var origin = S.trZip ? S.trZip + ", CA" : AREAS[area].en + (inLACounty(area) ? ", Los Angeles County, CA" : ", CA");
       h.push('<h3>' + esc(tf("trServing", label)) + "</h3>");
       h.push('<a class="btn primary" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origin) + '&travelmode=transit" target="_blank" rel="noopener">' + ico("pin") + " " + esc(t("trPlan")) + " ↗</a>");
@@ -5127,8 +5210,8 @@ window.CLA_I18N = {
   function pagePrivacy() {
     var h = [back("#/about"), '<header class="stack"><h1>' + esc(t("privTitle")) + '</h1><p class="small muted">' + esc(t("privDate")) + "</p></header>"];
     t("privacy").forEach(function (s) {
-      h.push('<section class="stack"><h2>' + esc(s[0]) + "</h2>");
-      s[1].forEach(function (x) { h.push("<p>" + esc(x === "ANALYTICS" ? t(AN.on() ? "privCountsOn" : "privCountsOff") : x) + "</p>"); });
+      h.push('<section class="stack"><h2>' + esc(T(s[0])) + "</h2>");
+      s[1].forEach(function (x) { h.push("<p>" + esc(x === "ANALYTICS" ? t(AN.on() ? "privCountsOn" : "privCountsOff") : T(x)) + "</p>"); });
       h.push("</section>");
     });
     return h.join("");
@@ -5253,7 +5336,7 @@ window.CLA_I18N = {
     var labels = askLabels(intent);
     var bits = [];
     if (labels.length) bits.push(tf("askLooking", labels.join(" · ")));
-    if (out.area) bits.push(tf("askNearZip", intent.zip + " (" + AREAS[out.area][S.lang] + ")"));
+    if (out.area) bits.push(tf("askNearZip", intent.zip + " (" + L(AREAS[out.area]) + ")"));
     if (intent.reentry) bits.push(t("askReentryOn"));
     if (bits.length) h.push('<p class="ask-read small">' + ico("search") + " " + esc(bits.join(" · ")) + "</p>");
 
@@ -5287,6 +5370,10 @@ window.CLA_I18N = {
     S.askCount = total;
   }
 
+  /* The assistant's word rules cover English and Spanish. In any other language
+     it says so, and its example buttons send the English question. */
+  function askKnows() { return S.lang === "en" || S.lang === "es"; }
+  function tEn(k) { return I.en[k]; }
   var EXAMPLES = ["askEx1", "askEx2", "askEx3", "askEx4", "askEx5", "askEx6"];
   /* The assistant's input. The home screen and the Ask page render the same
      markup, so there is one search box to maintain, not two. */
@@ -5294,7 +5381,8 @@ window.CLA_I18N = {
     var h = [];
     h.push('<form class="ask-box stack" data-form="ask" novalidate role="search">');
     h.push('<label class="sr" for="ask-q">' + esc(t("askLabel")) + "</label>");
-    h.push('<div class="ask-row"><textarea id="ask-q" rows="2" maxlength="300" placeholder="' + esc(t("askPh")) + '" autocomplete="off" aria-describedby="ask-status">' + esc(S.askQ || "") + "</textarea>");
+    if (!askKnows()) h.push('<p class="callout small">' + esc(t("askLangNote")) + "</p>");
+    h.push('<div class="ask-row"><textarea id="ask-q" rows="2" maxlength="300" placeholder="' + esc((askKnows() ? t : tEn)("askPh")) + '" autocomplete="off" aria-describedby="ask-status">' + esc(S.askQ || "") + "</textarea>");
     h.push('<button type="button" class="ask-mic" data-act="askmic" aria-pressed="' + (!!S.askRec) + '" aria-label="' + esc(S.askRec ? t("askMicStop") : t("askMic")) + '">' + (S.askRec ? '<span class="stop-sq" aria-hidden="true"></span>' : ico("mic")) + '<span class="sr">' + esc(S.askRec ? t("askMicStop") : t("askMic")) + "</span></button></div>");
     h.push('<p id="ask-status" class="small ask-status" role="status">' + esc(S.askStatus || "") + "</p>");
     h.push('<div class="ask-actions"><button class="btn primary" type="submit">' + esc(t("askGo")) + "</button>");
@@ -5326,7 +5414,7 @@ window.CLA_I18N = {
     if (!Rec) { S.askStatus = t("askMicNone"); render(); return; }
     if (S.askRec) { try { S.askRec.stop(); } catch (e) {} S.askRec = null; S.askStatus = ""; render(); return; }
     var rec = new Rec();
-    rec.lang = S.lang === "es" ? "es-US" : "en-US";
+    rec.lang = askKnows() ? locale() : "en-US";
     rec.interimResults = false;
     rec.maxAlternatives = 1;
     rec.onresult = function (ev) {
@@ -5351,7 +5439,7 @@ window.CLA_I18N = {
     var text = askSummary(S.askIntent, S.askCount || 0);
     if (S.askIntent.crisis && CRISIS_LINES[S.askIntent.crisis]) text = t(CRISIS_LINES[S.askIntent.crisis].key) + " " + text;
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = S.lang === "es" ? "es-US" : "en-US";
+    u.lang = locale();
     u.onend = function () { S.askSpeaking = false; var b = document.querySelector('[data-act="asklisten"]'); if (b) b.setAttribute("aria-pressed", "false"); };
     S.askSpeaking = true;
     window.speechSynthesis.cancel();
@@ -5632,6 +5720,7 @@ window.CLA_I18N = {
   function render() {
     var r = parse(), p = r.path, html;
     document.documentElement.lang = S.lang;
+    document.documentElement.dir = (LNG.meta[S.lang] || {}).dir || "ltr";
     if (p === "/" && r.params.cat) S.homeCat = r.params.cat;
     if (p === "/") html = pageHome();
     else if (p === "/reentry") html = pageReentry();
@@ -5666,11 +5755,14 @@ window.CLA_I18N = {
     var active = navFor(p);
     var shell = [];
     shell.push('<header class="top"><a class="brand" href="#/">' + logoHTML() + '<span class="brand-name">' + esc(D.appName) + '</span></a><div class="top-actions">' +
-      '<button class="pill-btn" data-act="lang" lang="' + (S.lang === "en" ? "es" : "en") + '">' + esc(t("langToggle")) + "</button>" +
+      (LNG.list.length
+        ? '<button class="pill-btn" data-act="langs" aria-haspopup="dialog" aria-label="' + esc(t("langPick") + ": " + LNG.meta[S.lang].name) + '">' + ico("globe") + " " + esc(LNG.meta[S.lang].name) + "</button>"
+        : '<button class="pill-btn" data-act="lang" lang="' + (S.lang === "en" ? "es" : "en") + '">' + esc(t("langToggle")) + "</button>") +
       (p === "/safety"
         ? '<button class="exit-btn" data-act="exit" aria-label="' + esc(t("quickExit")) + ": " + esc(t("quickExitHint")) + '">✕ ' + esc(t("quickExitShort")) + "</button>"
         : '<a class="exit-btn home-btn" href="#/" aria-label="' + esc(t("backHome")) + '">✕ ' + esc(t("quickExitShort")) + "</a>") +
       "</div></header>");
+    if ((LNG.meta[S.lang] || {}).draft) shell.push('<div class="banner" role="note" lang="en"><span class="banner-ico">' + ico("info") + "</span><span>Draft translation for the team. A fluent person has not checked it yet.</span></div>");
     if (!load(bannerKey(), false)) shell.push('<div class="banner" role="note"><span class="banner-ico">' + ico("info") + "</span><span>" + esc(t(isPilot() ? "pilotBanner" : "devBanner")) + '</span><button data-act="banner">' + esc(t("dismiss")) + "</button></div>");
     shell.push('<main id="main" tabindex="-1"' + ((p === "/" || p === "") ? ' class="home-compact"' : "") + ">" + html + fbPromptHTML(p === "" ? "/" : p) + "</main>");
     /* The admin link only shows once this device is signed in. The route still
@@ -5763,7 +5855,9 @@ window.CLA_I18N = {
     if (el.tagName === "SELECT" || (el.tagName === "INPUT" && el.type !== "checkbox")) return;
     var queue = allOrgs().filter(function (o) { return !o.verified && !o.hidden; });
     switch (act) {
-      case "lang": S.lang = S.lang === "en" ? "es" : "en"; store("lang", S.lang); AN.send("language_changed", { language: S.lang }); render(); break;
+      case "lang": setLang(S.lang === "en" ? "es" : "en"); break;
+      case "langs": openLangs(); break;
+      case "setlang": setLang(el.dataset.v); break;
       case "arstar": case "arfound": {
         var arn = document.getElementById("ar_note"); if (arn) S.ar.note = arn.value;
         if (act === "arstar") { S.ar.stars = +el.dataset.v; S.ar.err = ""; fbSessionMark(); } else S.ar.found = S.ar.found === el.dataset.v ? "" : el.dataset.v;
@@ -5887,7 +5981,7 @@ window.CLA_I18N = {
       case "asklisten": askSpeak(); break;
       case "askmore": S.askShowAll = true; renderAsk(); break;
       case "askclear": S.askQ = ""; S.askIntent = null; S.askStatus = ""; S.askShowAll = false; render(); break;
-      case "askex": askRun(t(el.dataset.k)); window.scrollTo(0, 0); break;
+      case "askex": askRun((askKnows() ? t : tEn)(el.dataset.k)); window.scrollTo(0, 0); break;
       case "qr": makeQr(); break;
       case "print": window.print(); break;
     }
@@ -5895,7 +5989,7 @@ window.CLA_I18N = {
   document.addEventListener("change", function (ev) {
     if (ev.target.id === "trarea" && ev.target.value) { S.trArea = ev.target.value; S.trZip = ""; S.trErr = ""; render(); return; }
     if (ev.target.id === "maparea" && ev.target.value) {
-      var a = ev.target.value; S.mapArea = a; S.mapZip = ""; S.mapErr = ""; S.mapPoint = AREAS[a].p; S.mapLabel = AREAS[a][S.lang]; render();
+      var a = ev.target.value; S.mapArea = a; S.mapZip = ""; S.mapErr = ""; S.mapPoint = AREAS[a].p; S.mapLabel = L(AREAS[a]); render();
     }
   });
   document.addEventListener("input", function (ev) {
@@ -5999,7 +6093,7 @@ window.CLA_I18N = {
       var area = /^\d{5}$/.test(z) ? zipArea(z) : null;
       S.mapZip = z;
       if (!area) { S.mapErr = t("zipBad"); S.mapPoint = null; }
-      else { S.mapErr = ""; S.mapArea = ""; S.mapPoint = AREAS[area].p; S.mapLabel = z + " (" + AREAS[area][S.lang] + ")"; zipDone(area, "map"); }
+      else { S.mapErr = ""; S.mapArea = ""; S.mapPoint = AREAS[area].p; S.mapLabel = z + " (" + L(AREAS[area]) + ")"; zipDone(area, "map"); }
       render();
       var ze = document.getElementById(S.mapErr ? "mapzip" : "main"); if (ze) ze.focus({ preventScroll: !S.mapErr });
     } else if (f.dataset.form === "report") {
@@ -6115,6 +6209,7 @@ window.CLA_I18N = {
   }
   setTimeout(flushUnsent, 4000);
   loadDirectory();
+  loadLangs();
 })();
 
 </script>
