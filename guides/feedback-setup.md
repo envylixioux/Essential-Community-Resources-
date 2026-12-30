@@ -49,4 +49,4 @@ Functions only deploy when Netlify builds from the GitHub repo (or the Netlify C
 
 - Sort by **Submitted At**; filter **Status = New**.
 - Issue reports name the resource (`Resource Name`, `Resource ID`), so a wrong phone number can be fixed in the Resources table and the report marked **Fixed**.
-- `Contact (optional)` is only filled when the person chose to leave a phone or email for a reply. Don't copy it anywhere else.
+- The form does not ask for a name, phone or email. If someone types one in a note anyway, delete it.

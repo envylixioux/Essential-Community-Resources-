@@ -74,6 +74,14 @@ export function orgToRow(o, dataUpdated) {
 }
 
 /* Everything the app needs a label for, from the app's own words. */
+/* Sections asked for by the founder on 2026-12-30. Their tiles stay out of the
+   app until a published listing is filed under them. */
+const SECTIONS = [
+  ["disability", "Disability services", "Servicios para personas con discapacidad", "Help with benefits, rights, equipment, and independent living.", "Ayuda con beneficios, derechos, equipo y vida independiente."],
+  ["autism", "Autism & special needs", "Autismo y necesidades especiales", "Evaluations, therapy, school support, and help for families.", "Evaluaciones, terapia, apoyo escolar y ayuda para familias."],
+  ["foster", "Foster youth & families", "Jóvenes y familias de crianza", "For children and young adults in foster care, and the people caring for them.", "Para niños y jóvenes en cuidado de crianza y quienes los cuidan."],
+];
+
 export function categoryRows({ data, i18n }) {
   const label = (keys) => {
     for (const k of keys) if (i18n.en[k] && i18n.es[k]) return [i18n.en[k], i18n.es[k]];
@@ -101,10 +109,13 @@ export function categoryRows({ data, i18n }) {
     ids.type.add(o.tag);
     LISTS.forEach(([field, , kind]) => (o[field] || []).forEach((x) => ids[kind].add(x)));
   });
-  return Object.entries(ids).flatMap(([kind, set]) => [...set].map((id) => {
+  const rows = Object.entries(ids).flatMap(([kind, set]) => [...set].map((id) => {
     const [label_en, label_es] = label(KEYS[kind](id));
-    return { kind, id, label_en, label_es, call_order: kind === "home" ? CALL_ORDER[id] ?? null : null };
+    return { kind, id, label_en, label_es, call_order: kind === "home" ? CALL_ORDER[id] ?? null : null, intro_en: "", intro_es: "", sort_order: 100 };
   }));
+  SECTIONS.forEach(([id, label_en, label_es, intro_en, intro_es], i) =>
+    rows.push({ kind: "section", id, label_en, label_es, call_order: null, intro_en, intro_es, sort_order: (i + 1) * 10 }));
+  return rows;
 }
 
 export function areaRows({ geo }) {

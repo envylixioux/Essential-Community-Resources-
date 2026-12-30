@@ -61,7 +61,6 @@ function fieldsFor(kind, b) {
   if (kind === "report") {
     f["Issue Type"] = str(b.issue_type, 80);
     f["Note"] = str(b.description, 2000);
-    f["Contact (optional)"] = str(b.contact_optional, 200);
     f["Resource Type"] = str(b.resource_type, 40);
   } else {
     f["Note"] = str(b.note, 2000);

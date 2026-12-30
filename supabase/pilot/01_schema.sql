@@ -18,14 +18,23 @@ begin;
 -- ---------------------------------------------------------------------------
 -- categories: every label the app files listings under, in one place.
 -- `kind` says which part of the app uses it (listing type, home tile, topic).
+--
+-- To add a section to the app, add a row with kind = 'section' and put its id
+-- in the `sections` list of the listings that belong there. Nothing else is
+-- needed: the tile and page appear once a published listing is in it.
 -- ---------------------------------------------------------------------------
 create table public.categories (
-  kind        text not null check (kind in ('type','home','reentry','youth','life','senior','lgbtq','library','transport','job')),
+  kind        text not null check (kind in ('type','home','reentry','youth','life','senior','lgbtq','library','transport','job','section')),
   id          text not null check (id ~ '^[a-z][a-z0-9_]*$'),
   label_en    text not null,
   label_es    text not null,
   -- Order for verification calls: 1 is first. Null means "after the rest".
   call_order  smallint,
+  -- Sections only: a line under the page title, and where the tile sorts.
+  intro_en    text not null default '',
+  intro_es    text not null default '',
+  sort_order  smallint not null default 100,
+  show_in_app boolean not null default true,
   primary key (kind, id)
 );
 
@@ -67,7 +76,10 @@ create table public.resources (
 
   type               text not null,
   type_kind          text not null default 'type' check (type_kind = 'type'),
+  -- Every list below can hold several values, so one listing can sit in as
+  -- many categories and sections as it needs.
   home_categories    text[] not null default '{}',
+  sections           text[] not null default '{}',
   is_reentry         boolean not null default false,
   is_lgbtq           boolean not null default false,
   reentry_topics     text[] not null default '{}',
@@ -118,7 +130,14 @@ create table public.resources (
   last_verified_on   date check (last_verified_on is null or last_verified_on >= date '2026-01-01'),
   -- The day the details were last looked up online. Not a verification.
   details_checked_on date,
+  -- Where the listing came from, as the reader sees it, and a link to it.
   source_label       text not null default '',
+  source_url         text not null default '' check (source_url = '' or source_url ~* '^https://[^\s"<>]+$'),
+
+  -- Job fairs and other dated items. The database stops showing them the
+  -- moment they end. Leave both empty for ordinary listings.
+  event_starts_at    timestamptz,
+  event_ends_at      timestamptz,
 
   -- Internal. The public role has no permission to read any of these.
   contact_person     text not null default '',
@@ -142,6 +161,8 @@ create table public.resources (
   -- "Human verified" always comes with the date somebody called.
   constraint verified_has_date check (verification_status <> 'verified' or last_verified_on is not null),
   constraint official_has_source check (verification_status <> 'official' or source_label <> ''),
+  constraint event_has_both_times check ((event_starts_at is null) = (event_ends_at is null)),
+  constraint event_ends_after_start check (event_ends_at > event_starts_at and event_ends_at < event_starts_at + interval '60 days'),
   constraint point_is_complete check ((lat is null) = (lng is null))
 );
 
@@ -157,6 +178,7 @@ begin
   select string_agg(x.kind || ':' || x.id, ', ') into bad
   from (
     select 'home' as kind, unnest(new.home_categories) as id
+    union all select 'section',   unnest(new.sections)
     union all select 'reentry',   unnest(new.reentry_topics)
     union all select 'youth',     unnest(new.youth_topics)
     union all select 'life',      unnest(new.life_topics)
@@ -192,10 +214,11 @@ alter table public.resources  enable row level security;
 revoke all on public.categories, public.areas, public.zip_codes, public.resources from public, anon, authenticated;
 revoke all on function public.resources_before_write() from public, anon, authenticated;
 
-create policy categories_read on public.categories for select to anon, authenticated using (true);
+create policy categories_read on public.categories for select to anon, authenticated using (show_in_app);
 create policy areas_read      on public.areas      for select to anon, authenticated using (true);
 create policy zip_codes_read  on public.zip_codes  for select to anon, authenticated using (true);
-create policy resources_read_published on public.resources for select to anon, authenticated using (published);
+create policy resources_read_published on public.resources for select to anon, authenticated
+  using (published and (event_ends_at is null or event_ends_at > now()));
 
 grant usage on schema public to anon, authenticated;
 grant select on public.categories, public.areas, public.zip_codes to anon, authenticated;
@@ -205,7 +228,7 @@ grant select (
   job_topics, start_here_on, phone, phone_note_en, phone_note_es, website, social, signup_url,
   address_mode, address, zip, lat, lng, hours_en, hours_es, description_en, description_es,
   eligibility, cost, languages, verification_status, last_verified_on, details_checked_on,
-  source_label, updated_at
+  source_label, source_url, sections, event_starts_at, event_ends_at, updated_at
 ) on public.resources to anon, authenticated;
 
 -- The secret key is used by one thing only, the weekly backup, which reads.
@@ -224,6 +247,7 @@ select
   r.id, r.name, r.phone,
   coalesce(o.call_order, case when r.is_reentry then 5 else 9 end) as call_order,
   case
+    when r.event_ends_at is not null then 'event on ' || to_char(r.event_starts_at at time zone 'America/Los_Angeles', 'Mon DD') || ', confirm it is still on'
     when r.last_verified_on is null then 'never called'
     else 'last confirmed ' || (current_date - r.last_verified_on) || ' days ago'
   end as reason,
@@ -234,8 +258,9 @@ left join lateral (
   where c.kind = 'home' and c.id = any (r.home_categories)
 ) o on true
 where r.published
+  and (r.event_ends_at is null or r.event_ends_at > now())
   and (r.last_verified_on is null or r.last_verified_on < current_date - 30)
-order by call_order, (r.last_verified_on is not null), r.last_verified_on, r.name;
+order by r.event_starts_at nulls last, call_order, (r.last_verified_on is not null), r.last_verified_on, r.name;
 
 -- "Fresh listings": the share a person confirmed in the last 30 days.
 create view public.listing_freshness with (security_invoker = true) as
@@ -246,7 +271,7 @@ select
   round(100.0 * count(distinct r.id) filter (where r.last_verified_on >= current_date - 30) / nullif(count(distinct r.id), 0), 1) as percent_fresh
 from public.resources r
 left join public.categories c on c.kind = 'home' and c.id = any (r.home_categories)
-where r.published
+where r.published and r.event_ends_at is null
 group by grouping sets ((), (c.label_en))
 having grouping(c.label_en) = 1 or c.label_en is not null
 order by grouping(c.label_en) desc, 1;

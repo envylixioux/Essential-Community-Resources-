@@ -34,7 +34,7 @@ function rest() {
     const role = req.headers.apikey === "sb_secret_test" ? "service_role" : "anon";
     try {
       const cols = u.searchParams.get("select"), order = u.searchParams.get("order").replace(/\.asc/g, "");
-      const where = u.searchParams.get("published") ? "where published" : "";
+      const where = u.searchParams.get("published") ? "where published" : u.searchParams.get("kind") ? "where kind in ('type','section')" : "";
       const out = q(`select coalesce(json_agg(t), '[]') from (select ${cols} from public.${table} ${where} order by ${order} limit ${+u.searchParams.get("limit")} offset ${+u.searchParams.get("offset") || 0}) t`, role);
       res.setHeader("content-type", "application/json"); res.end(out);
     } catch (e) { res.statusCode = 401; res.end("{}"); }
@@ -101,6 +101,29 @@ test("freshness and the call list follow the 30-day rule", { skip }, () => {
   assert.match(q("select reason from verification_queue where id = 'homeboy'"), /31 days ago/);
   assert.equal(q("select call_order from verification_queue limit 1"), "1");
   q("update resources set verification_status = 'being_verified', last_verified_on = null where id = 'homeboy'");
+});
+
+test("a job fair shows until it ends, then disappears for the public", { skip }, () => {
+  q(`insert into resources (id, name, type, published, website, description_en, sections, home_categories, event_starts_at, event_ends_at, source_label, source_url) values
+     ('fair_now', 'Fair now', 'employment', true, 'https://example.org', 'd', '{foster,disability}', '{jobs}', now() - interval '1 hour', now() + interval '1 hour', 'Example', 'https://example.org/post'),
+     ('fair_past', 'Fair past', 'employment', true, 'https://example.org', 'd', '{foster}', '{jobs}', now() - interval '3 hours', now() - interval '1 minute', 'Example', '')`);
+  assert.equal(q("select string_agg(id, ',') from resources where event_ends_at is not null", "anon"), "fair_now");
+  assert.match(q("select reason from verification_queue limit 1"), /^event on .*confirm it is still on/);
+  assert.equal(q("select published from listing_freshness where category = 'All listings'"), String(readApp().data.orgs.length));
+  refused("update resources set event_ends_at = null where id = 'fair_now'", null, /event_has_both_times/);
+  refused("update resources set sections = '{fostr}' where id = 'fair_now'", null, /section:fostr/);
+  q("delete from resources where id like 'fair_%'");
+});
+
+test("a new section and a new listing type reach the app with no code change", { skip }, async () => {
+  q("insert into categories (kind, id, label_en, label_es) values ('section', 'veterans', 'Veterans', 'Veteranos'), ('type', 'veterans', 'Veterans', 'Veteranos')");
+  process.env.SUPABASE_URL = base; process.env.SUPABASE_PUBLISHABLE_KEY = "sb_publishable_test";
+  const j = await (await handler(new Request("https://x.test/"))).json();
+  assert.deepEqual(j.sections.map((x) => x.id), ["disability", "autism", "foster", "veterans"]);
+  assert.deepEqual(j.types.veterans, { en: "Veterans", es: "Veteranos" });
+  q("update categories set show_in_app = false where kind = 'section' and id = 'veterans'");
+  assert.equal(q("select count(*) from categories where kind = 'section' and id = 'veterans'", "anon"), "0");
+  q("delete from categories where id = 'veterans'");
 });
 
 test("the seed can run twice and never overwrites an edit", { skip }, () => {

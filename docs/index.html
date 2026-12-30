@@ -3120,12 +3120,12 @@ window.CLA_I18N = {
     privNoAccount: "No account, no sign-in. Saved items and your ZIP code stay on this phone.",
     privAnalyticsOn: "To improve Connect LA and report to partners, we count anonymous visits and taps, such as which categories are used and how often Call is tapped. No cookies are used for this, and it is off if your browser sends Do Not Track or Global Privacy Control.",
     privAnalyticsOff: "Connect LA does not count visits or taps right now.",
-    privNever: "We never ask for your name or exact location, and your ZIP code, searches and questions to the assistant are not sent to us. If you send feedback or report an issue, we get what you wrote, plus a phone or email only if you add one.",
+    privNever: "We never ask for your name or exact location, and your ZIP code, searches and questions to the assistant are not sent to us. If you send feedback or report an issue, we get only what you wrote.",
     privMore: "Read the full privacy statement", privFoot: "Privacy",
     privacy: [
       ["The short version", ["You can use Connect LA without an account, a name, or your location. We do not sell or share information about you, and there are no ads."]],
       ["What stays on your phone", ["Your saved resources, language choice and a copy of any feedback you give are kept in this browser, along with a copy of the directory so it opens faster. Your ZIP code is matched to an area on your phone. It is not saved and not sent to us.", "To remove saved resources, use Clear all saved. To remove everything, clear this site's data in your browser."]],
-      ["What reaches us", ["If you rate a listing, send feedback or report an issue, we receive what you tapped or wrote, the listing it is about, your language and the time. If you add a phone number or email so we can reply, we use it only for that. Please leave out personal or case details."]],
+      ["What reaches us", ["If you rate a listing, send feedback or report an issue, we receive what you tapped or wrote, the listing it is about, your language and the time. We never ask for your name, phone or email. Please leave out personal or case details."]],
       ["Anonymous counts", ["ANALYTICS"]],
       ["The assistant", ["The assistant follows simple rules on your phone. It is not a person and does not use an outside AI company. What you type to it is not sent to us. If you use the microphone, your browser may send your voice to its own maker, such as Google or Apple, to turn it into text."]],
       ["Companies that run the app", ["Netlify hosts this site, and like any website host it sees basic technical details, such as an internet address, when your phone connects. Feedback is stored in Airtable. The directory is stored in Supabase, which receives nothing about you from this app."]],
@@ -3145,6 +3145,8 @@ window.CLA_I18N = {
     cprSignup: "Sign up for free CPR",
     officialListing: "Official listing · Call ahead to confirm hours",
     lookedUp: function (d) { return "Details looked up " + d; },
+    when: "When", eventsTitle: "Job fairs & events", eventsIntro: "Dates can change. Call or check the website before you go.",
+    sectionGone: "Resources", sectionEmpty: "Nothing is listed here right now. Call 211 for help finding services.",
     whoFor: "Who it's for", costLabel: "Cost", langsLabel: "Languages",
     offUpdated: function (d) { return "source updated " + d; },
     ctrTitle: "Job centers & reentry programs",
@@ -3186,12 +3188,11 @@ window.CLA_I18N = {
     tip3: "If someone checks your phone, save hotline numbers under a different name.",
     // report
     reportTitle: "Report an issue",
-    reportIntro: "Tell us what's wrong. Don't include personal or case details.",
+    reportPrivate: "We cannot reply to reports. For help now, call 211.", reportIntro: "Tell us what's wrong. Don't include personal or case details.",
     ri_phone: "Phone number does not work", ri_address: "Address is incorrect", ri_closed: "Resource is closed",
     ri_full: "No longer accepting clients", ri_employment: "Employment information is incorrect", ri_eligibility: "Eligibility information is incorrect",
     ri_website: "Website does not work", ri_other: "Other",
     reportDetails: "Details (optional)",
-    reportContact: "Contact (optional) — phone or email if you want a reply",
     submit: "Send report", cancel: "Cancel",
     reportThanks: "Thank you. Your report was saved for the team to review.",
     // footer
@@ -3536,12 +3537,12 @@ window.CLA_I18N = {
     privNoAccount: "Sin cuenta ni inicio de sesi\u00f3n. Lo que guarda y su c\u00f3digo postal se quedan en este tel\u00e9fono.",
     privAnalyticsOn: "Para mejorar Connect LA e informar a nuestros socios, contamos visitas y toques an\u00f3nimos, como qu\u00e9 categor\u00edas se usan y cu\u00e1ntas veces se toca Llamar. No usamos cookies para esto, y se apaga si su navegador env\u00eda No Rastrear o Control Global de Privacidad.",
     privAnalyticsOff: "Connect LA no cuenta visitas ni toques en este momento.",
-    privNever: "Nunca pedimos su nombre ni su ubicación exacta, y su código postal, sus búsquedas y sus preguntas al asistente no se nos envían. Si envía comentarios o reporta un problema, recibimos lo que escribió, y un teléfono o correo solo si usted lo agrega.",
+    privNever: "Nunca pedimos su nombre ni su ubicación exacta, y su código postal, sus búsquedas y sus preguntas al asistente no se nos envían. Si envía comentarios o reporta un problema, recibimos solo lo que escribió.",
     privMore: "Lea la declaración de privacidad completa", privFoot: "Privacidad",
     privacy: [
       ["En pocas palabras", ["Puede usar Connect LA sin cuenta, sin dar su nombre y sin compartir su ubicación. No vendemos ni compartimos información sobre usted, y no hay anuncios."]],
       ["Lo que se queda en su teléfono", ["Los recursos que guarda, su idioma y una copia de los comentarios que da se guardan en este navegador, junto con una copia del directorio para que abra más rápido. Su código postal se compara con una zona en su teléfono. No se guarda y no se nos envía.", "Para borrar los recursos guardados, use Borrar todo lo guardado. Para borrar todo, elimine los datos de este sitio en su navegador."]],
-      ["Lo que nos llega", ["Si califica un recurso, envía comentarios o reporta un problema, recibimos lo que tocó o escribió, el recurso del que se trata, su idioma y la hora. Si agrega un teléfono o correo para que le respondamos, lo usamos solo para eso. Por favor no incluya datos personales ni de su caso."]],
+      ["Lo que nos llega", ["Si califica un recurso, envía comentarios o reporta un problema, recibimos lo que tocó o escribió, el recurso del que se trata, su idioma y la hora. Nunca pedimos su nombre, teléfono ni correo. Por favor no incluya datos personales ni de su caso."]],
       ["Conteos anónimos", ["ANALYTICS"]],
       ["El asistente", ["El asistente sigue reglas sencillas en su teléfono. No es una persona y no usa una empresa externa de inteligencia artificial. Lo que le escribe no se nos envía. Si usa el micrófono, su navegador puede enviar su voz a su propio fabricante, como Google o Apple, para convertirla en texto."]],
       ["Empresas que hacen funcionar la aplicación", ["Netlify aloja este sitio y, como cualquier servicio de alojamiento, ve datos técnicos básicos, como una dirección de internet, cuando su teléfono se conecta. Los comentarios se guardan en Airtable. El directorio se guarda en Supabase, que no recibe nada sobre usted desde esta aplicación."]],
@@ -3561,6 +3562,8 @@ window.CLA_I18N = {
     cprSignup: "Inscríbase a RCP gratis",
     officialListing: "Listado oficial · Llame antes para confirmar horarios",
     lookedUp: function (d) { return "Datos consultados el " + d; },
+    when: "Cuándo", eventsTitle: "Ferias de empleo y eventos", eventsIntro: "Las fechas pueden cambiar. Llame o revise el sitio web antes de ir.",
+    sectionGone: "Recursos", sectionEmpty: "No hay nada en esta lista por ahora. Llame al 211 para encontrar servicios.",
     whoFor: "Para quién es", costLabel: "Costo", langsLabel: "Idiomas",
     offUpdated: function (d) { return "fuente actualizada el " + d; },
     ctrTitle: "Centros de empleo y programas de reintegración",
@@ -3600,12 +3603,11 @@ window.CLA_I18N = {
     tip2: "Borre su historial después de visitar.",
     tip3: "Si alguien revisa su teléfono, guarde los números con otro nombre.",
     reportTitle: "Reportar un problema",
-    reportIntro: "Díganos qué está mal. No incluya datos personales ni de su caso.",
+    reportPrivate: "No podemos responder a los reportes. Para recibir ayuda ahora, llame al 211.", reportIntro: "Díganos qué está mal. No incluya datos personales ni de su caso.",
     ri_phone: "El teléfono no funciona", ri_address: "La dirección es incorrecta", ri_closed: "El recurso está cerrado",
     ri_full: "Ya no acepta clientes", ri_employment: "La información de empleo es incorrecta", ri_eligibility: "La información de elegibilidad es incorrecta",
     ri_website: "El sitio web no funciona", ri_other: "Otro",
     reportDetails: "Detalles (opcional)",
-    reportContact: "Contacto (opcional) — teléfono o correo si quiere respuesta",
     submit: "Enviar reporte", cancel: "Cancelar",
     reportThanks: "Gracias. Su reporte se guardó para que el equipo lo revise.",
     // acerca de + comentarios
@@ -3870,26 +3872,30 @@ window.CLA_I18N = {
       return c;
     });
   }
-  function orgs() { return allOrgs().filter(function (o) { return !o.hidden; }); }
+  /* Job fairs and other dated items leave every list the moment they end, also
+     on a phone that is offline and showing its saved copy. */
+  function ended(o) { return !!o.eventEnd && Date.parse(o.eventEnd) <= Date.now(); }
+  function orgs() { return allOrgs().filter(function (o) { return !o.hidden && !ended(o); }); }
 
   /* ---------- live directory (Supabase, read through our own site) ----------
      The page always opens on data it already has: the last good copy on this
      phone, or the list built into this file. Then it asks for the current one.
      Every field is checked again here, a private location is dropped even if
      one were sent, and a list that looks broken or half empty is ignored. */
-  var DIR = { live: false, zips: null, updated: "" };
+  var DIR = { live: false, zips: null, updated: "", types: {}, sections: [] };
   var BUILT = {}; D.orgs.forEach(function (o) { BUILT[o.id] = o; });
   var BUILT_N = D.orgs.length;
-  var DIR_LISTS = ["homeCats", "reentryTiles", "youthTopics", "lifeTopics", "seniorTopics", "lgbtqTopics", "libTopics", "transitTopics", "transitAreas", "jobTopics"];
+  var DIR_LISTS = ["homeCats", "reentryTiles", "youthTopics", "lifeTopics", "seniorTopics", "lgbtqTopics", "libTopics", "transitTopics", "transitAreas", "jobTopics", "sections"];
   var DIR_FLAGS = ["start", "youthStart", "lgbtqStart", "transitStart", "libStart"];
   function dirStr(v, max) { return typeof v === "string" ? v.replace(/[\u0000-\u001f]/g, " ").slice(0, max).trim() : ""; }
   function dirPair(v, max) { var en = dirStr(v && v.en, max); return en ? { en: en, es: dirStr(v.es, max) || en } : null; }
   function dirDate(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ""; }
   function dirUrl(v, re) { v = dirStr(v, 400); return re.test(v) && !/[\s"<>]/.test(v) ? v : ""; }
-  function dirOrg(r) {
+  function dirTime(v) { var n = typeof v === "string" ? Date.parse(v) : NaN; return isNaN(n) ? "" : new Date(n).toISOString(); }
+  function dirOrg(r, types) {
     if (!r || typeof r !== "object") return null;
     var id = dirStr(r.id, 60), name = dirStr(r.name, 160), tag = dirStr(r.tag, 30), desc = dirPair(r.desc, 900);
-    if (!/^[a-z0-9][a-z0-9_-]+$/.test(id) || !name || !desc || I.en["tag_" + tag] === undefined) return null;
+    if (!/^[a-z0-9][a-z0-9_-]+$/.test(id) || !name || !desc || (I.en["tag_" + tag] === undefined && !types[tag])) return null;
     var mode = ["shown", "unconfirmed", "private", "none"].indexOf(r.addressMode) > -1 ? r.addressMode : "private";
     var place = mode === "shown" || mode === "unconfirmed", lat = r.lat, lng = r.lng;
     var hasPt = place && typeof lat === "number" && typeof lng === "number" && isFinite(lat) && isFinite(lng);
@@ -3906,6 +3912,11 @@ window.CLA_I18N = {
       source: dirStr(r.source, 160), notes: was.notes || ""
     };
     if (!o.phone && !o.website) return null;
+    o.sourceUrl = dirUrl(r.sourceUrl, /^https:\/\//i);
+    if (r.eventStart || r.eventEnd) {
+      o.eventStart = dirTime(r.eventStart); o.eventEnd = dirTime(r.eventEnd);
+      if (!o.eventStart || !o.eventEnd) return null;
+    }
     var pn = dirPair(r.phoneNote, 240); if (pn) o.phoneNote = pn;
     if (r.status === "official" && o.source) { o.official = "gov"; o.sourceLabel = o.source; }
     DIR_LISTS.forEach(function (k) {
@@ -3924,8 +3935,17 @@ window.CLA_I18N = {
   /* Returns true only if the list was good enough to use. */
   function dirUse(j) {
     if (!j || j.version !== 1 || !Array.isArray(j.orgs)) return false;
-    var seen = {}, list = j.orgs.map(dirOrg).filter(function (o) { if (!o || seen[o.id]) return false; seen[o.id] = 1; return true; });
+    var types = {};
+    Object.keys(j.types && typeof j.types === "object" ? j.types : {}).slice(0, 100).forEach(function (k) {
+      var l = dirPair(j.types[k], 60); if (l && /^[a-z][a-z0-9_]{0,30}$/.test(k)) types[k] = l;
+    });
+    var seen = {}, list = j.orgs.map(function (r) { return dirOrg(r, types); }).filter(function (o) { if (!o || seen[o.id]) return false; seen[o.id] = 1; return true; });
     if (list.length < Math.max(20, BUILT_N / 2)) return false;
+    DIR.types = types;
+    DIR.sections = (Array.isArray(j.sections) ? j.sections : []).slice(0, 40).map(function (x) {
+      var l = dirPair(x && x.label, 60);
+      return l && /^[a-z][a-z0-9_]{0,30}$/.test(x.id) ? { id: x.id, label: l, intro: dirPair(x.intro, 300) } : null;
+    }).filter(Boolean);
     D.orgs = list; DIR.zips = dirZips(j.zips); DIR.live = true; DIR.updated = String(j.updated || "");
     return true;
   }
@@ -4249,7 +4269,16 @@ window.CLA_I18N = {
   }
 
   /* ---------- shared pieces ---------- */
-  function tagLabel(tag) { return t("tag_" + tag); }
+  function tagLabel(tag) { return I.en["tag_" + tag] === undefined && DIR.types[tag] ? L(DIR.types[tag]) : t("tag_" + tag); }
+  /* "Thu, January 21, 10:00 AM – 2:00 PM", always in Los Angeles time. */
+  function fmtWhen(o) {
+    var loc = S.lang === "es" ? "es-US" : "en-US", z = "America/Los_Angeles", a = new Date(o.eventStart), b = new Date(o.eventEnd);
+    try {
+      var day = function (d) { return d.toLocaleDateString(loc, { weekday: "short", month: "long", day: "numeric", timeZone: z }); };
+      var hr = function (d) { return d.toLocaleTimeString(loc, { hour: "numeric", minute: "2-digit", timeZone: z }); };
+      return day(a) + ", " + hr(a) + " – " + (day(a) === day(b) ? "" : day(b) + ", ") + hr(b);
+    } catch (e) { return a.toString(); }
+  }
   var SOCIAL_LABEL = { instagram: "Instagram", facebook: "Facebook", youtube: "YouTube", tiktok: "TikTok", linkedin: "LinkedIn", x: "X" };
   function orgCard(o, extraLine) {
     var key = "org:" + o.id, h = [];
@@ -4261,11 +4290,13 @@ window.CLA_I18N = {
     if (o.verified && o.verifiedOn) h.push('<p class="verif ok">✓ ' + esc(t("humanVerified")) + " · " + esc(fmtDate(o.verifiedOn)) + "</p>");
     else {
       h.push('<p class="verif">' + esc(t(o.official ? "officialListing" : "beingVerified")) + "</p>");
-      if (o.official && o.sourceLabel) h.push('<p class="small muted">' + esc(t("source")) + ": " + esc(o.sourceLabel) + "</p>");
+      if (o.sourceUrl && o.source) h.push('<p class="small muted">' + esc(t("source")) + ': <a href="' + esc(o.sourceUrl) + '" target="_blank" rel="noopener">' + esc(o.source) + "</a></p>");
+      else if (o.official && o.sourceLabel) h.push('<p class="small muted">' + esc(t("source")) + ": " + esc(o.sourceLabel) + "</p>");
       if (o.sourceUpdated) h.push('<p class="small muted">' + esc(tf("offUpdated", fmtDate(o.sourceUpdated))) + "</p>");
       else if (!o.official || o.official === "gov") h.push('<p class="small muted">' + esc(tf("lookedUp", fmtDate(o.checkedOn || D.dataUpdated))) + "</p>");
     }
     if (extraLine) h.push('<p class="small"><b>' + esc(extraLine) + "</b></p>");
+    if (o.eventStart) h.push('<p><b>' + esc(t("when")) + ":</b> " + esc(fmtWhen(o)) + "</p>");
     if (o.addressMode === "private") h.push('<p class="addr-note">' + esc(t("addrPrivate")) + "</p>");
     else if (o.addressMode === "none") h.push('<p class="addr-note">' + esc(t("addrNone")) + "</p>");
     else {
@@ -4377,10 +4408,13 @@ window.CLA_I18N = {
     });
     return out;
   }
+  function sectionWords(o) {
+    return DIR.sections.filter(function (x) { return (o.sections || []).indexOf(x.id) > -1; }).map(function (x) { return x.label.en + " " + x.label.es; });
+  }
   /* What the listing itself says: name, both descriptions, its category labels, address, ZIP. */
   function directText(o) {
     return [o.name, o.desc && o.desc.en, o.desc && o.desc.es, L(o.phoneNote || {}), o.address, o.zip]
-      .concat(labelsFor(orgIds(o))).join(" ").toLowerCase();
+      .concat(labelsFor(orgIds(o)), sectionWords(o)).join(" ").toLowerCase();
   }
   /* Plain words for the categories the listing belongs to ("expungement" finds legal-aid orgs). */
   function synText(o) {
@@ -4508,12 +4542,38 @@ window.CLA_I18N = {
       catch (e) { return x < y ? -1 : x > y ? 1 : 0; }
     });
   }
-  function catLabel(c) { return t("cat_" + c.id); }
+  function catLabel(c) { return c.label ? L(c.label) : t("cat_" + c.id); }
+
+  /* ---------- sections from the database ----------
+     A section is a row in the categories table. Its tile and page appear once
+     a listing is filed under it, with no change to this file. "events" is
+     built in: everything with a date, soonest first. */
+  function sectionList(id) {
+    if (id === "events") return orgs().filter(function (o) { return o.eventStart; }).sort(function (a, b) { return a.eventStart < b.eventStart ? -1 : 1; });
+    return orgs().filter(function (o) { return (o.sections || []).indexOf(id) > -1; }).sort(function (a, b) {
+      if (!a.eventStart !== !b.eventStart) return a.eventStart ? -1 : 1;
+      return a.eventStart ? (a.eventStart < b.eventStart ? -1 : 1) : a.name.localeCompare(b.name);
+    });
+  }
+  function sectionTiles() {
+    return DIR.sections.concat([{ id: "events", label: { en: I.en.eventsTitle, es: I.es.eventsTitle } }])
+      .filter(function (x) { return sectionList(x.id).length; })
+      .map(function (x) { return { id: x.id, label: x.label, cls: "c-lifeskills", route: "#/section/" + x.id }; });
+  }
+  function pageSection(id) {
+    var sec = DIR.sections.filter(function (x) { return x.id === id; })[0], list = sectionList(id);
+    var title = id === "events" ? t("eventsTitle") : sec ? L(sec.label) : t("sectionGone");
+    var h = [back("#/"), '<header class="stack"><h1>' + esc(title) + "</h1>" + (id === "events" ? "<p>" + esc(t("eventsIntro")) + "</p>" : sec && sec.intro ? "<p>" + esc(L(sec.intro)) + "</p>" : "") + "</header>"];
+    if (!list.length) { h.push('<p class="callout">' + esc(t("sectionEmpty")) + '</p><a class="btn call" href="tel:211">' + ico("phone") + " 211</a>"); return h.join(""); }
+    h.push('<p aria-live="polite">' + esc(tf("results", list.length)) + '</p><p class="callout small">' + esc(t("verifyNoteGeneral")) + "</p>");
+    list.forEach(function (o) { h.push(orgCard(o)); });
+    return h.join("");
+  }
 
   function tileHTML(c) {
-    var lbl = '<span class="lbl">' + esc(I[S.lang]["tile_" + c.id] || t("cat_" + c.id)) + "</span>";
+    var lbl = '<span class="lbl">' + esc(I[S.lang]["tile_" + c.id] || catLabel(c)) + "</span>";
     var ico = '<span class="tile-ico">' + icoFor(c.id) + "</span>";
-    if (c.route) return '<a class="tile ' + c.cls + '" href="' + c.route + '" aria-label="' + esc(t("cat_" + c.id)) + '">' + ico + lbl + "</a>";
+    if (c.route) return '<a class="tile ' + c.cls + '" href="' + c.route + '" aria-label="' + esc(catLabel(c)) + '">' + ico + lbl + "</a>";
     return '<button class="tile ' + c.cls + '" data-act="homecat" data-cat="' + c.id + '" aria-label="' + esc(t("cat_" + c.id)) + '" aria-pressed="' + (S.homeCat === c.id) + '">' + ico + lbl + "</button>";
   }
   var LOGO = window.CLA_LOGO || {};
@@ -4539,7 +4599,7 @@ window.CLA_I18N = {
     h.push('<section class="stack"><h2>' + esc(t("whatNeed")) + "</h2>" +
       (showComing() ? '<a class="coming c-reentry" href="#/reentry"><h2><span class="tile-ico">' + ico("door") + "</span> " + esc(t("comingHome")) + "</h2><p>" + esc(t("comingHomeBody")) + "</p></a>" : "") +
       '<div class="more"><button class="more-btn" data-act="moretoggle" aria-expanded="' + (!!S.moreOpen) + '" aria-controls="more-panel"><span>' + esc(t("additional")) + '</span><span class="chev" aria-hidden="true">' + (S.moreOpen ? "▲" : "▼") + "</span></button>" +
-      '<div id="more-panel" class="tiles more-panel"' + (S.moreOpen ? "" : " hidden") + ">" + alphaBy(EXTRA_CATS, catLabel).map(tileHTML).join("") + "</div></div>" +
+      '<div id="more-panel" class="tiles more-panel"' + (S.moreOpen ? "" : " hidden") + ">" + alphaBy(EXTRA_CATS.concat(sectionTiles()), catLabel).map(tileHTML).join("") + "</div></div>" +
       '<div class="tiles">' + alphaBy(HOME_CATS, catLabel).map(tileHTML).join("") + "</div></section>");
     h.push('<section id="results" class="stack" hidden></section>');
     h.push('<section class="stack ask-home" aria-labelledby="ask-home-h">' +
@@ -5371,7 +5431,7 @@ window.CLA_I18N = {
     })).join("\n");
   }
   function reportsCsv() {
-    var cols = ["id", "resource_type", "resource_id", "resource_name", "issue_type", "description", "contact_optional", "status", "created_at", "sent"];
+    var cols = ["id", "resource_type", "resource_id", "resource_name", "issue_type", "description", "status", "created_at", "sent"];
     return [cols.join(",")].concat(load("reports", []).map(function (r) { return cols.map(function (c) { return csvCell(r[c]); }).join(","); })).join("\n");
   }
   function pageAdminGate() {
@@ -5431,7 +5491,7 @@ window.CLA_I18N = {
     var reps = load("reports", []);
     h.push('<section class="stack"><h2>Issue reports (' + reps.length + ")</h2>");
     if (!reps.length) h.push('<p class="muted small">No reports on this device yet.</p>');
-    reps.slice().reverse().forEach(function (r) { h.push('<div class="card"><p><b>' + esc(r.resource_name) + '</b> · <span class="small">' + esc(r.issue_type) + '</span></p><p class="small">' + esc(r.description || "—") + '</p><p class="small muted">' + esc(r.created_at) + (r.contact_optional ? " · contact: " + esc(r.contact_optional) : "") + " · " + syncLabel(r) + "</p></div>"); });
+    reps.slice().reverse().forEach(function (r) { h.push('<div class="card"><p><b>' + esc(r.resource_name) + '</b> · <span class="small">' + esc(r.issue_type) + '</span></p><p class="small">' + esc(r.description || "—") + '</p><p class="small muted">' + esc(r.created_at) + " · " + syncLabel(r) + "</p></div>"); });
     h.push("</section>");
 
     var fbs = load("feedback", []);
@@ -5545,7 +5605,7 @@ window.CLA_I18N = {
       '<p class="small muted">' + esc(t(missing ? "missingIntro" : "reportIntro")) + "</p><fieldset style='border:0;padding:0;margin:0'>"];
     if (!missing) REASONS.forEach(function (r, i) { h.push('<label class="radio" for="rr_' + i + '"><input type="radio" name="reason" id="rr_' + i + '" value="' + r + '"' + (i === 0 ? " checked" : "") + "> " + esc(t(r)) + "</label>"); });
     h.push('</fieldset><div class="field"><label for="rep_d" class="small">' + esc(t("reportDetails")) + '</label><textarea id="rep_d" maxlength="500"></textarea></div>');
-    h.push('<div class="field"><label for="rep_c" class="small">' + esc(t("reportContact")) + '</label><input id="rep_c" type="text" maxlength="120"></div>');
+    h.push('<p class="small muted">' + esc(t("reportPrivate")) + "</p>");
     h.push('<div class="actions"><button type="button" class="btn" data-act="closeSheet">' + esc(t("cancel")) + '</button><button type="submit" class="btn primary">' + esc(t("submit")) + "</button></div></form>");
     w.innerHTML = h.join("");
     w.dataset.type = type; w.dataset.id = id; w.dataset.name = name;
@@ -5611,6 +5671,7 @@ window.CLA_I18N = {
     else if (p === "/poster") html = pagePoster(r.params);
     else if (p === "/about") html = pageAbout();
     else if (p === "/privacy") html = pagePrivacy();
+    else if (/^\/section\/[a-z][a-z0-9_]{0,30}$/.test(p)) html = pageSection(p.slice(9));
     else if (p === "/admin") html = adminUnlocked() ? pageAdmin() : pageAdminGate();
     else html = pageHome();
 
@@ -5679,6 +5740,9 @@ window.CLA_I18N = {
       if (/^\/(seniors|youth|lifeskills|lgbtq|library|jobs|transport|centers|help)$/.test(p)) {
         engaged();
         AN.send("category_selected", { category: p.slice(1), where: "tile" });
+      } else if (/^\/section\/[a-z][a-z0-9_]{0,30}$/.test(p)) {
+        engaged();
+        AN.send("category_selected", { category: p.slice(9), where: "tile" });
       }
     }
     render();
@@ -5966,7 +6030,7 @@ window.CLA_I18N = {
       var rec = {
         id: "r" + Date.now(), resource_type: w.dataset.type, resource_id: w.dataset.id, resource_name: w.dataset.name,
         issue_type: w.dataset.missing ? "Missing resource" : I.en[reason ? reason.value : "ri_other"], description: document.getElementById("rep_d").value.trim(),
-        contact_optional: document.getElementById("rep_c").value.trim(), status: "new", created_at: new Date().toISOString()
+        status: "new", created_at: new Date().toISOString()
       };
       reps.push(rec);
       store("reports", reps);

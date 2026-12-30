@@ -135,3 +135,8 @@ test("the assistant answers danger with a crisis line, in both languages", () =>
   };
   for (const [kind, list] of Object.entries(cases)) for (const q of list) assert.equal(app.ask(q).crisis, kind, q);
 });
+
+test("the issue report asks for and stores no contact details", async () => {
+  const html = readFileSync(join(ROOT, "docs", "index.html"), "utf8"), relay = readFileSync(join(ROOT, "netlify", "functions", "report.mjs"), "utf8");
+  assert.ok(!/contact_optional|rep_c"/.test(html) && !/contact/i.test(relay));
+});

@@ -44,6 +44,10 @@ New listings arrive **hidden**. Add `--publish-clean` to show the ones with noth
 - **After a verification call:** set `verification_status` to `verified` and `last_verified_on` to the day of the call. The database refuses "verified" without a date, and the card shows the date.
 - **Government listings:** `official` shows the source and "Call ahead to confirm hours".
 - **Shelters and residences:** set `address_mode` to `private`. The database then refuses an address, ZIP or map point.
+- **More than one category:** `home_categories`, `sections` and the topic columns each hold a list, like `{housing,health}`.
+- **Add a section:** Table Editor → `categories` → new row with `kind` = `section`, an `id` like `veterans`, and both labels. Then add that id to the `sections` list of each listing. The tile and page appear once a published listing is in it. Disability, autism & special needs, and foster youth are already there, waiting for listings.
+- **Job fairs and events:** fill in `event_starts_at` and `event_ends_at`, for example `2027-01-21 10:00 America/Los_Angeles`. The listing shows the date, joins the "Job fairs & events" page, and disappears when it ends.
+- **Where it came from:** `source_label` is what readers see, `source_url` is the link to the post or page.
 - **Fix one ZIP:** add a row to `zip_codes` with the same ZIP in both columns.
 - **Who to call next:** open the `verification_queue` view. Housing, food, health, documents and reentry come first. A listing returns 30 days after its last call.
 

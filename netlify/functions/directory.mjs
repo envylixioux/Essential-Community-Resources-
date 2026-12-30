@@ -24,7 +24,8 @@ export const COLUMNS = [
   "senior_topics", "lgbtq_topics", "library_topics", "transport_topics", "transport_areas", "job_topics", "start_here_on",
   "phone", "phone_note_en", "phone_note_es", "website", "social", "signup_url", "address_mode", "address", "zip", "lat", "lng",
   "hours_en", "hours_es", "description_en", "description_es", "eligibility", "cost", "languages",
-  "verification_status", "last_verified_on", "details_checked_on", "source_label", "updated_at"
+  "verification_status", "last_verified_on", "details_checked_on", "source_label", "source_url",
+  "sections", "event_starts_at", "event_ends_at", "updated_at"
 ];
 const MAX_ROWS = 1000;
 
@@ -42,7 +43,8 @@ export function toApp(r) {
     lat: place ? r.lat : null, lng: place ? r.lng : null,
     hours: pair(r.hours_en, r.hours_es), desc: pair(r.description_en, r.description_es),
     eligibility: r.eligibility, cost: r.cost, languages: r.languages,
-    status: r.verification_status, verifiedOn: r.last_verified_on, checkedOn: r.details_checked_on, source: r.source_label
+    status: r.verification_status, verifiedOn: r.last_verified_on, checkedOn: r.details_checked_on, source: r.source_label, sourceUrl: r.source_url,
+    sections: r.sections, eventStart: r.event_starts_at, eventEnd: r.event_ends_at
   };
   const START = { seniors: "start", youth: "youthStart", lgbtq: "lgbtqStart", transport: "transitStart", library: "libStart" };
   (r.start_here_on || []).forEach((p) => { if (START[p]) o[START[p]] = true; });
@@ -88,9 +90,10 @@ export default async (req) => {
   };
 
   try {
-    const [rows, zips] = await Promise.all([
+    const [rows, zips, cats] = await Promise.all([
       read(`resources?select=${COLUMNS.join(",")}&published=is.true&order=name.asc&limit=${MAX_ROWS}`),
-      read("zip_codes?select=zip_from,zip_to,area_id&order=zip_from.asc,zip_to.asc&limit=" + MAX_ROWS)
+      read("zip_codes?select=zip_from,zip_to,area_id&order=zip_from.asc,zip_to.asc&limit=" + MAX_ROWS),
+      read("categories?select=kind,id,label_en,label_es,intro_en,intro_es,sort_order&kind=in.(type,section)&order=sort_order.asc,id.asc&limit=" + MAX_ROWS)
     ]);
     if (!Array.isArray(rows) || !rows.length) throw new Error("no published listings");
     if (rows.length === MAX_ROWS) console.warn("Reached " + MAX_ROWS + " listings; some may be missing. Add paging.");
@@ -99,8 +102,10 @@ export default async (req) => {
       version: 1,
       /* Count and ZIP rows are part of the stamp, so hiding a listing also
          reads as a change. */
-      updated: updated + "/" + rows.length + "/" + zips.length,
+      updated: updated + "/" + rows.length + "/" + zips.length + "/" + cats.map((c) => c.id + c.label_en.length + c.label_es.length + c.intro_en.length).join(""),
       orgs: rows.map(toApp),
+      sections: cats.filter((c) => c.kind === "section").map((c) => ({ id: c.id, label: pair(c.label_en, c.label_es), intro: pair(c.intro_en, c.intro_es) })),
+      types: Object.fromEntries(cats.filter((c) => c.kind === "type").map((c) => [c.id, pair(c.label_en, c.label_es)])),
       zips: zips.map((z) => [z.zip_from, z.zip_to, z.area_id])
     }, {
       "Cache-Control": "public, max-age=0, must-revalidate",
