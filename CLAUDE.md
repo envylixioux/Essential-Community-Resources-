@@ -223,3 +223,14 @@ Branching: `main` = production (connectlaapp.netlify.app), `development` = testi
 - Home screen renders at full size (the old 80% zoom put text under 16px). Logo 112px.
 - The assistant is labelled "Connect LA Assistant — automated resource guide, not a live person" (EN/ES): it runs on-device rules over the directory and calls no AI model (`askEndpoint` is empty on production).
 - Employers: 116 "Community Reported" employers from a printed felon-friendly list (`cemp()`), shown after the 31 confirmed second-chance employers under "Also on community job lists (not confirmed)", with no check mark, their own note, and a web-search careers link instead of an unchecked URL. Closed companies, duplicates and chains with no SoCal presence were left out (see the comment above the list).
+
+# Addendum 4: live directory and pilot back end (2026-12-30)
+
+- **Directory:** `supabase/pilot/01_schema.sql` + `02_seed.sql` are the live app's database. `supabase/schema.sql` and `supabase/migrations/` belong to the archived React version; never run both. The app calls `netlify/functions/directory.mjs`, which reads Supabase with the publishable key. The app falls back to the last good copy on the phone, then to the list in `docs/index.html`. Setup: `guides/database-setup.md`.
+- **After editing listings in `docs/index.html`** run `npm run seed` and bump `builtOn`; a test fails if the seed is stale.
+- **"Human verified" needs a status and a date.** The app and the database both enforce it. `official: "gov"` + `sourceLabel` marks a government agency's own program: source label and "Call ahead", never "Human verified". Do not put "human verified" back in the tagline or About text while listings are unverified.
+- **Never public:** contact people, emails, internal notes, who added a row. They live only in Supabase columns the public role cannot read. This repository is public, so Airtable exports, import SQL and backups stay out of it.
+- **Analytics:** `qr_scanned` and a per-tab `site` label count scans and clicks by location. Safety events go out with no `site` and a one-time id. Measures: `guides/pilot-measures.md`.
+- **Privacy statement:** `#/privacy`, English and Spanish. If what the app does changes, change it in the same commit.
+- **Scheduled workflows** (`import-official.yml`, `weekly-backup.yml`) only run once they are on `main`.
+- **Tests:** `npm run test:backend`. The database tests need a throwaway Postgres and `TEST_DATABASE`; CI provides one.

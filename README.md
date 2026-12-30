@@ -410,3 +410,13 @@ note at the top of `src/data/sampleResources.ts`.
 To run it locally: `COS_USER_ID=… COS_TOKEN=… node tools/import-official.mjs`.
 
 The app loads the file only when someone opens Job centers, the Map, or Saved. If the file is missing, those pages tell the person to call 211.
+
+## Live app: back end
+
+The live site is the single file `docs/index.html`. Its guides:
+
+- [Database setup](guides/database-setup.md): Supabase tables, Airtable import, backups
+- [Pilot measures](guides/pilot-measures.md): the five counts, QR codes, PostHog
+- [Community feedback](guides/feedback-setup.md): feedback into Airtable
+
+`npm run test:backend` tests all of it. Work lands on `development`; `main` is production and changes only with the founder's approval.

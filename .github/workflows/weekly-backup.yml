@@ -1,0 +1,56 @@
+name: Weekly directory backup
+
+# The free Supabase plan keeps no backups. Every Sunday this saves the whole
+# directory, encrypted, for 90 days (Actions tab → this workflow → a run →
+# Artifacts). This repository is public, so the file is locked with a
+# passphrase before it is stored.
+#
+# Needs three repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL, SUPABASE_SECRET_KEY, BACKUP_PASSPHRASE
+# Without them it does nothing. GitHub runs scheduled jobs from `main` only, so
+# this starts after the next approved merge.
+#
+# To open one: openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
+#   -in directory-backup.json.enc -out backup.json      (asks for the passphrase)
+on:
+  schedule:
+    - cron: '23 11 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - id: ready
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_SECRET_KEY" ] && [ -n "$BACKUP_PASSPHRASE" ]; then
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Backup skipped: the three secrets are not set yet."
+          fi
+      - if: steps.ready.outputs.go == 'yes'
+        uses: actions/checkout@v4
+      - if: steps.ready.outputs.go == 'yes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - if: steps.ready.outputs.go == 'yes'
+        run: |
+          node tools/backup-directory.mjs "$RUNNER_TEMP/backup.json"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:BACKUP_PASSPHRASE \
+            -in "$RUNNER_TEMP/backup.json" -out directory-backup.json.enc
+          rm "$RUNNER_TEMP/backup.json"
+      - if: steps.ready.outputs.go == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: directory-backup
+          path: directory-backup.json.enc
+          retention-days: 90
+          if-no-files-found: error
