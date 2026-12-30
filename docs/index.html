@@ -3697,6 +3697,11 @@ window.CLA_I18N = {
 (function () {
   "use strict";
   var D = window.CLA_DATA, R = window.CLA_REENTRY, I = window.CLA_I18N;
+  /* Test copies (branch and preview addresses) ask search engines to stay
+     away, so people looking for help only ever find the real app. */
+  if (/\.netlify\.app$/.test(location.hostname) && location.hostname !== ((window.CLA_CONFIG || {}).analytics || {}).productionHost) {
+    var nix = document.createElement("meta"); nix.name = "robots"; nix.content = "noindex, nofollow"; document.head.appendChild(nix);
+  }
 
   /* ---------- storage (per-device only; every call is guarded) ---------- */
   function load(k, dflt) { try { var v = localStorage.getItem("cla_" + k); return v == null ? dflt : JSON.parse(v); } catch (e) { return dflt; } }
