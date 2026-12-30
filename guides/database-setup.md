@@ -9,7 +9,10 @@ How it flows: phone → `/.netlify/functions/directory` (our own site) → Supab
 1. In Supabase, make a new project named `connect-la`, region West US. Save the database password in a password manager.
 2. **SQL Editor** → paste all of `supabase/pilot/01_schema.sql` → **Run**.
 3. Do the same with `supabase/pilot/02_seed.sql`. It loads the listings that are in the app today.
-4. **Table Editor → resources** should show 125 rows.
+4. Do the same with `supabase/pilot/03_feedback.sql`, which adds ratings and problem reports (see `feedback-setup.md`).
+5. **Table Editor → resources** should show 125 rows.
+
+Done on December 30, 2026: project `connect-la`, region West US. The Airtable listings are in it too.
 
 Do not run `supabase/schema.sql` or `supabase/migrations/`. Those belong to the archived React version.
 
@@ -49,6 +52,7 @@ New listings arrive **hidden**. Add `--publish-clean` to show the ones with noth
 - **Job fairs and events:** fill in `event_starts_at` and `event_ends_at`, for example `2027-01-21 10:00 America/Los_Angeles`. The listing shows the date, joins the "Job fairs & events" page, and disappears when it ends.
 - **Where it came from:** `source_label` is what readers see, `source_url` is the link to the post or page.
 - **Fix one ZIP:** add a row to `zip_codes` with the same ZIP in both columns.
+- **Problem reports:** open `review_list`. See `feedback-setup.md`.
 - **Who to call next:** open the `verification_queue` view. Housing, food, health, documents and reentry come first. A listing returns 30 days after its last call.
 
 ## Backups

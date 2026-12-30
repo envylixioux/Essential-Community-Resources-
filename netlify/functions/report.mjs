@@ -1,27 +1,30 @@
 /*
  * Connect LA — feedback relay
  * ------------------------------------------------------------------
- * Receives the three kinds of feedback the app collects and writes each
- * one as a row in the team's Airtable base:
- *   rating   — thumbs up/down + note on one resource
- *   feedback — thumbs up/down + note on the app as a whole
- *   report   — "Report an issue" on a resource (wrong phone, closed, …)
+ * Receives the three things people can send from the app:
+ *   feedback — stars for the app, "did you find what you needed", a comment
+ *   rating   — was this one listing helpful, and a note
+ *   report   — "Report an issue" on a listing (wrong phone, closed, unsafe, …)
  *
- * The app tells people their rating is anonymous. So this function stores
- * only what the person typed or tapped: no IP address, no user agent, no
- * location, no cookies. Netlify's own request logs are outside our control;
- * nothing here adds to them.
+ * They go to the Connect LA database in Supabase (supabase/pilot/
+ * 03_feedback.sql), where visitors can send but never read. If Supabase is not
+ * set up but Airtable is, they go to Airtable instead, as before.
  *
- * Environment variables (Netlify → Site configuration → Environment):
- *   AIRTABLE_TOKEN           personal access token, scope data.records:write,
- *                            access limited to the Connect LA base
- *   AIRTABLE_BASE_ID         e.g. appXXXXXXXXXXXXXX
- *   AIRTABLE_FEEDBACK_TABLE  optional, default "Community Feedback"
- *   ALLOWED_ORIGINS          optional, comma-separated, e.g.
- *                            https://connectlaapp.netlify.app
+ * Only what the person typed or tapped is passed on: no IP address, no user
+ * agent, no location, no cookies. Netlify's own request logs are outside our
+ * control; nothing here adds to them.
  *
- * Setup, including the table's columns: guides/feedback-setup.md
+ * Spam: requests must come from our own site, a hidden field that only robots
+ * fill in is dropped quietly, and the database limits how many messages it
+ * takes in an hour. Nobody is tracked to do this.
+ *
+ * Environment variables (Netlify → Project configuration → Environment):
+ *   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY   the same two directory.mjs uses
+ *   ALLOWED_ORIGINS   optional, comma-separated, for extra addresses
+ *   AIRTABLE_TOKEN, AIRTABLE_BASE_ID, AIRTABLE_FEEDBACK_TABLE   only if
+ *                     Airtable is used instead. See guides/feedback-setup.md
  */
+import { isSecretKey } from "./directory.mjs";
 
 const KINDS = { rating: "Rating", feedback: "App feedback", report: "Issue report" };
 const MAX_BODY = 8000;
@@ -39,13 +42,56 @@ function json(status, body, origin) {
 function originAllowed(req) {
   const origin = req.headers.get("origin") || "";
   const list = (process.env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
-  if (!origin) return { ok: true, origin: "" };            // same-origin form posts may omit it
-  if (!list.length) {
-    /* No list set: accept the site's own origin only. */
-    const self = new URL(req.url).origin;
-    return { ok: origin === self, origin };
+  /* Browsers always name the site on a POST. Our own address is always fine,
+     so a test copy works without being listed. */
+  return { ok: !!origin && (origin === new URL(req.url).origin || list.includes(origin)), origin };
+}
+
+const ISSUES = ["phone", "address", "closed", "full", "unsafe", "employment", "eligibility", "website", "other"];
+const OLD_STARS = { up: 5, down: 2 };
+const ABOUT = { resource: "resource", employer: "employer", right: "right", missing: "missing" };
+
+/* One message → the table and columns it belongs in. Returns null when the
+   message makes no sense. Anything not named here is dropped. */
+export function rowFor(kind, b) {
+  const ref = str(b.ref || b.id, 40).toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (ref.length < 8) return null;
+  const base = { ref, lang: /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(b.lang || "") ? b.lang : "en" };
+  const id = str(b.resource_id, 80), idOk = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$/.test(id);
+  if (kind === "feedback") {
+    const stars = Number.isInteger(b.stars) ? b.stars : OLD_STARS[b.rating];
+    if (!(stars >= 1 && stars <= 5)) return null;
+    const row = { ...base, stars, comment: str(b.note, 500) };
+    if (["yes", "some", "no"].includes(b.found)) row.found = b.found;
+    return ["app_ratings", row];
   }
-  return { ok: list.includes(origin), origin };
+  if (kind === "rating") {
+    if (!idOk || (b.rating !== "up" && b.rating !== "down")) return null;
+    return ["listing_ratings", { ...base, resource_id: id, helpful: b.rating === "up", comment: str(b.note, 300) }];
+  }
+  const about = ABOUT[b.resource_type] || "resource", details = str(b.description, 500);
+  if (about === "missing") return details ? ["listing_reports", { ...base, about, issue: "missing", details }] : null;
+  if (!idOk) return null;
+  return ["listing_reports", { ...base, about, resource_id: id, issue: ISSUES.includes(b.issue) ? b.issue : "other", details }];
+}
+
+async function saveToSupabase(url, key, kind, b) {
+  const target = rowFor(kind, b);
+  if (!target) return 400;
+  const res = await fetch(`${url}/rest/v1/${target[0]}`, {
+    method: "POST",
+    headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(target[1]),
+    signal: AbortSignal.timeout(8000)
+  }).catch(() => null);
+  if (!res) return 502;
+  if (res.ok) return 200;
+  const err = await res.json().catch(() => ({}));
+  if (err.code === "23505") return 200;               // already have it: a resend
+  if (err.hint === "try_later") return 429;
+  if (/^(22|23)/.test(err.code || "")) return 400;    // will never fit: do not retry
+  console.error("feedback write failed", res.status, err.code || "");
+  return 502;
 }
 
 function fieldsFor(kind, b) {
@@ -88,13 +134,26 @@ export default async (req) => {
   if (!o.ok) return json(403, { ok: false, error: "origin not allowed" });
 
   const token = process.env.AIRTABLE_TOKEN, base = process.env.AIRTABLE_BASE_ID;
-  if (!token || !base) return json(503, { ok: false, error: "not configured" }, o.origin);
+  const dbUrl = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, ""), dbKey = (process.env.SUPABASE_PUBLISHABLE_KEY || "").trim();
+  const useDb = !!dbUrl && !!dbKey && !isSecretKey(dbKey);
+  if (!useDb && (!token || !base)) return json(503, { ok: false, error: "not configured" }, o.origin);
 
   const raw = await req.text();
   if (raw.length > MAX_BODY) return json(413, { ok: false, error: "too large" }, o.origin);
   let b;
   try { b = JSON.parse(raw); } catch { return json(400, { ok: false, error: "bad json" }, o.origin); }
   if (!b || typeof b !== "object" || !KINDS[b.kind]) return json(400, { ok: false, error: "unknown kind" }, o.origin);
+  /* Hidden from people, so only a robot fills it in. Say yes and save nothing. */
+  if (b.leave_empty) return json(200, { ok: true }, o.origin);
+
+  if (useDb) {
+    const status = await saveToSupabase(dbUrl, dbKey, b.kind, b);
+    const error = { 400: "not accepted", 429: "busy, try later", 502: "could not save" }[status];
+    /* "drop" tells the phone not to try the same message again. */
+    return json(status, status === 200 ? { ok: true } : { ok: false, error, drop: status === 400 }, o.origin);
+  }
+
+  if (b.kind === "feedback" && !b.rating && b.stars) b.rating = b.stars >= 4 ? "up" : "down";
   if (b.kind !== "report" && b.rating !== "up" && b.rating !== "down") return json(400, { ok: false, error: "rating required" }, o.origin);
 
   const table = process.env.AIRTABLE_FEEDBACK_TABLE || "Community Feedback";

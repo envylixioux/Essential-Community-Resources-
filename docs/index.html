@@ -498,10 +498,21 @@ html { scroll-padding-bottom: calc(var(--dock-h, 122px) + 12px); }
 .helpnow-ico .ico-svg { width: 28px; height: 28px; }
 .big-call { min-height: 56px; font-size: 1.2rem; justify-content: center; }
 .fbq { gap: 10px; }
+.stars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.starb { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 4px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--page); color: var(--ink); cursor: pointer; }
+.starb .ico-svg { width: 28px; height: 28px; }
+.starb.on { border-color: var(--navy); background: var(--soft); }
+.starb.on .ico-svg path { fill: currentColor; }
+:root[data-theme="dark"] .starb.on { border-color: var(--focus); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .starb.on { border-color: var(--focus); } }
+.star-ends { display: flex; justify-content: space-between; margin-top: -4px; }
+.pick3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pick3 .btn { justify-content: center; text-align: center; padding-left: 6px; padding-right: 6px; }
+.pick3 .btn[aria-pressed="true"] { border-color: var(--navy); background: var(--soft); box-shadow: inset 0 0 0 1px var(--navy); }
+/* A box only robots see and fill in. */
+.leave { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .fbq-h { font-size: 1.1rem; }
-.fbq-emo { font-size: 1.4rem; }
-.fbq-reasons { display: flex; flex-direction: column; gap: 8px; }
-.fbq-reasons .btn { justify-content: flex-start; text-align: left; }
 
 /* ---- printable QR poster ---- */
 .poster { background: var(--page); border: 1px solid var(--line); border-radius: var(--r); padding: 28px 20px; }
@@ -584,13 +595,11 @@ html { scroll-padding-bottom: calc(var(--dock-h, 122px) + 12px); }
 window.CLA_CONFIG = {
   askEndpoint: "",
 
-  /* reportEndpoint: leave "" and issue reports and feedback stay on the phone
-     that sent them, visible under Admin Tools (that is how the demo build runs).
-     Set to "/.netlify/functions/report" (2026-12-02): each one is also sent
-     to netlify/functions/report.mjs, which writes it to the team's Airtable
-     base. If that function is not deployed or not configured, the post fails
-     quietly and the record stays on the phone, marked "not sent yet" under
-     Admin Tools. Setup: guides/feedback-setup.md. */
+  /* reportEndpoint: ratings and problem reports go to netlify/functions/
+     report.mjs, which saves them in the team's database (Supabase), where
+     visitors can send but never read. If that function is not set up or is
+     busy, the message stays on the phone and is tried again next time. Leave
+     "" and nothing is sent. Setup: guides/feedback-setup.md. */
   reportEndpoint: "/.netlify/functions/report",
 
   /* directoryEndpoint: where the app gets the live directory. That function
@@ -2936,6 +2945,7 @@ window.CLA_I18N = {
     savedEmpty: "Nothing saved yet. Tap “Save” on any resource or employer. Saved items stay on this phone only.",
     // org card
     beingVerified: "Being verified · Call to confirm hours",
+    recheckNote: "People told us something may be wrong here. Call before you go.",
     humanVerified: "Human verified",
     addrUnconfirmed: "Address not yet confirmed",
     addrPrivate: "Location kept private for safety",
@@ -3096,21 +3106,20 @@ window.CLA_I18N = {
     helpSeeList: "See the list",
     helpMH: "Mental health support",
     helpMHBody: "LA County ACCESS Line \u00b7 24/7 \u00b7 free \u00b7 can send a crisis team",
-    fbqQ: "Was Connect LA easy to use?",
-    fbqYes: "Yes", fbqNo: "No",
+    arQ: "How would you rate Connect LA?",
+    arStar: function (n) { return n + " out of 5"; },
+    ar1: "Poor", ar5: "Great",
+    arFound: "Did you find what you needed?",
+    arYes: "Yes", arSome: "Some of it", arNo: "No",
+    arNote: "Anything we should know? (optional)",
+    arPriv: "Please leave out names, phone numbers and personal details.",
+    arSend: "Send", arPick: "Choose 1 to 5 stars first.",
     fbqNotNow: "Not now",
-    fbqWhy: "What went wrong? (optional)",
-    fbqSkip: "Skip",
     fbqThanks: "Thank you for your feedback.",
-    rs_notfound: "I couldn't find what I needed.",
-    rs_incorrect: "The information was incorrect.",
-    rs_hard: "The website was difficult to use.",
-    rs_contact: "I couldn't contact the organization.",
-    rs_other: "Other.",
     fbLink: "Feedback",
     fbPageTitle: "Feedback",
-    fbPageIntro: "One tap. No name or contact information needed.",
-    fbPageMore: "Want to write more? Leave a note on the About page",
+    fbPageIntro: "It takes a few seconds. We don't ask for your name or contact information.",
+    fbPageListing: "Is a listing wrong? Open it and tap Report an issue.",
     share: "Share",
     shareFoot: "Found on Connect LA \u2014 call first to confirm.",
     copied: "Copied \u2713",
@@ -3125,15 +3134,15 @@ window.CLA_I18N = {
     privacy: [
       ["The short version", ["You can use Connect LA without an account, a name, or your location. We do not sell or share information about you, and there are no ads."]],
       ["What stays on your phone", ["Your saved resources, language choice and a copy of any feedback you give are kept in this browser, along with a copy of the directory so it opens faster. Your ZIP code is matched to an area on your phone. It is not saved and not sent to us.", "To remove saved resources, use Clear all saved. To remove everything, clear this site's data in your browser."]],
-      ["What reaches us", ["If you rate a listing, send feedback or report an issue, we receive what you tapped or wrote, the listing it is about, your language and the time. We never ask for your name, phone or email. Please leave out personal or case details."]],
+      ["What reaches us", ["If you rate the app or a listing, or report an issue, we receive what you tapped or wrote, the listing it is about, your language and the hour it was sent. Emails and phone numbers in ratings are removed. We never ask for your name, phone or email. Please leave out personal or case details."]],
       ["Anonymous counts", ["ANALYTICS"]],
       ["The assistant", ["The assistant follows simple rules on your phone. It is not a person and does not use an outside AI company. What you type to it is not sent to us. If you use the microphone, your browser may send your voice to its own maker, such as Google or Apple, to turn it into text."]],
-      ["Companies that run the app", ["Netlify hosts this site, and like any website host it sees basic technical details, such as an internet address, when your phone connects. Feedback is stored in Airtable. The directory is stored in Supabase, which receives nothing about you from this app."]],
+      ["Companies that run the app", ["Netlify hosts this site, and like any website host it sees basic technical details, such as an internet address, when your phone connects. The directory, ratings and reports are stored in Supabase. They reach it through our own site, so it gets what you wrote but not your internet address."]],
       ["When you leave Connect LA", ["Calls, texts, maps and websites open outside this app and follow their own privacy rules. Your phone and your browser keep their own history. Quick Exit cannot erase it."]],
       ["Questions", ["Use Report an issue on any listing, or the feedback page, and tell us it is about privacy. We will change this page if what we do changes."]]
     ],
     privDate: "Draft for the community pilot · December 30, 2026",
-    privCountsOn: "We count visits and taps without names: pages opened, categories chosen, the area a ZIP code belongs to, taps on Call, Website and Directions, thumbs, and which printed QR code was scanned. The counts use a random number that ends when you close the tab, and no cookies. Visits to safety pages are counted separately and are not linked to anything else you do. PostHog, the company that stores these counts, is set up not to keep internet addresses. Counting is off if your browser sends Do Not Track or Global Privacy Control.",
+    privCountsOn: "We count visits and taps without names: pages opened, categories chosen, the area a ZIP code belongs to, taps on Call, Website and Directions, star ratings, and which printed QR code was scanned. The counts use a random number that ends when you close the tab, and no cookies. Visits to safety pages are counted separately and are not linked to anything else you do. PostHog, the company that stores these counts, is set up not to keep internet addresses. Counting is off if your browser sends Do Not Track or Global Privacy Control.",
     privCountsOff: "Right now we are not counting visits or taps.",
     quickExitNote: "Quick Exit leaves this site fast, but it cannot erase your browser history. For more privacy, use a private window or clear your history.",
     jobsTitle: "Jobs & Training",
@@ -3188,11 +3197,11 @@ window.CLA_I18N = {
     tip3: "If someone checks your phone, save hotline numbers under a different name.",
     // report
     reportTitle: "Report an issue",
-    reportPrivate: "We cannot reply to reports. For help now, call 211.", reportIntro: "Tell us what's wrong. Don't include personal or case details.",
+    reportPrivate: "We cannot reply to reports. In danger? Call 911. For other help now, call 211.", reportIntro: "Tell us what's wrong. Don't include personal or case details.",
     ri_phone: "Phone number does not work", ri_address: "Address is incorrect", ri_closed: "Resource is closed",
     ri_full: "No longer accepting clients", ri_employment: "Employment information is incorrect", ri_eligibility: "Eligibility information is incorrect",
-    ri_website: "Website does not work", ri_other: "Other",
-    reportDetails: "Details (optional)",
+    ri_website: "Website does not work", ri_unsafe: "I felt unsafe or was treated badly", ri_other: "Other",
+    reportDetails: "Details (optional)", missingDetails: "What should we add?", missingNeed: "Write the name or service first.",
     submit: "Send report", cancel: "Cancel",
     reportThanks: "Thank you. Your report was saved for the team to review.",
     // footer
@@ -3202,14 +3211,6 @@ window.CLA_I18N = {
     aboutBody: "Connect LA was built by the community, for the community. It brings together resources for housing, food, reentry support, and other everyday needs. Our team is calling each organization to confirm its details, and every listing shows where that stands. We believe everyone deserves a clear path to the resources available in their community.",
     aboutVerify: "How verification works",
     aboutVerifyBody: "Every listing starts as “Being verified.” A team member calls the organization and confirms the phone number, address, hours, and services. Only then is it marked “Human verified,” with the date. Anyone can flag a listing with “Report an issue.”",
-    fbTitle: "How is Connect LA working for you?",
-    fbHelp: "Tap a thumb. Your rating is anonymous — don't include personal or case details.",
-    fbUp: "Helpful", fbDown: "Needs work",
-    fbLabel: "Tell us more (optional)",
-    fbPh: "What worked, or what was missing?",
-    fbSend: "Send feedback",
-    fbPick: "Tap Helpful or Needs work first.",
-    fbThanks: "Thank you. Your feedback was saved for the team.",
     taglineSub: "Resources for reentry, housing, food, and other essential needs",
     cat_library: "Libraries & Wi-Fi", tag_library: "Library & Wi-Fi", tile_library: "Libraries & Wi-Fi",
     kw_library: "library libraries wifi wi-fi internet hotspot computer computers printing print books library card tech2go online free internet",
@@ -3361,6 +3362,7 @@ window.CLA_I18N = {
     savedCount: function (n) { return n === 1 ? "1 guardado" : n + " guardados"; },
     savedEmpty: "Aún no ha guardado nada. Toque “Guardar” en cualquier recurso o empleador. Se guardan solo en este teléfono.",
     beingVerified: "En verificación · Llame para confirmar horarios",
+    recheckNote: "Nos avisaron que algo puede estar mal aquí. Llame antes de ir.",
     humanVerified: "Verificado por persona",
     addrUnconfirmed: "Dirección aún no confirmada",
     addrPrivate: "Ubicación privada por seguridad",
@@ -3513,21 +3515,20 @@ window.CLA_I18N = {
     helpSeeList: "Ver la lista",
     helpMH: "Apoyo de salud mental",
     helpMHBody: "L\u00ednea ACCESS del Condado de LA \u00b7 24/7 \u00b7 gratis \u00b7 puede enviar un equipo de crisis",
-    fbqQ: "\u00bfFue f\u00e1cil usar Connect LA?",
-    fbqYes: "S\u00ed", fbqNo: "No",
+    arQ: "¿Cómo calificaría Connect LA?",
+    arStar: function (n) { return n + " de 5"; },
+    ar1: "Mala", ar5: "Excelente",
+    arFound: "¿Encontró lo que necesitaba?",
+    arYes: "Sí", arSome: "Una parte", arNo: "No",
+    arNote: "¿Algo que debamos saber? (opcional)",
+    arPriv: "Por favor no incluya nombres, teléfonos ni datos personales.",
+    arSend: "Enviar", arPick: "Primero elija de 1 a 5 estrellas.",
     fbqNotNow: "Ahora no",
-    fbqWhy: "\u00bfQu\u00e9 sali\u00f3 mal? (opcional)",
-    fbqSkip: "Omitir",
     fbqThanks: "Gracias por sus comentarios.",
-    rs_notfound: "No encontr\u00e9 lo que necesitaba.",
-    rs_incorrect: "La informaci\u00f3n era incorrecta.",
-    rs_hard: "El sitio web fue dif\u00edcil de usar.",
-    rs_contact: "No pude comunicarme con la organizaci\u00f3n.",
-    rs_other: "Otro.",
     fbLink: "Comentarios",
     fbPageTitle: "Comentarios",
-    fbPageIntro: "Un toque. No necesita dar su nombre ni contacto.",
-    fbPageMore: "\u00bfQuiere escribir m\u00e1s? Deje una nota en la p\u00e1gina Acerca de",
+    fbPageIntro: "Toma unos segundos. No pedimos su nombre ni su contacto.",
+    fbPageListing: "¿Un recurso tiene un error? Ábralo y toque Reportar un problema.",
     share: "Compartir",
     shareFoot: "Encontrado en Connect LA \u2014 llame primero para confirmar.",
     copied: "Copiado \u2713",
@@ -3542,15 +3543,15 @@ window.CLA_I18N = {
     privacy: [
       ["En pocas palabras", ["Puede usar Connect LA sin cuenta, sin dar su nombre y sin compartir su ubicación. No vendemos ni compartimos información sobre usted, y no hay anuncios."]],
       ["Lo que se queda en su teléfono", ["Los recursos que guarda, su idioma y una copia de los comentarios que da se guardan en este navegador, junto con una copia del directorio para que abra más rápido. Su código postal se compara con una zona en su teléfono. No se guarda y no se nos envía.", "Para borrar los recursos guardados, use Borrar todo lo guardado. Para borrar todo, elimine los datos de este sitio en su navegador."]],
-      ["Lo que nos llega", ["Si califica un recurso, envía comentarios o reporta un problema, recibimos lo que tocó o escribió, el recurso del que se trata, su idioma y la hora. Nunca pedimos su nombre, teléfono ni correo. Por favor no incluya datos personales ni de su caso."]],
+      ["Lo que nos llega", ["Si califica la aplicación o un recurso, o reporta un problema, recibimos lo que tocó o escribió, el recurso del que se trata, su idioma y la hora aproximada en que lo envió. Los correos y teléfonos se borran de las calificaciones. Nunca pedimos su nombre, teléfono ni correo. Por favor no incluya datos personales ni de su caso."]],
       ["Conteos anónimos", ["ANALYTICS"]],
       ["El asistente", ["El asistente sigue reglas sencillas en su teléfono. No es una persona y no usa una empresa externa de inteligencia artificial. Lo que le escribe no se nos envía. Si usa el micrófono, su navegador puede enviar su voz a su propio fabricante, como Google o Apple, para convertirla en texto."]],
-      ["Empresas que hacen funcionar la aplicación", ["Netlify aloja este sitio y, como cualquier servicio de alojamiento, ve datos técnicos básicos, como una dirección de internet, cuando su teléfono se conecta. Los comentarios se guardan en Airtable. El directorio se guarda en Supabase, que no recibe nada sobre usted desde esta aplicación."]],
+      ["Empresas que hacen funcionar la aplicación", ["Netlify aloja este sitio y, como cualquier servicio de alojamiento, ve datos técnicos básicos, como una dirección de internet, cuando su teléfono se conecta. El directorio, las calificaciones y los reportes se guardan en Supabase. Llegan por medio de nuestro propio sitio, así que recibe lo que usted escribió, pero no su dirección de internet."]],
       ["Cuando sale de Connect LA", ["Las llamadas, mensajes, mapas y sitios web se abren fuera de esta aplicación y siguen sus propias reglas de privacidad. Su teléfono y su navegador guardan su propio historial. Salida Rápida no puede borrarlo."]],
       ["Preguntas", ["Use Reportar un problema o la página de comentarios y díganos que se trata de privacidad. Cambiaremos esta página si cambia lo que hacemos."]]
     ],
     privDate: "Borrador para el piloto comunitario · 30 de diciembre de 2026",
-    privCountsOn: "Contamos visitas y toques sin nombres: páginas abiertas, categorías elegidas, la zona a la que pertenece un código postal, toques en Llamar, Sitio web y Cómo llegar, pulgares, y qué código QR impreso se escaneó. Los conteos usan un número al azar que termina cuando cierra la pestaña, y no usan cookies. Las visitas a páginas de seguridad se cuentan por separado y no se conectan con nada más de lo que hace. PostHog, la empresa que guarda estos conteos, está configurada para no guardar direcciones de internet. El conteo se apaga si su navegador envía No Rastrear o Control Global de Privacidad.",
+    privCountsOn: "Contamos visitas y toques sin nombres: páginas abiertas, categorías elegidas, la zona a la que pertenece un código postal, toques en Llamar, Sitio web y Cómo llegar, estrellas, y qué código QR impreso se escaneó. Los conteos usan un número al azar que termina cuando cierra la pestaña, y no usan cookies. Las visitas a páginas de seguridad se cuentan por separado y no se conectan con nada más de lo que hace. PostHog, la empresa que guarda estos conteos, está configurada para no guardar direcciones de internet. El conteo se apaga si su navegador envía No Rastrear o Control Global de Privacidad.",
     privCountsOff: "En este momento no contamos visitas ni toques.",
     quickExitNote: "Salida R\u00e1pida sale de este sitio de inmediato, pero no puede borrar su historial. Para m\u00e1s privacidad, use una ventana privada o borre su historial.",
     jobsTitle: "Empleo y Capacitación",
@@ -3603,11 +3604,11 @@ window.CLA_I18N = {
     tip2: "Borre su historial después de visitar.",
     tip3: "Si alguien revisa su teléfono, guarde los números con otro nombre.",
     reportTitle: "Reportar un problema",
-    reportPrivate: "No podemos responder a los reportes. Para recibir ayuda ahora, llame al 211.", reportIntro: "Díganos qué está mal. No incluya datos personales ni de su caso.",
+    reportPrivate: "No podemos responder a los reportes. ¿Está en peligro? Llame al 911. Para otra ayuda ahora, llame al 211.", reportIntro: "Díganos qué está mal. No incluya datos personales ni de su caso.",
     ri_phone: "El teléfono no funciona", ri_address: "La dirección es incorrecta", ri_closed: "El recurso está cerrado",
     ri_full: "Ya no acepta clientes", ri_employment: "La información de empleo es incorrecta", ri_eligibility: "La información de elegibilidad es incorrecta",
-    ri_website: "El sitio web no funciona", ri_other: "Otro",
-    reportDetails: "Detalles (opcional)",
+    ri_website: "El sitio web no funciona", ri_unsafe: "Me sentí en peligro o me trataron mal", ri_other: "Otro",
+    reportDetails: "Detalles (opcional)", missingDetails: "¿Qué debemos agregar?", missingNeed: "Primero escriba el nombre o servicio.",
     submit: "Enviar reporte", cancel: "Cancelar",
     reportThanks: "Gracias. Su reporte se guardó para que el equipo lo revise.",
     // acerca de + comentarios
@@ -3616,14 +3617,6 @@ window.CLA_I18N = {
     aboutBody: "Connect LA fue creado por la comunidad, para la comunidad. Reúne recursos para vivienda, comida, apoyo de reintegración y otras necesidades diarias. Nuestro equipo está llamando a cada organización para confirmar sus datos, y cada recurso muestra en qué punto está. Creemos que todos merecen un camino claro hacia los recursos disponibles en su comunidad.",
     aboutVerify: "Cómo funciona la verificación",
     aboutVerifyBody: "Cada recurso empieza “En verificación”. Una persona del equipo llama a la organización y confirma el teléfono, la dirección, el horario y los servicios. Solo entonces se marca “Verificado por persona”, con la fecha. Cualquiera puede avisarnos con “Reportar un problema”.",
-    fbTitle: "¿Cómo le está funcionando Connect LA?",
-    fbHelp: "Toque un pulgar. Su calificación es anónima — no incluya datos personales ni de su caso.",
-    fbUp: "Útil", fbDown: "Puede mejorar",
-    fbLabel: "Cuéntenos más (opcional)",
-    fbPh: "¿Qué le sirvió, o qué faltó?",
-    fbSend: "Enviar comentarios",
-    fbPick: "Toque Útil o Puede mejorar primero.",
-    fbThanks: "Gracias. Sus comentarios se guardaron para el equipo.",
     taglineSub: "Recursos para reintegración, vivienda, comida y otras necesidades esenciales",
     cat_library: "Bibliotecas y Wi-Fi", tag_library: "Biblioteca y Wi-Fi", tile_library: "Bibliote\u00ADcas y Wi-Fi",
     kw_library: "biblioteca bibliotecas wifi internet hotspot computadora computadoras imprimir impresión libros tarjeta de biblioteca internet gratis",
@@ -3784,8 +3777,7 @@ window.CLA_I18N = {
     directions_clicked: ["resource", "category"],
     language_changed: ["language"],
     search_no_results: ["where", "category"],
-    feedback_submitted: ["rating", "where"],
-    feedback_reason_selected: ["reason"],
+    feedback_submitted: ["rating", "found", "where"],
     ai_assistant_opened: ["where"]
   };
   var AN = (function () {
@@ -3917,6 +3909,7 @@ window.CLA_I18N = {
       o.eventStart = dirTime(r.eventStart); o.eventEnd = dirTime(r.eventEnd);
       if (!o.eventStart || !o.eventEnd) return null;
     }
+    if (r.recheck === true) { o.recheck = true; o.verified = false; o.verifiedOn = ""; }
     var pn = dirPair(r.phoneNote, 240); if (pn) o.phoneNote = pn;
     if (r.status === "official" && o.source) { o.official = "gov"; o.sourceLabel = o.source; }
     DIR_LISTS.forEach(function (k) {
@@ -4295,6 +4288,7 @@ window.CLA_I18N = {
       if (o.sourceUpdated) h.push('<p class="small muted">' + esc(tf("offUpdated", fmtDate(o.sourceUpdated))) + "</p>");
       else if (!o.official || o.official === "gov") h.push('<p class="small muted">' + esc(tf("lookedUp", fmtDate(o.checkedOn || D.dataUpdated))) + "</p>");
     }
+    if (o.recheck) h.push('<p class="callout small">' + esc(t("recheckNote")) + "</p>");
     if (extraLine) h.push('<p class="small"><b>' + esc(extraLine) + "</b></p>");
     if (o.eventStart) h.push('<p><b>' + esc(t("when")) + ":</b> " + esc(fmtWhen(o)) + "</p>");
     if (o.addressMode === "private") h.push('<p class="addr-note">' + esc(t("addrPrivate")) + "</p>");
@@ -4643,50 +4637,60 @@ window.CLA_I18N = {
     return h.join("");
   }
 
-  /* ---------- quick feedback ("Was Connect LA easy to use?") ----------
-     Shown at most once per browsing session, inline at the foot of a page
-     (never a pop-up), only after two meaningful actions, and never on Safety,
-     Help Me Now or the Ask page. Always available from the footer link. */
-  var FB_REASONS = ["rs_notfound", "rs_incorrect", "rs_hard", "rs_contact", "rs_other"];
+  /* ---------- rate the app ----------
+     One short form: stars, "did you find what you needed", an optional note.
+     On other pages it shows at most once per browsing session, at the foot of
+     the page (never a pop-up), only after two meaningful actions, and never on
+     Safety, Help Me Now or the Ask page. Always there at #/feedback. */
   function fbSessionDone() { try { return sessionStorage.getItem("cla_fbq") === "1"; } catch (e) { return !!S.fbqDone; } }
   function fbSessionMark() { S.fbqDone = true; try { sessionStorage.setItem("cla_fbq", "1"); } catch (e) {} }
-  function fbQuickHTML(always) {
-    var st = S.fbqStep || "";
-    if (!always && !st && fbSessionDone()) return "";
-    var h = ['<section class="card fbq" aria-labelledby="fbq-h" aria-live="polite">'];
-    if (st === "done") {
-      h.push('<h2 id="fbq-h" class="fbq-h">' + esc(t("fbqThanks")) + "</h2>");
-    } else if (st === "reasons") {
-      h.push('<h2 id="fbq-h" class="fbq-h">' + esc(t("fbqWhy")) + '</h2><div class="fbq-reasons">');
-      FB_REASONS.forEach(function (r) { h.push('<button class="btn" data-act="fbqreason" data-r="' + r + '">' + esc(t(r)) + "</button>"); });
-      h.push('</div><button class="linkbtn" data-act="fbqreason" data-r="">' + esc(t("fbqSkip")) + "</button>");
-    } else {
-      h.push('<h2 id="fbq-h" class="fbq-h">' + esc(t("fbqQ")) + '</h2><div class="thumbs">' +
-        '<button class="thumb" data-act="fbqrate" data-v="up"><span class="fbq-emo" aria-hidden="true">👍</span><span>' + esc(t("fbqYes")) + "</span></button>" +
-        '<button class="thumb" data-act="fbqrate" data-v="down"><span class="fbq-emo" aria-hidden="true">👎</span><span>' + esc(t("fbqNo")) + "</span></button></div>" +
-        (always ? "" : '<button class="linkbtn" data-act="fbqclose">' + esc(t("fbqNotNow")) + "</button>"));
+  var ROBOT_BOX = '<input class="leave" type="text" name="leave_empty" tabindex="-1" autocomplete="off" aria-hidden="true">';
+  function robotBox(f) { var x = f.querySelector('[name="leave_empty"]'); return x ? x.value : ""; }
+  /* A random code so a message sent twice is saved once. Says nothing about
+     the person or the phone. */
+  function newRef() {
+    var a = new Uint8Array(12), i;
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+    return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  function rateAppHTML(always) {
+    var r = S.ar || (S.ar = { stars: 0, found: "", note: "", err: "", done: false });
+    var h = ['<section class="card fbq" id="rate-app" aria-labelledby="ar-h">'];
+    if (r.done) {
+      h.push('<h2 id="ar-h" class="fbq-h" tabindex="-1" role="status">✓ ' + esc(t("fbqThanks")) + "</h2></section>");
+      return h.join("");
     }
-    h.push("</section>");
+    h.push('<form class="stack" data-form="rateapp" novalidate><h2 id="ar-h" class="fbq-h">' + esc(t("arQ")) + "</h2>");
+    h.push('<div class="stars" role="group" aria-labelledby="ar-h">');
+    for (var n = 1; n <= 5; n++) h.push('<button type="button" class="starb' + (n <= r.stars ? " on" : "") + '" data-act="arstar" data-v="' + n + '" aria-pressed="' + (n === r.stars) + '" aria-label="' + esc(tf("arStar", n)) + '">' + ico("star") + "</button>");
+    h.push('</div><p class="star-ends small muted" aria-hidden="true"><span>' + esc(t("ar1")) + "</span><span>" + esc(t("ar5")) + "</span></p>");
+    /* The rest opens after the first tap, so the page stays short. */
+    if (r.stars || always) {
+      h.push('<p id="ar-f"><b>' + esc(t("arFound")) + '</b></p><div class="pick3" role="group" aria-labelledby="ar-f">');
+      [["yes", "arYes"], ["some", "arSome"], ["no", "arNo"]].forEach(function (x) {
+        h.push('<button type="button" class="btn" data-act="arfound" data-v="' + x[0] + '" aria-pressed="' + (r.found === x[0]) + '">' + esc(t(x[1])) + "</button>");
+      });
+      h.push('</div><div class="field"><label for="ar_note" class="small">' + esc(t("arNote")) + '</label><textarea id="ar_note" maxlength="500" aria-describedby="ar-p">' + esc(r.note) + "</textarea></div>");
+      h.push('<p id="ar-p" class="small muted">' + esc(t("arPriv")) + "</p>" + ROBOT_BOX);
+      h.push('<p class="small zip-err" role="alert">' + esc(r.err) + "</p>");
+      h.push('<button class="btn primary" type="submit">' + esc(t("arSend")) + "</button>");
+    }
+    if (!always) h.push('<button type="button" class="linkbtn" data-act="fbqclose">' + esc(t("fbqNotNow")) + "</button>");
+    h.push("</form></section>");
     return h.join("");
   }
   var FB_NEVER = ["/safety", "/help", "/ask", "/admin", "/poster", "/about", "/feedback", "/privacy"];
   function fbPromptHTML(p) {
-    if (S.fbqStep) return fbQuickHTML(false);
-    if (fbSessionDone() || (S.engage || 0) < 2 || FB_NEVER.indexOf(p) > -1) return "";
-    return fbQuickHTML(false);
-  }
-  function fbSend(rating, reason) {
-    var rec = { id: "f" + Date.now(), rating: rating, note: reason ? I.en[reason] : "", source: "quick", lang: S.lang, created_at: new Date().toISOString() };
-    var list = load("feedback", []); list.push(rec); store("feedback", list);
-    /* With analytics on, ratings are counted there; the Airtable relay is
-       kept for issue reports, which need a person to follow up. */
-    if (!AN.on()) sendRecord("feedback", rec);
+    if (FB_NEVER.indexOf(p) > -1) return "";
+    if (S.ar && (S.ar.stars || S.ar.done)) return rateAppHTML(false);
+    if (fbSessionDone() || (S.engage || 0) < 2) return "";
+    return rateAppHTML(false);
   }
   function pageFeedback() {
     var h = [back("#/")];
     h.push('<header class="stack"><h1>' + esc(t("fbPageTitle")) + "</h1><p>" + esc(t("fbPageIntro")) + "</p></header>");
-    h.push(fbQuickHTML(true));
-    h.push('<a class="small" href="#/about">' + esc(t("fbPageMore")) + " →</a>");
+    h.push(rateAppHTML(true));
+    h.push('<p class="small muted">' + esc(t("fbPageListing")) + "</p>");
     return h.join("");
   }
 
@@ -5085,29 +5089,7 @@ window.CLA_I18N = {
     return h.join("");
   }
 
-  /* ---------- About us + feedback ---------- */
-  function feedbackHTML() {
-    var sent = S.fbSent, pick = S.fbPick || "";
-    var h = ['<section class="card fb" id="feedback">'];
-    h.push("<h2>" + esc(t("fbTitle")) + "</h2>");
-    if (!sent) h.push('<p class="small muted">' + esc(t("fbHelp")) + "</p>");
-    if (sent) {
-      h.push('<p class="verif ok" role="status">✓ ' + esc(t("fbThanks")) + "</p></section>");
-      return h.join("");
-    }
-    h.push('<form class="stack" data-form="feedback" novalidate>');
-    h.push('<div class="thumbs" role="group" aria-label="' + esc(t("fbTitle")) + '">');
-    [["up", "up", "fbUp"], ["down", "down", "fbDown"]].forEach(function (x) {
-      h.push('<button type="button" class="thumb" data-act="fb" data-v="' + x[0] + '" aria-pressed="' + (pick === x[0]) + '">' +
-        '<span class="thumb-ico">' + ico(x[1]) + "</span><span>" + esc(t(x[2])) + "</span></button>");
-    });
-    h.push("</div>");
-    h.push('<div class="field"><label for="fb_note" class="small">' + esc(t("fbLabel")) + '</label>' +
-      '<textarea id="fb_note" maxlength="500" placeholder="' + esc(t("fbPh")) + '">' + esc(S.fbNote || "") + "</textarea></div>");
-    h.push('<p id="fb_err" class="small zip-err" role="alert">' + esc(S.fbErr || "") + "</p>");
-    h.push('<button class="btn primary" type="submit">' + esc(t("fbSend")) + "</button></form></section>");
-    return h.join("");
-  }
+  /* ---------- About us ---------- */
   /* A page made to be printed: the code big, the link readable underneath, and
      nothing else on the paper. */
   function pagePoster(params) {
@@ -5154,7 +5136,7 @@ window.CLA_I18N = {
     h.push('<section class="callout stack"><h2>' + esc(t("aboutVerify")) + '</h2><p class="small">' + esc(t("aboutVerifyBody")) + "</p></section>");
     h.push('<section class="card stack" id="privacy"><h2>' + esc(t("privTitle")) + '</h2><p class="small">' + esc(t("privNoAccount")) + '</p><p class="small">' +
       esc(t(AN.on() ? "privAnalyticsOn" : "privAnalyticsOff")) + '</p><p class="small">' + esc(t("privNever")) + '</p><p class="small">' + esc(t("quickExitNote")) + '</p><a class="btn" href="#/privacy">' + esc(t("privMore")) + " →</a></section>");
-    h.push(feedbackHTML());
+    h.push(rateAppHTML(true));
     return h.join("");
   }
 
@@ -5414,7 +5396,7 @@ window.CLA_I18N = {
     return [cols.join(",")].concat(rows).join("\n");
   }
   function syncLabel(r) {
-    if (r.sent) return "in Airtable";
+    if (r.sent) return "sent to the team";
     return (window.CLA_CONFIG && window.CLA_CONFIG.reportEndpoint) ? "not sent yet \u2014 export the CSV" : "this device only";
   }
   function ratingsCsv() {
@@ -5425,9 +5407,9 @@ window.CLA_I18N = {
     })).join("\n");
   }
   function feedbackCsv() {
-    var cols = ["id", "rating", "note", "language", "created_at", "in_airtable"];
+    var cols = ["id", "stars", "found", "note", "language", "created_at", "sent"];
     return [cols.join(",")].concat(load("feedback", []).map(function (f) {
-      return [f.id, f.rating, f.note, f.lang, f.created_at, f.sent ? "yes" : "no"].map(csvCell).join(",");
+      return [f.id, f.stars || f.rating, f.found, f.note, f.lang, f.created_at, f.sent ? "yes" : "no"].map(csvCell).join(",");
     })).join("\n");
   }
   function reportsCsv() {
@@ -5495,12 +5477,12 @@ window.CLA_I18N = {
     h.push("</section>");
 
     var fbs = load("feedback", []);
-    var ups = fbs.filter(function (x) { return x.rating === "up"; }).length;
+    var starsOf = function (x) { return x.stars || (x.rating === "up" ? 5 : 2); };
     h.push('<section class="stack"><h2>App feedback (' + fbs.length + ")</h2>");
     if (!fbs.length) h.push('<p class="muted small">No feedback on this device yet.</p>');
-    else h.push('<p class="small">👍 ' + ups + " · 👎 " + (fbs.length - ups) + "</p>");
+    else h.push('<p class="small">Average ' + (fbs.reduce(function (n, x) { return n + starsOf(x); }, 0) / fbs.length).toFixed(1) + " out of 5</p>");
     fbs.slice().reverse().forEach(function (x) {
-      h.push('<div class="card"><p><b>' + (x.rating === "up" ? "👍" : "👎") + '</b> <span class="small muted">' + esc(x.created_at) + " · " + esc(x.lang) + " · " + syncLabel(x) + '</span></p><p class="small">' + esc(x.note || "—") + "</p></div>");
+      h.push('<div class="card"><p><b>' + "★★★★★".slice(0, starsOf(x)) + '</b> <span class="small muted">' + (x.found ? "found it: " + esc(x.found) + " · " : "") + esc(x.created_at) + " · " + esc(x.lang) + " · " + syncLabel(x) + '</span></p><p class="small">' + esc(x.note || "—") + "</p></div>");
     });
     h.push("</section>");
 
@@ -5531,10 +5513,10 @@ window.CLA_I18N = {
     return h.join("");
   }
 
-  /* ---------- sending to Airtable ----------
+  /* ---------- sending ratings and reports ----------
      The device copy is always written first, so nothing is lost if the phone is
-     offline or the endpoint isn't configured. This just tries to add a row to
-     the team's Airtable base as well, and marks the local copy when it lands. */
+     offline or the endpoint isn't configured. This tries to save it in the
+     team's database as well, and marks the local copy when it lands. */
   function sendRecord(kind, record) {
     var endpoint = (window.CLA_CONFIG && window.CLA_CONFIG.reportEndpoint) || "";
     if (!endpoint || typeof fetch !== "function") return;
@@ -5548,10 +5530,11 @@ window.CLA_I18N = {
       body: JSON.stringify(payload),
       signal: ctrl ? ctrl.signal : undefined
     })
-      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) { return r.json(); })
       .then(function (d) {
         clearTimeout(timer);
-        if (!d || !d.ok) return;
+        /* "drop": it can never be accepted, so do not try it again. */
+        if (!d || (!d.ok && !d.drop)) return;
         var key = kind === "feedback" ? "feedback" : (kind === "rating" ? "ratings" : "reports");
         var list = load(key, []);
         for (var i = 0; i < list.length; i++) if (list[i].id === record.id) list[i].sent = true;
@@ -5563,7 +5546,7 @@ window.CLA_I18N = {
   /* ---------- rate a resource ----------
      A person who actually called or walked in knows something our team can't
      see from a desk. One tap plus an optional line, stored on the device and,
-     when the team has wired up Airtable, sent there for review. */
+     when it is set up, sent to the team for review. */
   function ratings() { return load("ratings", []); }
   function myRating(id) {
     var list = ratings();
@@ -5586,7 +5569,7 @@ window.CLA_I18N = {
     h.push("</div>");
     h.push('<div class="field"><label for="rate_note" class="small">' + esc(t("rateNote")) + '</label>' +
       '<textarea id="rate_note" maxlength="300" placeholder="' + esc(t("ratePh")) + '">' + esc(mine && mine.note ? mine.note : "") + "</textarea></div>");
-    h.push('<p id="rate_err" class="small zip-err" role="alert"></p>');
+    h.push(ROBOT_BOX + '<p class="small muted">' + esc(t("arPriv")) + '</p><p id="rate_err" class="small zip-err" role="alert"></p>');
     h.push('<div class="actions"><button type="button" class="btn" data-act="closeSheet">' + esc(t("cancel")) + '</button>' +
       '<button type="submit" class="btn primary">' + esc(t("rateSend")) + "</button></div></form>");
     w.innerHTML = h.join("");
@@ -5596,7 +5579,7 @@ window.CLA_I18N = {
   }
 
   /* ---------- report sheet ---------- */
-  var REASONS = ["ri_phone", "ri_address", "ri_closed", "ri_full", "ri_employment", "ri_eligibility", "ri_website", "ri_other"];
+  var REASONS = ["ri_phone", "ri_address", "ri_closed", "ri_full", "ri_employment", "ri_eligibility", "ri_website", "ri_unsafe", "ri_other"];
   function openReport(type, id, name, missing) {
     var w = document.createElement("div");
     w.className = "sheet-wrap"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "rep_h");
@@ -5604,7 +5587,7 @@ window.CLA_I18N = {
       (name ? '<p class="small"><b>' + esc(name) + "</b></p>" : "") +
       '<p class="small muted">' + esc(t(missing ? "missingIntro" : "reportIntro")) + "</p><fieldset style='border:0;padding:0;margin:0'>"];
     if (!missing) REASONS.forEach(function (r, i) { h.push('<label class="radio" for="rr_' + i + '"><input type="radio" name="reason" id="rr_' + i + '" value="' + r + '"' + (i === 0 ? " checked" : "") + "> " + esc(t(r)) + "</label>"); });
-    h.push('</fieldset><div class="field"><label for="rep_d" class="small">' + esc(t("reportDetails")) + '</label><textarea id="rep_d" maxlength="500"></textarea></div>');
+    h.push('</fieldset><div class="field"><label for="rep_d" class="small">' + esc(t(missing ? "missingDetails" : "reportDetails")) + '</label><textarea id="rep_d" maxlength="500">' + esc(missing ? S.rsQ || "" : "") + '</textarea></div>' + ROBOT_BOX + '<p id="rep_err" class="small zip-err" role="alert"></p>');
     h.push('<p class="small muted">' + esc(t("reportPrivate")) + "</p>");
     h.push('<div class="actions"><button type="button" class="btn" data-act="closeSheet">' + esc(t("cancel")) + '</button><button type="submit" class="btn primary">' + esc(t("submit")) + "</button></div></form>");
     w.innerHTML = h.join("");
@@ -5726,7 +5709,6 @@ window.CLA_I18N = {
     var p = parse().path;
     if (p !== lastPath || /^\/(seniors|youth|lifeskills|lgbtq|library|jobs)$/.test(p)) {
       S.supportExpanded = false; S.confirmHide = false; S.confirmReset = false; S.ctrShowAll = false;
-      if (p !== "/about") { S.fbSent = false; S.fbPick = ""; S.fbNote = ""; S.fbErr = ""; }
       if (p !== "/ask" && p !== "/" && p !== "") {
         if (S.askRec) { try { S.askRec.stop(); } catch (e) {} S.askRec = null; }
         if (S.askSpeaking && window.speechSynthesis) { window.speechSynthesis.cancel(); }
@@ -5734,7 +5716,7 @@ window.CLA_I18N = {
       }
     }
     if (p !== lastPath) {
-      S.fbqStep = (S.fbqStep === "done" || S.fbqStep === "reasons") ? "" : S.fbqStep;
+      if (S.ar && (S.ar.done || !S.ar.stars)) S.ar = null;
       S.confirmClearSaved = false;
       AN.send("page_view", { path: (p || "/").replace(/^\//, "") || "home" });
       if (/^\/(seniors|youth|lifeskills|lgbtq|library|jobs|transport|centers|help)$/.test(p)) {
@@ -5777,15 +5759,14 @@ window.CLA_I18N = {
     var queue = allOrgs().filter(function (o) { return !o.verified && !o.hidden; });
     switch (act) {
       case "lang": S.lang = S.lang === "en" ? "es" : "en"; store("lang", S.lang); AN.send("language_changed", { language: S.lang }); render(); break;
-      case "fbqrate":
-        fbSessionMark();
-        AN.send("feedback_submitted", { rating: el.dataset.v === "up" ? "yes" : "no", where: (parse().path || "/").replace(/^\//, "") || "home" });
-        if (el.dataset.v === "up") { fbSend("up", ""); S.fbqStep = "done"; } else { S.fbqStep = "reasons"; }
-        render(); break;
-      case "fbqreason":
-        if (el.dataset.r) AN.send("feedback_reason_selected", { reason: el.dataset.r.replace(/^rs_/, "") });
-        fbSend("down", el.dataset.r || ""); S.fbqStep = "done"; render(); break;
-      case "fbqclose": fbSessionMark(); S.fbqStep = ""; render(); break;
+      case "arstar": case "arfound": {
+        var arn = document.getElementById("ar_note"); if (arn) S.ar.note = arn.value;
+        if (act === "arstar") { S.ar.stars = +el.dataset.v; S.ar.err = ""; fbSessionMark(); } else S.ar.found = S.ar.found === el.dataset.v ? "" : el.dataset.v;
+        render();
+        var arb = document.querySelector('[data-act="' + act + '"][data-v="' + el.dataset.v + '"]'); if (arb) arb.focus({ preventScroll: true });
+        break;
+      }
+      case "fbqclose": fbSessionMark(); S.ar = null; render(); break;
       case "share": {
         var sk = el.dataset.key || "", so = orgs().concat(OFF.orgs).filter(function (o) { return "org:" + o.id === sk; })[0];
         if (!so) break;
@@ -5836,7 +5817,7 @@ window.CLA_I18N = {
         break;
       case "rsclear": S.rsQ = ""; S.rsZip = ""; S.rsArea = ""; S.rsErr = ""; S.rsShowAll = false; render(); break;
       case "rsmore": S.rsShowAll = true; renderReentrySearch(); break;
-      case "reportMissing": openReport("missing", "search:" + (S.rsQ || ""), S.rsQ || t("rsSuggest"), true); break;
+      case "reportMissing": openReport("missing", "", "", true); break;
       case "homeclear": S.homeCat = "all"; S.homeZip = ""; S.homeArea = ""; S.homeZipErr = ""; S.homeShowAll = false; render(); break;
       case "homemore": S.homeShowAll = true; renderHomeResults(); break;
       case "moretoggle":
@@ -5902,12 +5883,6 @@ window.CLA_I18N = {
       case "askmore": S.askShowAll = true; renderAsk(); break;
       case "askclear": S.askQ = ""; S.askIntent = null; S.askStatus = ""; S.askShowAll = false; render(); break;
       case "askex": askRun(t(el.dataset.k)); window.scrollTo(0, 0); break;
-      case "fb":
-        S.fbPick = el.dataset.v; S.fbErr = "";
-        var note = document.getElementById("fb_note"); if (note) S.fbNote = note.value;
-        render();
-        var fbt = document.querySelector('[data-act="fb"][data-v="' + S.fbPick + '"]'); if (fbt) fbt.focus();
-        break;
       case "qr": makeQr(); break;
       case "print": window.print(); break;
     }
@@ -5923,7 +5898,7 @@ window.CLA_I18N = {
     if (id === "rs-q") { S.rsQ = ev.target.value; S.rsShowAll = false; var rel = document.getElementById("rs-results"); if (rel) rel.hidden = !S.rsQ.trim(); renderReentrySearch(); }
     else if (id === "homeq") { S.homeQ = ev.target.value; renderHomeResults(); }
     else if (id === "ask-q") { S.askQ = ev.target.value; }
-    else if (id === "fb_note") { S.fbNote = ev.target.value; }
+    else if (id === "ar_note") { S.ar.note = ev.target.value; }
     else if (id === "empq") { S.empQ = ev.target.value; renderEmpResults(); }
     else if (id === "empzip") { var z = ev.target.value.replace(/\D/g, "").slice(0, 5); S.empZip = z.length === 5 ? z : ""; if (z.length === 5 || z.length === 0) renderEmpResults(); }
   });
@@ -5978,9 +5953,9 @@ window.CLA_I18N = {
       if (!rw2.dataset.pick) { document.getElementById("rate_err").textContent = t("ratePick"); return; }
       var list = ratings();
       var rec = {
-        id: "v" + Date.now(), resource_id: rw2.dataset.id, resource_name: rw2.dataset.name,
+        id: "v" + Date.now(), ref: newRef(), resource_id: rw2.dataset.id, resource_name: rw2.dataset.name,
         rating: rw2.dataset.pick, note: document.getElementById("rate_note").value.trim(),
-        lang: S.lang, created_at: new Date().toISOString()
+        lang: S.lang, created_at: new Date().toISOString(), leave_empty: robotBox(f)
       };
       list = list.filter(function (x) { return x.resource_id !== rec.resource_id; });
       list.push(rec);
@@ -5991,18 +5966,17 @@ window.CLA_I18N = {
       setTimeout(function () { closeSheet(); render(); }, 1400);
       return;
     }
-    if (f.dataset.form === "feedback") {
+    if (f.dataset.form === "rateapp") {
       ev.preventDefault();
-      S.fbNote = document.getElementById("fb_note").value.trim();
-      if (!S.fbPick) { S.fbErr = t("fbPick"); render(); return; }
-      var fbs = load("feedback", []);
-      var fb = { id: "f" + Date.now(), rating: S.fbPick, note: S.fbNote, lang: S.lang, created_at: new Date().toISOString() };
-      fbs.push(fb);
-      store("feedback", fbs);
-      sendRecord("feedback", fb);
-      S.fbSent = true; S.fbErr = "";
+      S.ar.note = document.getElementById("ar_note").value.trim();
+      if (!S.ar.stars) { S.ar.err = t("arPick"); render(); return; }
+      var fbs = load("feedback", []), at = (parse().path || "/").replace(/^\//, "") || "home";
+      var fb = { id: "f" + Date.now(), ref: newRef(), stars: S.ar.stars, found: S.ar.found, note: S.ar.note, lang: S.lang, created_at: new Date().toISOString(), leave_empty: robotBox(f) };
+      fbs.push(fb); store("feedback", fbs); sendRecord("feedback", fb);
+      AN.send("feedback_submitted", { rating: String(fb.stars), found: fb.found, where: at });
+      fbSessionMark(); S.ar = { done: true };
       render();
-      var done = document.getElementById("feedback"); if (done) done.scrollIntoView({ block: "center" });
+      var done = document.getElementById("ar-h"); if (done) done.focus();
       return;
     }
     if (f.dataset.form === "trzip") {
@@ -6027,8 +6001,9 @@ window.CLA_I18N = {
       ev.preventDefault();
       var w = f.closest(".sheet-wrap"), reason = f.querySelector('input[name="reason"]:checked');
       var reps = load("reports", []);
+      if (w.dataset.missing && !document.getElementById("rep_d").value.trim()) { document.getElementById("rep_err").textContent = t("missingNeed"); document.getElementById("rep_d").focus(); return; }
       var rec = {
-        id: "r" + Date.now(), resource_type: w.dataset.type, resource_id: w.dataset.id, resource_name: w.dataset.name,
+        id: "r" + Date.now(), ref: newRef(), issue: w.dataset.missing ? "missing" : (reason ? reason.value : "ri_other").replace(/^ri_/, ""), lang: S.lang, leave_empty: robotBox(f), resource_type: w.dataset.type, resource_id: w.dataset.id, resource_name: w.dataset.name,
         issue_type: w.dataset.missing ? "Missing resource" : I.en[reason ? reason.value : "ri_other"], description: document.getElementById("rep_d").value.trim(),
         status: "new", created_at: new Date().toISOString()
       };

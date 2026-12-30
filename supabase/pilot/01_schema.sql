@@ -1,7 +1,7 @@
 -- Connect LA — directory database for the live single-page app (docs/index.html)
 --
 -- Run this once, in a NEW Supabase project (SQL Editor -> paste -> Run), then
--- run 02_seed.sql. Everything is inside one transaction: if any part fails,
+-- run 02_seed.sql and 03_feedback.sql. Everything is inside one transaction: if any part fails,
 -- nothing is changed. It will stop with "already exists" if a `resources`
 -- table is already there, on purpose.
 --

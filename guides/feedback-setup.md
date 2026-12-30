@@ -1,52 +1,43 @@
-# Community feedback → Airtable
+# Ratings and problem reports
 
-Ratings ("Was this helpful?"), app feedback (About page) and "Report an issue" now go to the team's Airtable base, so feedback from community testers (including the Homeboy pilot) reaches the team instead of staying on each tester's phone.
+People can rate the app (1 to 5 stars, "Did you find what you needed?", an optional comment), say whether a listing was helpful, and tap **Report an issue** on any listing.
 
-How it flows: phone → `/.netlify/functions/report` (on our own site) → Airtable table **Community Feedback**. No IP address, device details, location or cookies are stored. If the phone is offline or the relay is down, the record stays on the phone and is retried the next time the app opens (up to 30 days).
+How it flows: phone → `/.netlify/functions/report` (our own site) → Supabase. No name, contact, internet address, device or location is saved, and the time is rounded to the hour. If the phone is offline or the database is busy, the message stays on the phone and is tried again the next time the app opens, for up to 30 days.
 
-## 1. Airtable table (5 minutes)
+## Read them
 
-1. Open the Connect LA base. **Add or import → CSV file** → upload `guides/community-feedback-template.csv`. Name the table `Community Feedback`.
-2. Delete the sample row.
-3. Set field types (the import makes everything text):
-   - **Kind**: single select (Rating, App feedback, Issue report)
-   - **Rating**: single select (Helpful, Not helpful, Needs work)
-   - **Status**: single select (New, Reviewed, Fixed, Won't fix)
-   - **Submitted At**: date with time
-   - **Note**: long text
-   - everything else: single line text
+In Supabase, open **Table Editor**:
 
-   New select options are added automatically if the app sends one you haven't made yet.
-4. Optional: **Automations → When a record is created → Send email** to the team, so nobody has to check the table.
-
-## 2. Airtable token
-
-airtable.com/create/tokens → new token:
-- Scope: `data.records:write`
-- Access: only the Connect LA base
-
-Copy it once; Airtable won't show it again. Treat it like a password: it goes in Netlify only, never in the app or in GitHub.
-
-## 3. Netlify
-
-Site **connectlaapp** → Site configuration → Environment variables:
-
-| Name | Value |
+| Open | To see |
 | --- | --- |
-| `AIRTABLE_TOKEN` | the token from step 2 |
-| `AIRTABLE_BASE_ID` | the base ID (starts with `app`; it's in the base's URL) |
-| `ALLOWED_ORIGINS` | `https://connectlaapp.netlify.app` (add your custom domain too, if you get one) |
+| `review_list` | Open problem reports, unsafe and closed first, with the phone and address we show now |
+| `app_ratings` | Every app rating and comment |
+| `rating_summary` | Ratings by week: how many, the average, how many found what they needed |
+| `listing_ratings` | Was this listing helpful? |
 
-Functions only deploy when Netlify builds from the GitHub repo (or the Netlify CLI). A drag-and-drop upload of the folder does **not** deploy them. Under Site configuration → Build & deploy, link the repo `envylixioux/Essential-Community-Resources-`, branch `main`. `netlify.toml` already says to publish `docs/` and where the function lives.
+Check `review_list` once a week, and every day during the first week of the pilot.
 
-## 4. Check it
+## When a listing is reported wrong
 
-1. Open the live app → About → tap a thumb → Send feedback.
-2. A new row should appear in **Community Feedback** within a few seconds.
-3. If not: Netlify → Logs → Functions → `report`. "not configured" means a missing environment variable; "airtable write failed 403/404" means the token's base access or the table name.
+1. Open `review_list` and call the organization.
+2. If something changed, fix it in `resources`. If it closed, switch `published` off. Only you change a listing. A report never does.
+3. Set `verification_status` and `last_verified_on` if you confirmed every field.
+4. Open `listing_reports`, find the same `id` as `report_id`, and set `status` to `fixed`, `no_problem` or `spam`. It then leaves `review_list`.
 
-## Reading feedback during the pilot
+**What visitors see meanwhile.** One report changes nothing. When two reports in different hours say a listing is closed or unsafe, its card goes back to "Being verified" and says "People told us something may be wrong here. Call before you go." It stays in the app. The label clears by itself when you close the reports. This way one person cannot hide a listing or change its label by tapping twice.
 
-- Sort by **Submitted At**; filter **Status = New**.
-- Issue reports name the resource (`Resource Name`, `Resource ID`), so a wrong phone number can be fixed in the Resources table and the report marked **Fixed**.
-- The form does not ask for a name, phone or email. If someone types one in a note anyway, delete it.
+## Set it up
+
+1. In Supabase, run `supabase/pilot/03_feedback.sql` once, after `01` and `02`.
+2. Netlify needs the same two variables as the directory: `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. There is nothing else to add.
+3. Open the app, tap **Feedback**, send a test, and look for it in `app_ratings`. Then delete the test row.
+
+If it does not arrive: Netlify → **Logs → Functions → report**.
+
+## Spam
+
+A hidden box catches robots, only our own site can send, and the database takes at most 60 messages an hour and 10 a day about one listing. The limits count everybody together, because counting per person would mean tracking people.
+
+## Using Airtable instead
+
+If the Supabase variables are missing and `AIRTABLE_TOKEN` and `AIRTABLE_BASE_ID` are set, messages go to a **Community Feedback** table in Airtable (columns in `community-feedback-template.csv`; the token needs only `data.records:write`, on that base). The label rule above works only with Supabase.

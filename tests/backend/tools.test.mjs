@@ -109,8 +109,8 @@ test("directory function: refuses a secret key, says nothing is set up, and neve
   assert.equal((await handler(new Request("https://x.test/"))).status, 503);
   assert.equal((await handler(new Request("https://x.test/", { method: "POST" }))).status, 405);
   for (const c of ["contact_person", "email", "internal_notes", "added_by", "airtable_id"]) assert.ok(!COLUMNS.includes(c));
-  const sql = readFileSync(join(ROOT, "supabase", "pilot", "01_schema.sql"), "utf8");
-  const granted = /grant select \(([\s\S]*?)\) on public\.resources/.exec(sql)[1].split(",").map((x) => x.trim());
+  const sql = ["01_schema.sql", "03_feedback.sql"].map((f) => readFileSync(join(ROOT, "supabase", "pilot", f), "utf8")).join("\n");
+  const granted = [...sql.matchAll(/grant select \(([\s\S]*?)\) on public\.resources/g)].flatMap((m) => m[1].split(",").map((x) => x.trim()));
   for (const c of COLUMNS) assert.ok(granted.includes(c), c);
 });
 

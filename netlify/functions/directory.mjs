@@ -18,14 +18,15 @@
  * Setup: guides/database-setup.md
  */
 
-/* Must match the columns granted to the public role in 01_schema.sql. */
+/* Must match the columns granted to the public role in 01_schema.sql and
+   03_feedback.sql. */
 export const COLUMNS = [
   "id", "name", "type", "home_categories", "is_reentry", "is_lgbtq", "reentry_topics", "youth_topics", "life_topics",
   "senior_topics", "lgbtq_topics", "library_topics", "transport_topics", "transport_areas", "job_topics", "start_here_on",
   "phone", "phone_note_en", "phone_note_es", "website", "social", "signup_url", "address_mode", "address", "zip", "lat", "lng",
   "hours_en", "hours_es", "description_en", "description_es", "eligibility", "cost", "languages",
   "verification_status", "last_verified_on", "details_checked_on", "source_label", "source_url",
-  "sections", "event_starts_at", "event_ends_at", "updated_at"
+  "sections", "event_starts_at", "event_ends_at", "recheck_since", "updated_at"
 ];
 const MAX_ROWS = 1000;
 
@@ -44,8 +45,12 @@ export function toApp(r) {
     hours: pair(r.hours_en, r.hours_es), desc: pair(r.description_en, r.description_es),
     eligibility: r.eligibility, cost: r.cost, languages: r.languages,
     status: r.verification_status, verifiedOn: r.last_verified_on, checkedOn: r.details_checked_on, source: r.source_label, sourceUrl: r.source_url,
+    recheck: !!r.recheck_since,
     sections: r.sections, eventStart: r.event_starts_at, eventEnd: r.event_ends_at
   };
+  /* Two people said it is closed or unsafe: back to "Being verified" until the
+     team has checked. */
+  if (o.recheck && o.status === "verified") { o.status = "being_verified"; delete o.verifiedOn; }
   const START = { seniors: "start", youth: "youthStart", lgbtq: "lgbtqStart", transport: "transitStart", library: "libStart" };
   (r.start_here_on || []).forEach((p) => { if (START[p]) o[START[p]] = true; });
   /* Leave empty fields out: a third less to download on a slow connection. */

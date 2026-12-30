@@ -8,6 +8,8 @@
 | Listings confirmed in the last 30 days | Supabase: the `listing_freshness` view |
 | Categories opened most | PostHog: `category_selected`, by `category` |
 
+App ratings are in Supabase, not PostHog: open `rating_summary`.
+
 Searches with no result are counted (`search_no_results`), but **the words people type are never collected**, so there is no "top searches" report. The app's privacy statement promises this.
 
 ## One QR code per location
