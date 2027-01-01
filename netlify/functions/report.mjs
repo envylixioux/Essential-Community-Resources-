@@ -101,10 +101,18 @@ async function saveToSupabase(url, key, kind, b) {
    It carries only what is saved, plus the listing's name so it can be read
    at a glance. Plain text, so nothing a visitor types can become a link button
    or markup. */
+/* The same removal the database applies to rating comments, which the email
+   would otherwise bypass. Reports keep numbers: the right phone is the point. */
+function scrub(v) {
+  return v.replace(/[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}/gi, "[removed]")
+    .replace(/(\+?1[\s.-]*)?\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}/g, "[removed]");
+}
+
 export function alertFor(kind, b) {
   const target = rowFor(kind, b);
   if (!target) return null;
   const [table, row] = target;
+  if (row.comment) row.comment = scrub(row.comment);
   const name = str(b.resource_name, 120).replace(/\s+/g, " ");
   const listing = name || row.resource_id || "";
   let subject, lines;

@@ -147,6 +147,7 @@ test("email alerts: sent once after saving, never for a plain thumbs up, and a f
   assert.equal(alertFor("rating", { ...base, rating: "up" }), null);
   assert.match(alertFor("report", { ...base, issue: "unsafe" }).subject, /^URGENT .*Test Center$/);
   assert.match(alertFor("feedback", { ...base, stars: 2, note: "hard to read" }).text, /hard to read/);
+  assert.doesNotMatch(alertFor("feedback", { ...base, stars: 2, note: "me@x.org 213-555-0100" }).text, /x\.org|555/);
 
   const realFetch = globalThis.fetch, env = { ...process.env }, sent = [];
   let saveStatus = 201, mailStatus = 200;
