@@ -34,6 +34,17 @@ Check `review_list` once a week, and every day during the first week of the pilo
 
 If it does not arrive: Netlify → **Logs → Functions → report**.
 
+## Email alerts
+
+An email goes out for every problem report, every app rating, and any listing rating that is "not helpful" or has a comment. Reports of "unsafe" or "closed" start with URGENT. The message is saved first, so a failed email loses nothing.
+
+1. Create a free account at resend.com **with the address that should get the alerts**. Without your own web domain, Resend only delivers to that address.
+2. In Resend, create an API key with "Sending access".
+3. In Netlify → Project configuration → Environment, add `RESEND_API_KEY` and `ALERT_EMAIL`. Mark the key as secret. Never put it in the code.
+4. Redeploy, send a test report, and check your inbox and spam folder.
+
+The free plan sends up to 100 emails a day. Messages past that are still saved in Supabase. Comments people type are in the email, so treat the inbox like the database. Saving through Airtable instead does not send these alerts.
+
 ## Spam
 
 A hidden box catches robots, only our own site can send, and the database takes at most 60 messages an hour and 10 a day about one listing. The limits count everybody together, because counting per person would mean tracking people.

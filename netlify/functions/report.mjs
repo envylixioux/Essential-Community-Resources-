@@ -21,6 +21,9 @@
  * Environment variables (Netlify → Project configuration → Environment):
  *   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY   the same two directory.mjs uses
  *   ALLOWED_ORIGINS   optional, comma-separated, for extra addresses
+ *   RESEND_API_KEY, ALERT_EMAIL   optional: email ALERT_EMAIL when a problem
+ *                     report, an app rating or an unhappy or commented listing
+ *                     rating is saved. ALERT_FROM changes the sender.
  *   AIRTABLE_TOKEN, AIRTABLE_BASE_ID, AIRTABLE_FEEDBACK_TABLE   only if
  *                     Airtable is used instead. See guides/feedback-setup.md
  */
@@ -85,13 +88,54 @@ async function saveToSupabase(url, key, kind, b) {
     signal: AbortSignal.timeout(8000)
   }).catch(() => null);
   if (!res) return 502;
-  if (res.ok) return 200;
+  if (res.ok) { await sendAlert(kind, b); return 200; }
   const err = await res.json().catch(() => ({}));
   if (err.code === "23505") return 200;               // already have it: a resend
   if (err.hint === "try_later") return 429;
   if (/^(22|23)/.test(err.code || "")) return 400;    // will never fit: do not retry
   console.error("feedback write failed", res.status, err.code || "");
   return 502;
+}
+
+/* The email for one saved message, or null when there is nothing to act on.
+   It carries only what is saved, plus the listing's name so it can be read
+   at a glance. Plain text, so nothing a visitor types can become a link button
+   or markup. */
+export function alertFor(kind, b) {
+  const target = rowFor(kind, b);
+  if (!target) return null;
+  const [table, row] = target;
+  const name = str(b.resource_name, 120).replace(/\s+/g, " ");
+  const listing = name || row.resource_id || "";
+  let subject, lines;
+  if (table === "listing_reports") {
+    const urgent = row.issue === "unsafe" || row.issue === "closed";
+    subject = `${urgent ? "URGENT " : ""}Connect LA report: ${row.issue}${listing ? " - " + listing : ""}`;
+    lines = [["Listing", listing], ["Listing ID", row.resource_id], ["Problem", row.issue], ["Details", row.details]];
+  } else if (table === "listing_ratings") {
+    if (row.helpful && !row.comment) return null;
+    subject = `Connect LA: listing ${row.helpful ? "comment" : "not helpful"}${listing ? " - " + listing : ""}`;
+    lines = [["Listing", listing], ["Listing ID", row.resource_id], ["Helpful", row.helpful ? "Yes" : "No"], ["Comment", row.comment]];
+  } else {
+    subject = `Connect LA feedback: ${row.stars} of 5 stars`;
+    lines = [["Stars", row.stars], ["Found what they needed", row.found], ["Comment", row.comment]];
+  }
+  const text = lines.filter(([, v]) => v !== undefined && v !== "").map(([k, v]) => `${k}: ${v}`).join("\n");
+  return { subject, text: `${text}\n\nLanguage: ${row.lang}\nThe saved copy is in Supabase. Check by phone before changing a listing.` };
+}
+
+/* The message is already saved, so a failed email never fails the request. */
+async function sendAlert(kind, b) {
+  const key = (process.env.RESEND_API_KEY || "").trim(), to = (process.env.ALERT_EMAIL || "").trim();
+  const mail = key && to ? alertFor(kind, b) : null;
+  if (!mail) return;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: process.env.ALERT_FROM || "Connect LA <onboarding@resend.dev>", to: [to], ...mail }),
+    signal: AbortSignal.timeout(5000)
+  }).catch(() => null);
+  if (!res || !res.ok) console.error("alert email failed", res ? res.status : "network");
 }
 
 function fieldsFor(kind, b) {

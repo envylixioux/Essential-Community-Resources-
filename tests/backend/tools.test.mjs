@@ -140,3 +140,34 @@ test("the issue report asks for and stores no contact details", async () => {
   const html = readFileSync(join(ROOT, "docs", "index.html"), "utf8"), relay = readFileSync(join(ROOT, "netlify", "functions", "report.mjs"), "utf8");
   assert.ok(!/contact_optional|rep_c"/.test(html) && !/contact/i.test(relay));
 });
+
+test("email alerts: sent once after saving, never for a plain thumbs up, and a failed email does not fail the report", async () => {
+  const { default: report, alertFor } = await import("../../netlify/functions/report.mjs");
+  const base = { ref: "abcdef123456", resource_id: "ws_test", resource_name: "Test\nCenter", lang: "en" };
+  assert.equal(alertFor("rating", { ...base, rating: "up" }), null);
+  assert.match(alertFor("report", { ...base, issue: "unsafe" }).subject, /^URGENT .*Test Center$/);
+  assert.match(alertFor("feedback", { ...base, stars: 2, note: "hard to read" }).text, /hard to read/);
+
+  const realFetch = globalThis.fetch, env = { ...process.env }, sent = [];
+  let saveStatus = 201, mailStatus = 200;
+  Object.assign(process.env, { SUPABASE_URL: "https://db.example", SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test", RESEND_API_KEY: "test", ALERT_EMAIL: "owner@example.com" });
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes("resend")) { sent.push(JSON.parse(init.body)); return new Response("{}", { status: mailStatus }); }
+    return new Response(saveStatus === 201 ? null : JSON.stringify({ code: "23505" }), { status: saveStatus });
+  };
+  const post = () => report(new Request("https://site.example/.netlify/functions/report", {
+    method: "POST", headers: { origin: "https://site.example" }, body: JSON.stringify({ ...base, kind: "report", issue: "phone" })
+  }));
+  try {
+    assert.equal((await post()).status, 200);
+    assert.deepEqual(sent[0].to, ["owner@example.com"]);
+    saveStatus = 409;                       // the phone resent something already saved
+    assert.equal((await post()).status, 200);
+    assert.equal(sent.length, 1);
+    saveStatus = 201; mailStatus = 500;
+    assert.equal((await post()).status, 200);
+  } finally {
+    globalThis.fetch = realFetch;
+    process.env = env;
+  }
+});
