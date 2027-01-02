@@ -370,6 +370,8 @@ a.chip { text-decoration: none; display: inline-flex; align-items: center; }
 .about-body { font-size: 1.05rem; }
 .founder { display: flex; flex-direction: column; align-items: center; gap: 16px; background: var(--cream); border-color: var(--cream-line); padding: 20px 16px; }
 .founder .logo-lock { width: 96px; height: auto; align-self: center; }
+:root:not([data-theme="dark"]) .founder .logo-lock { mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .founder .logo-lock { mix-blend-mode: normal; } }
 .founder-photo { width: 100%; max-width: 260px; height: auto; border-radius: var(--r); }
 
 /* Feedback: thumbs up / thumbs down */
