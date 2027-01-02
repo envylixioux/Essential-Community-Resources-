@@ -369,6 +369,7 @@ a.chip { text-decoration: none; display: inline-flex; align-items: center; }
 /* About us */
 .about-body { font-size: 1.05rem; }
 .founder { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.founder .logo-lock { width: 96px; height: auto; align-self: center; }
 .founder-photo { width: 100%; max-width: 280px; height: auto; border-radius: var(--r); }
 @media (min-width: 640px) { .founder { flex-direction: row; align-items: flex-start; } .founder-photo { width: 180px; flex: none; } }
 
@@ -5232,10 +5233,9 @@ window.CLA_I18N = {
 
   function pageAbout() {
     var h = [];
-    h.push('<section class="hero">' + lockupHTML() + "</section>");
     h.push('<header class="stack"><h1>' + esc(t("aboutTitle")) + '</h1><p class="about-body">' + esc(t("aboutBody")) + '</p><p class="about-body">' + esc(t("aboutBody2")) + "</p></header>");
     h.push('<section class="card founder"><img class="founder-photo" src="founder.jpg" width="600" height="821" alt="' + esc(t("founderAlt")) + '"><div class="stack"><h2>' + esc(t("founderTitle")) +
-      '</h2><p>' + esc(t("founderBio1")) + "</p><p>" + esc(t("founderBio2")) + "</p></div></section>");
+      '</h2><p>' + esc(t("founderBio1")) + "</p><p>" + esc(t("founderBio2")) + "</p>" + lockupHTML() + "</div></section>");
     h.push('<section class="callout stack"><h2>' + esc(t("aboutVerify")) + '</h2><p class="small">' + esc(t("aboutVerifyBody")) + "</p></section>");
     h.push('<section class="card stack" id="privacy"><h2>' + esc(t("privTitle")) + '</h2><p class="small">' + esc(t("privNoAccount")) + '</p><p class="small">' +
       esc(t(AN.on() ? "privAnalyticsOn" : "privAnalyticsOff")) + '</p><p class="small">' + esc(t("privNever")) + '</p><p class="small">' + esc(t("quickExitNote")) + '</p><a class="btn" href="#/privacy">' + esc(t("privMore")) + " →</a></section>");
