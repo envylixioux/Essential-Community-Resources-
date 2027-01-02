@@ -5236,9 +5236,9 @@ window.CLA_I18N = {
     h.push('<section class="card founder"><img class="founder-photo" src="founder.jpg" width="600" height="821" alt="' + esc(t("founderAlt")) + '"><div class="stack"><h2>' + esc(t("founderTitle")) +
       '</h2><p>' + esc(t("founderBio1")) + "</p><p>" + esc(t("founderBio2")) + "</p>" + lockupHTML() + "</div></section>");
     h.push('<section class="callout stack"><h2>' + esc(t("aboutVerify")) + '</h2><p class="small">' + esc(t("aboutVerifyBody")) + "</p></section>");
+    h.push(rateAppHTML(true));
     h.push('<section class="card stack" id="privacy"><h2>' + esc(t("privTitle")) + '</h2><p class="small">' + esc(t("privNoAccount")) + '</p><p class="small">' +
       esc(t(AN.on() ? "privAnalyticsOn" : "privAnalyticsOff")) + '</p><p class="small">' + esc(t("privNever")) + '</p><p class="small">' + esc(t("quickExitNote")) + '</p><a class="btn" href="#/privacy">' + esc(t("privMore")) + " →</a></section>");
-    h.push(rateAppHTML(true));
     return h.join("");
   }
 
