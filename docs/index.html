@@ -368,10 +368,9 @@ a.chip { text-decoration: none; display: inline-flex; align-items: center; }
 
 /* About us */
 .about-body { font-size: 1.05rem; }
-.founder { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.founder { display: flex; flex-direction: column; align-items: center; gap: 16px; background: var(--cream); border-color: var(--cream-line); padding: 20px 16px; }
 .founder .logo-lock { width: 96px; height: auto; align-self: center; }
-.founder-photo { width: 100%; max-width: 280px; height: auto; border-radius: var(--r); }
-@media (min-width: 640px) { .founder { flex-direction: row; align-items: flex-start; } .founder-photo { width: 180px; flex: none; } }
+.founder-photo { width: 100%; max-width: 260px; height: auto; border-radius: var(--r); }
 
 /* Feedback: thumbs up / thumbs down */
 .fb { gap: 10px; }
@@ -3221,8 +3220,7 @@ window.CLA_I18N = {
     // about + feedback
     nav_about: "About",
     aboutTitle: "About Connect LA",
-    aboutBody: "Connect LA brings local resources together in one accessible, user-friendly platform. Our goal is to connect communities with services offered by nonprofits, public agencies, and private-sector organizations.",
-    aboutBody2: "Through human verification and technology, we aim to keep information accurate and accessible. We also seek to create employment and digital skills training opportunities, supporting community growth and second chances.",
+    aboutBody: "Connect LA brings local help together in one place. We connect community with services from nonprofits, public agencies, and private organizations. Through human verification and technology, we aim to keep information accurate and accessible. Free, with no account.",
     founderTitle: "Meet the Founder",
     founderBio1: "Janay Gonzalez was raised in East Los Angeles. She is a first-generation college graduate, community advocate, and Applied AI Professional. Connect LA began as a collaborative capstone project with fellow Fair Chance Futures AI Lab participants. Today, Janay leads its continued development.",
     founderBio2: "Having benefited from community programs herself, Janay understands how access to resources can change lives. Her vision is to make trusted resources easier to find while creating meaningful employment opportunities.",
@@ -3633,8 +3631,7 @@ window.CLA_I18N = {
     // acerca de + comentarios
     nav_about: "Acerca de",
     aboutTitle: "Acerca de Connect LA",
-    aboutBody: "Connect LA reúne recursos locales en una sola plataforma accesible y fácil de usar. Nuestra meta es conectar a las comunidades con los servicios que ofrecen organizaciones sin fines de lucro, agencias públicas y organizaciones del sector privado.",
-    aboutBody2: "Por medio de la verificación humana y la tecnología, buscamos que la información sea correcta y accesible. También queremos crear oportunidades de empleo y capacitación en habilidades digitales, para apoyar el crecimiento de la comunidad y las segundas oportunidades.",
+    aboutBody: "Connect LA reúne la ayuda local en un solo lugar. Conectamos a la comunidad con servicios de organizaciones sin fines de lucro, agencias públicas y organizaciones privadas. Con verificación humana y tecnología, buscamos que la información sea correcta y accesible. Gratis y sin cuenta.",
     founderTitle: "Conozca a la fundadora",
     founderBio1: "Janay Gonzalez creció en el Este de Los Ángeles. Es la primera generación de su familia en graduarse de la universidad, defensora de la comunidad y profesional de IA aplicada. Connect LA comenzó como un proyecto final en colaboración con otros participantes del laboratorio de IA de Fair Chance Futures. Hoy, Janay dirige su desarrollo.",
     founderBio2: "Como ella misma se benefició de programas comunitarios, Janay entiende cómo el acceso a los recursos puede cambiar vidas. Su visión es que sea más fácil encontrar recursos confiables y, al mismo tiempo, crear oportunidades de empleo que valgan la pena.",
@@ -5233,7 +5230,7 @@ window.CLA_I18N = {
 
   function pageAbout() {
     var h = [];
-    h.push('<header class="stack"><h1>' + esc(t("aboutTitle")) + '</h1><p class="about-body">' + esc(t("aboutBody")) + '</p><p class="about-body">' + esc(t("aboutBody2")) + "</p></header>");
+    h.push('<header class="stack"><h1>' + esc(t("aboutTitle")) + '</h1><p class="about-body">' + esc(t("aboutBody")) + '</p></header>");
     h.push('<section class="card founder"><img class="founder-photo" src="founder.jpg" width="600" height="821" alt="' + esc(t("founderAlt")) + '"><div class="stack"><h2>' + esc(t("founderTitle")) +
       '</h2><p>' + esc(t("founderBio1")) + "</p><p>" + esc(t("founderBio2")) + "</p>" + lockupHTML() + "</div></section>");
     h.push('<section class="callout stack"><h2>' + esc(t("aboutVerify")) + '</h2><p class="small">' + esc(t("aboutVerifyBody")) + "</p></section>");
