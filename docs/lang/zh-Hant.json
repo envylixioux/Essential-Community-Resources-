@@ -555,7 +555,7 @@
 "The assistant": "助理",
 "The assistant follows simple rules on your phone. It is not a person and does not use an outside AI company. What you type to it is not sent to us. If you use the microphone, your browser may send your voice to its own maker, such as Google or Apple, to turn it into text.": "助理在您的手機上按簡單的規則運作。它不是真人，也不使用外面的人工智慧（AI）公司。您輸入的內容不會傳送給我們。如果您使用麥克風，您的瀏覽器可能會把您的聲音傳送給瀏覽器的製造商，例如 Google 或 Apple，以轉換成文字。",
 "Companies that run the app": "協助運作本應用程式的公司",
-"Netlify hosts this site, and like any website host it sees basic technical details, such as an internet address, when your phone connects. The directory, ratings and reports are stored in Supabase. They reach it through our own site, so it gets what you wrote but not your internet address.": "Netlify 負責存放這個網站。像任何網站存放公司一樣，當您的手機連線時，它會看到基本的技術資料，例如網路位址（IP）。資源目錄、評分和回報內容儲存在 Supabase。這些內容經由我們自己的網站傳過去，所以 Supabase 會收到您所寫的內容，但不會收到您的網路位址。",
+"Netlify hosts this site, and like any website host it sees basic technical details, such as an internet address, when your phone connects. The directory, ratings and reports are stored in Supabase. They reach it through our own site, so it gets what you wrote but not your internet address. A copy of a report or rating may be emailed to us through Resend, an email service.": "Netlify 負責存放這個網站。像任何網站存放公司一樣，當您的手機連線時，它會看到基本的技術資料，例如網路位址（IP）。資源目錄、評分和回報內容儲存在 Supabase。這些內容經由我們自己的網站傳過去，所以 Supabase 會收到您所寫的內容，但不會收到您的網路位址。回報或評分的副本可能會透過電子郵件服務 Resend 寄給我們。",
 "When you leave Connect LA": "當您離開 Connect LA 時",
 "Calls, texts, maps and websites open outside this app and follow their own privacy rules. Your phone and your browser keep their own history. Quick Exit cannot erase it.": "電話、簡訊、地圖和網站會在本應用程式以外打開，並依照它們自己的隱私規定。您的手機和瀏覽器會保留各自的紀錄。「快速離開」不能刪除這些紀錄。",
 "Questions": "問題",
